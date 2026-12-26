@@ -1,0 +1,70 @@
+﻿route_id,service_type,direction,sequence,point_type,stop_name_en,stop_name_ur,latitude,longitude,source,collected_by,notes
+R1,RED + PINK,A,0,STOP,Model Colony (Model Mor),ماڈل کالونی,24.9010,67.1900,"Stop names: news/route listings; coordinates: approximate, verify on map",,approx
+R1,RED + PINK,A,1,STOP,Malir Halt,ملیر ہالٹ,24.8955,67.1805,"Stop names: news/route listings; coordinates: approximate, verify on map",,rough guess - check
+R1,RED + PINK,A,2,STOP,Colony Gate,کالونی گیٹ,24.8917,67.1495,"Stop names: news/route listings; coordinates: approximate, verify on map",,approx
+R1,RED + PINK,A,3,STOP,Natha Khan Bridge,ناتھا خان پل,24.8908,67.1386,"Stop names: news/route listings; coordinates: approximate, verify on map",,approx
+R1,RED + PINK,A,4,STOP,Drigh Road Station,ڈرگ روڈ اسٹیشن,24.8898,67.1231,"Stop names: news/route listings; coordinates: approximate, verify on map",,approx
+R1,RED + PINK,A,5,STOP,Karsaz,کارساز,24.8783,67.0930,"Stop names: news/route listings; coordinates: approximate, verify on map",,approx
+R1,RED + PINK,A,6,STOP,Nursery,نرسری,24.8678,67.0782,"Stop names: news/route listings; coordinates: approximate, verify on map",,approx
+R1,RED + PINK,A,7,STOP,FTC,ایف ٹی سی,24.8617,67.0688,"Stop names: news/route listings; coordinates: approximate, verify on map",,
+R1,RED + PINK,A,8,STOP,Regent Plaza,ریجنٹ پلازہ,24.8546,67.0420,"Stop names: news/route listings; coordinates: approximate, verify on map",,approx
+R1,RED + PINK,A,9,STOP,Metropole,میٹروپول,24.8452,67.0287,"Stop names: news/route listings; coordinates: approximate, verify on map",,approx
+R1,RED + PINK,A,10,STOP,I.I. Chundrigar Road,آئی آئی چندریگر روڈ,24.8486,67.0058,"Stop names: news/route listings; coordinates: approximate, verify on map",,approx
+R1,RED + PINK,A,11,STOP,Tower,ٹاور,24.8494,66.9969,"Stop names: news/route listings; coordinates: approximate, verify on map",,
+R9,RED + PINK,A,0,STOP,Gulshan-e-Hadeed,گلشنِ حدید,24.8750,67.3660,"Stop names: news/route listings; coordinates: approximate, verify on map",,rough guess - check
+R9,RED + PINK,A,1,STOP,Steel Town,اسٹیل ٹاؤن,24.8650,67.3400,"Stop names: news/route listings; coordinates: approximate, verify on map",,rough guess - check
+R9,RED + PINK,A,2,STOP,Port Qasim Chowrangi,پورٹ قاسم چورنگی,24.8560,67.3200,"Stop names: news/route listings; coordinates: approximate, verify on map",,rough guess - check
+R9,RED + PINK,A,3,STOP,Razzakabad,رزاق آباد,24.8620,67.2930,"Stop names: news/route listings; coordinates: approximate, verify on map",,rough guess - check
+R9,RED + PINK,A,4,STOP,FAST University,فاسٹ یونیورسٹی,24.8569,67.2646,"Stop names: news/route listings; coordinates: approximate, verify on map",,approx
+R9,RED + PINK,A,5,STOP,Quaidabad,قائد آباد,24.8723,67.2300,"Stop names: news/route listings; coordinates: approximate, verify on map",,approx
+R9,RED + PINK,A,6,STOP,Malir Halt,ملیر ہالٹ,24.8955,67.1805,"Stop names: news/route listings; coordinates: approximate, verify on map",,rough guess - check
+R9,RED + PINK,A,7,STOP,Drigh Road Station,ڈرگ روڈ اسٹیشن,24.8898,67.1231,"Stop names: news/route listings; coordinates: approximate, verify on map",,approx
+R9,RED + PINK,A,8,STOP,Karsaz,کارساز,24.8783,67.0930,"Stop names: news/route listings; coordinates: approximate, verify on map",,approx
+R9,RED + PINK,A,9,STOP,FTC,ایف ٹی سی,24.8617,67.0688,"Stop names: news/route listings; coordinates: approximate, verify on map",,
+R9,RED + PINK,A,10,STOP,Metropole,میٹروپول,24.8452,67.0287,"Stop names: news/route listings; coordinates: approximate, verify on map",,approx
+R9,RED + PINK,A,11,STOP,Tower,ٹاور,24.8494,66.9969,"Stop names: news/route listings; coordinates: approximate, verify on map",,
+R2,RED,A,0,STOP,Power House Chowrangi,پاور ہاؤس چورنگی,24.9880,67.0670,"Stop names: news/route listings; coordinates: approximate, verify on map",,rough guess - check
+R2,RED,A,1,STOP,Nagan Chowrangi,ناگن چورنگی,24.9655,67.0675,"Stop names: news/route listings; coordinates: approximate, verify on map",,approx
+R2,RED,A,2,STOP,Shafiq Morr,شفیق موڑ,24.9535,67.0770,"Stop names: news/route listings; coordinates: approximate, verify on map",,approx
+R2,RED,A,3,STOP,Sohrab Goth,سہراب گوٹھ,24.9475,67.0897,"Stop names: news/route listings; coordinates: approximate, verify on map",,approx
+R2,RED,A,4,STOP,Gulshan Chowrangi,گلشن چورنگی,24.9246,67.0920,"Stop names: news/route listings; coordinates: approximate, verify on map",,approx
+R2,RED,A,5,STOP,NIPA Chowrangi,نیپا چورنگی,24.9175,67.0975,"Stop names: news/route listings; coordinates: approximate, verify on map",,approx
+R2,RED,A,6,STOP,Johar Mor,جوہر موڑ,24.9070,67.1080,"Stop names: news/route listings; coordinates: approximate, verify on map",,approx
+R2,RED,A,7,STOP,COD,سی او ڈی,24.8975,67.1165,"Stop names: news/route listings; coordinates: approximate, verify on map",,rough guess - check
+R2,RED,A,8,STOP,Drigh Road Station,ڈرگ روڈ اسٹیشن,24.8898,67.1231,"Stop names: news/route listings; coordinates: approximate, verify on map",,approx
+R2,RED,A,9,STOP,Colony Gate,کالونی گیٹ,24.8917,67.1495,"Stop names: news/route listings; coordinates: approximate, verify on map",,approx
+R2,RED,A,10,STOP,Shah Faisal Colony,شاہ فیصل کالونی,24.8770,67.1560,"Stop names: news/route listings; coordinates: approximate, verify on map",,rough guess - check
+R2,RED,A,11,STOP,Singer Chowrangi,سنگر چورنگی,24.8406,67.1322,"Stop names: news/route listings; coordinates: approximate, verify on map",,rough guess - check
+R2,RED,A,12,STOP,Indus Hospital,انڈس ہسپتال,24.8306,67.1440,"Stop names: news/route listings; coordinates: approximate, verify on map",,rough guess - check
+R12,RED,A,0,STOP,Khokhrapar,کھوکھراپار,24.9190,67.2180,"Stop names: news/route listings; coordinates: approximate, verify on map",,rough guess - check
+R12,RED,A,1,STOP,Saudabad Chowrangi,سعود آباد چورنگی,24.9060,67.2010,"Stop names: news/route listings; coordinates: approximate, verify on map",,rough guess - check
+R12,RED,A,2,STOP,Kalaboard,کالا بورڈ,24.8920,67.2055,"Stop names: news/route listings; coordinates: approximate, verify on map",,rough guess - check
+R12,RED,A,3,STOP,Malir 15,ملیر 15,24.9000,67.2120,"Stop names: news/route listings; coordinates: approximate, verify on map",,rough guess - check
+R12,RED,A,4,STOP,Quaidabad,قائد آباد,24.8723,67.2300,"Stop names: news/route listings; coordinates: approximate, verify on map",,approx
+R12,RED,A,5,STOP,Dawood Chowrangi,داؤد چورنگی,24.8620,67.2150,"Stop names: news/route listings; coordinates: approximate, verify on map",,rough guess - check
+R12,RED,A,6,STOP,Babar Market,بابر مارکیٹ,24.8530,67.2085,"Stop names: news/route listings; coordinates: approximate, verify on map",,rough guess - check
+R12,RED,A,7,STOP,Nasir Jump,ناصر جمپ,24.8366,67.1665,"Stop names: news/route listings; coordinates: approximate, verify on map",,rough guess - check
+R12,RED,A,8,STOP,Korangi Crossing,کورنگی کراسنگ,24.8335,67.1370,"Stop names: news/route listings; coordinates: approximate, verify on map",,rough guess - check
+R12,RED,A,9,STOP,Qayyumabad,قیوم آباد,24.8336,67.0855,"Stop names: news/route listings; coordinates: approximate, verify on map",,approx
+R12,RED,A,10,STOP,FTC,ایف ٹی سی,24.8617,67.0688,"Stop names: news/route listings; coordinates: approximate, verify on map",,
+R12,RED,A,11,STOP,Lucky Star Saddar,لکی اسٹار صدر,24.8585,67.0300,"Stop names: news/route listings; coordinates: approximate, verify on map",,approx
+EV-1,EV,A,0,STOP,Tank Chowk,ٹینک چوک,24.9310,67.1990,"Stop names: news/route listings; coordinates: approximate, verify on map",,rough guess - check
+EV-1,EV,A,1,STOP,Model Colony Mor,ماڈل کالونی موڑ,24.9010,67.1900,"Stop names: news/route listings; coordinates: approximate, verify on map",,approx
+EV-1,EV,A,2,STOP,Jinnah International Airport,جناح انٹرنیشنل ایئرپورٹ,24.9006,67.1681,"Stop names: news/route listings; coordinates: approximate, verify on map",,
+EV-1,EV,A,3,STOP,Colony Gate,کالونی گیٹ,24.8917,67.1495,"Stop names: news/route listings; coordinates: approximate, verify on map",,approx
+EV-1,EV,A,4,STOP,Drigh Road Station,ڈرگ روڈ اسٹیشن,24.8898,67.1231,"Stop names: news/route listings; coordinates: approximate, verify on map",,approx
+EV-1,EV,A,5,STOP,Karsaz,کارساز,24.8783,67.0930,"Stop names: news/route listings; coordinates: approximate, verify on map",,approx
+EV-1,EV,A,6,STOP,Nursery,نرسری,24.8678,67.0782,"Stop names: news/route listings; coordinates: approximate, verify on map",,approx
+EV-1,EV,A,7,STOP,FTC,ایف ٹی سی,24.8617,67.0688,"Stop names: news/route listings; coordinates: approximate, verify on map",,
+EV-1,EV,A,8,STOP,Defence Mor (Korangi Road),ڈیفنس موڑ,24.8395,67.0775,"Stop names: news/route listings; coordinates: approximate, verify on map",,approx
+EV-1,EV,A,9,STOP,Khayaban-e-Ittehad,خیابانِ اتحاد,24.8140,67.0560,"Stop names: news/route listings; coordinates: approximate, verify on map",,rough guess - check
+EV-1,EV,A,10,STOP,Clock Tower Sea View,کلاک ٹاور سی ویو,24.7930,67.0480,"Stop names: news/route listings; coordinates: approximate, verify on map",,rough guess - check
+EV-2,EV,A,0,STOP,Bahria Town Karachi,بحریہ ٹاؤن کراچی,25.0020,67.3050,"Stop names: news/route listings; coordinates: approximate, verify on map",,rough guess - check
+EV-2,EV,A,1,STOP,Damba Goth,ڈمبا گوٹھ,24.9860,67.2970,"Stop names: news/route listings; coordinates: approximate, verify on map",,rough guess - check
+EV-2,EV,A,2,STOP,M-9 Toll Plaza,ایم 9 ٹول پلازہ,24.9860,67.2160,"Stop names: news/route listings; coordinates: approximate, verify on map",,rough guess - check
+EV-2,EV,A,3,STOP,Baqai University,بقائی یونیورسٹی,24.9985,67.2045,"Stop names: news/route listings; coordinates: approximate, verify on map",,rough guess - check
+EV-2,EV,A,4,STOP,Malir Cantt Check Post 5,ملیر کینٹ چیک پوسٹ 5,24.9620,67.2010,"Stop names: news/route listings; coordinates: approximate, verify on map",,rough guess - check
+EV-2,EV,A,5,STOP,Malir Cantt Check Post 6,ملیر کینٹ چیک پوسٹ 6,24.9500,67.2080,"Stop names: news/route listings; coordinates: approximate, verify on map",,rough guess - check
+EV-2,EV,A,6,STOP,Tank Chowk,ٹینک چوک,24.9310,67.1990,"Stop names: news/route listings; coordinates: approximate, verify on map",,rough guess - check
+EV-2,EV,A,7,STOP,Model Colony,ماڈل کالونی,24.9010,67.1900,"Stop names: news/route listings; coordinates: approximate, verify on map",,approx
+EV-2,EV,A,8,STOP,Malir Halt,ملیر ہالٹ,24.8955,67.1805,"Stop names: news/route listings; coordinates: approximate, verify on map",,rough guess - check

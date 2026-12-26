@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand constants (same in light and dark) -->
+    <color name="ravaan_cream">#FFF4F1EA</color>
+    <color name="ravaan_charcoal">#FF1D211F</color>
+    <color name="ravaan_splash_bg">#FF161A18</color>
+    <color name="ravaan_brand_red">#FFE1474F</color>
+
+    <!-- Service colors: always shown together with RED / PINK / EV text -->
+    <color name="service_red">#FFD63A43</color>
+    <color name="service_pink">#FFC8336F</color>
+    <color name="service_ev">#FF1A7D5C</color>
+    <color name="on_service">#FFFFFFFF</color>
+
+    <!-- Floating bottom navigation (dark in both themes) -->
+    <color name="nav_background">#FF1D211F</color>
+    <color name="nav_active">#FFF4F1EA</color>
+    <color name="nav_inactive">#FF9AA19C</color>
+
+    <!-- Dark cards (e.g. "Next bus at your stop") -->
+    <color name="card_dark">#FF1D211F</color>
+    <color name="on_card_dark">#FFF4F1EA</color>
+    <color name="on_card_dark_secondary">#FFB9BFB9</color>
+
+    <!-- Theme tokens: light values here, dark values in values-night/colors.xml -->
+    <color name="ravaan_background">#FFF4F1EA</color>
+    <color name="ravaan_surface">#FFFFFFFF</color>
+    <color name="ravaan_border">#FFE5DFD3</color>
+    <color name="ravaan_text_primary">#FF1D211F</color>
+    <color name="ravaan_text_secondary">#FF5A615C</color>
+    <color name="ravaan_primary">#FF1D211F</color>
+    <color name="ravaan_on_primary">#FFF4F1EA</color>
+</resources>

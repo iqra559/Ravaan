@@ -1,0 +1,31 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Light/dark is chosen automatically: colors come from values/ and values-night/. -->
+    <style name="Base.Theme.Ravaan" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/ravaan_primary</item>
+        <item name="colorOnPrimary">@color/ravaan_on_primary</item>
+        <item name="colorSecondary">@color/ravaan_primary</item>
+        <item name="colorOnSecondary">@color/ravaan_on_primary</item>
+        <item name="colorSurface">@color/ravaan_surface</item>
+        <item name="colorOnSurface">@color/ravaan_text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/ravaan_text_secondary</item>
+        <item name="colorOutline">@color/ravaan_border</item>
+        <item name="colorOutlineVariant">@color/ravaan_border</item>
+        <item name="android:colorBackground">@color/ravaan_background</item>
+        <item name="colorOnBackground">@color/ravaan_text_primary</item>
+        <item name="android:windowBackground">@color/ravaan_background</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+
+        <!-- Inter is the body font; Bricolage Grotesque is used by the headline styles. -->
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="fontFamily">@font/inter</item>
+    </style>
+
+    <style name="Theme.Ravaan" parent="Base.Theme.Ravaan" />
+
+    <!-- Splash screen is always dark (see docs/design/Splash.dc.html). -->
+    <style name="Theme.Ravaan.Splash" parent="Theme.Ravaan">
+        <item name="android:windowBackground">@color/ravaan_splash_bg</item>
+        <item name="android:colorBackground">@color/ravaan_splash_bg</item>
+    </style>
+</resources>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ravaan – Live bus on map</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.ravaan{font-family:Inter,system-ui,sans-serif}
+.disp{font-family:'Bricolage Grotesque',Inter,sans-serif}
+</style>
+</helmet>
+<div class="ravaan" style="width:390px;height:844px;box-sizing:border-box;background:#121513;color:#F4F1EA;position:relative;overflow:hidden">
+
+  <svg width="390" height="340" viewBox="0 0 390 340" style="position:absolute;left:0;top:0" role="img" aria-label="Dark map of Shahrah-e-Faisal with route R1 and simulated bus R1-RED-02 between Drigh Road and Karsaz">
+    <rect width="390" height="340" fill="#1A1E1C"/>
+    <g stroke="#2A2F2C" stroke-width="1.2" fill="none">
+      <path d="M0 40 L390 10M0 95 L390 70M0 150 L390 130M0 210 L390 190M0 270 L390 250M0 320 L390 305"/>
+      <path d="M30 0 L60 340M90 0 L115 340M150 0 L170 340M215 0 L230 340M275 0 L290 340M335 0 L345 340"/>
+    </g>
+    <g stroke="#343A36" stroke-width="5" fill="none" stroke-linecap="round"><path d="M-10 230 L 400 120"/><path d="M120 -10 L 175 350"/></g>
+    <path d="M300 300 C 330 270, 360 280, 400 250 L400 340 L280 340 Z" fill="#17262A"/>
+    <path d="M40 210 C 70 180, 90 175, 120 168 S 175 140, 215 152 S 285 165, 330 140 S 360 120, 380 95" stroke="#E1474F" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+    <g fill="#1A1E1C" stroke="#E1474F" stroke-width="2.5"><circle cx="40" cy="210" r="5"/><circle cx="120" cy="168" r="5"/><circle cx="215" cy="152" r="5"/><circle cx="270" cy="160" r="5"/><circle cx="330" cy="140" r="5"/><circle cx="380" cy="95" r="5"/></g>
+    <g fill="#C9CEC9" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" stroke="#1A1E1C" stroke-width="3" paint-order="stroke"><text x="196" y="138">Karsaz</text><text x="300" y="128">Drigh Road</text><text x="92" y="190">Nursery</text></g>
+  </svg>
+
+  <a href="Route.dc.html" aria-label="Back" style="position:absolute;left:16px;top:16px;width:42px;height:42px;border-radius:50%;background:#2A2F2C;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F4F1EA" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+  <button aria-label="Show my location" style="position:absolute;right:16px;top:240px;width:42px;height:42px;border-radius:50%;border:none;background:#2A2F2C;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F4F1EA" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
+
+  <div style="position:absolute;left:224px;top:110px;display:flex;flex-direction:column;align-items:center;gap:5px">
+    <span style="background:#E1474F;color:#fff;font-size:11px;font-weight:700;padding:4px 9px;border-radius:7px;white-space:nowrap">◂ R1-02</span>
+    <span style="width:22px;height:22px;border-radius:6px;background:#FFFFFF;border:3px solid #E1474F;transform:rotate(-12deg)"></span>
+  </div>
+  <span style="position:absolute;right:10px;top:318px;font-size:10px;color:#8C928E;background:rgba(18,21,19,.75);padding:2px 6px;border-radius:4px">© OpenStreetMap · OpenFreeMap</span>
+
+  <div style="position:absolute;left:0;right:0;top:330px;bottom:0;background:#1D211F;border-radius:26px 26px 0 0;padding:10px 20px 16px;display:flex;flex-direction:column;gap:14px">
+    <div style="width:44px;height:5px;border-radius:3px;background:#3B403D;margin:0 auto"></div>
+    <div style="display:flex;align-items:flex-start;gap:12px">
+      <span style="min-width:42px;height:34px;border-radius:9px;background:#E1474F;color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center">R1</span>
+      <div style="flex:1">
+        <div class="disp" style="font-size:20px;font-weight:700">Bus R1-RED-02</div>
+        <div style="font-size:12px;color:#B9BFB9">Red Bus · towards Tower</div>
+      </div>
+      <span style="font-size:10px;font-weight:700;letter-spacing:0.5px;color:#9BE3B8;background:#1F3A2B;border:1px solid #2F6B4A;padding:5px 8px;border-radius:7px;display:flex;align-items:center;gap:5px"><span style="width:7px;height:7px;border-radius:50%;background:#5BC58C"></span>SIMULATED · LIVE</span>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:16px;border-top:1px solid #2F3431;border-bottom:1px solid #2F3431;padding:12px 0">
+      <div><div class="disp" style="font-size:36px;font-weight:800;line-height:1">3<span style="font-size:16px;margin-left:4px">MIN</span></div><div style="font-size:11px;color:#8C928E;margin-top:4px;letter-spacing:0.4px">ESTIMATED ARRIVAL</div></div>
+      <div style="width:1px;align-self:stretch;background:#2F3431"></div>
+      <div><div style="font-size:11px;color:#8C928E;letter-spacing:0.4px">NEXT STOP</div><div style="font-size:16px;font-weight:600;margin-top:2px">Karsaz</div><div style="font-size:12px;color:#B9BFB9;margin-top:2px">1.2 km · 28 km/h · updated 2 s ago</div></div>
+    </div>
+
+    <div style="display:flex;flex-direction:column">
+      <div style="font-size:11px;color:#8C928E;letter-spacing:0.6px;margin-bottom:8px">UPCOMING STOPS</div>
+      <div style="display:flex;align-items:center;gap:12px;height:30px;color:#6E746F;font-size:14px"><span style="width:12px;height:12px;border-radius:50%;background:#6E746F"></span><span style="flex:1">Drigh Road Station</span><span style="font-size:12px">Passed</span></div>
+      <div style="display:flex;align-items:center;gap:12px;height:30px;color:#B9BFB9;font-size:13px"><span style="width:12px;display:flex;justify-content:center"><span style="width:2px;height:22px;background:#E1474F"></span></span><span style="flex:1">Between stops</span><span style="font-size:11px;font-weight:700;color:#9BE3B8;background:#1F3A2B;padding:3px 7px;border-radius:6px">MOVING</span></div>
+      <div style="display:flex;align-items:center;gap:12px;height:30px;font-size:14px;font-weight:600"><span style="width:12px;height:12px;border-radius:50%;border:3px solid #E1474F;box-sizing:border-box"></span><span style="flex:1">Karsaz</span><span style="font-size:13px">3 min</span></div>
+      <div style="display:flex;align-items:center;gap:12px;height:30px;font-size:14px"><span style="width:12px;height:12px;border-radius:50%;border:2px solid #8C928E;box-sizing:border-box"></span><span style="flex:1">Nursery</span><span style="font-size:13px;color:#B9BFB9">7 min</span></div>
+      <div style="display:flex;align-items:center;gap:12px;height:30px;font-size:14px"><span style="width:12px;height:12px;border-radius:50%;border:2px solid #8C928E;box-sizing:border-box"></span><span style="flex:1">FTC</span><span style="font-size:13px;color:#B9BFB9">9 min</span></div>
+      <div style="display:flex;align-items:center;gap:12px;height:30px;font-size:14px"><span style="width:12px;height:12px;border-radius:50%;border:2px solid #8C928E;box-sizing:border-box"></span><span style="flex:1">Tower (terminal)</span><span style="font-size:13px;color:#B9BFB9">24 min</span></div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:auto">
+      <a href="Stop.dc.html" style="height:48px;border-radius:14px;border:1.5px solid #5A615C;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px">Watch this bus</a>
+      <a href="Route.dc.html" style="height:48px;border-radius:14px;background:#F4F1EA;color:#1D211F;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px">Live ribbon</a>
+    </div>
+    <div style="text-align:center;font-size:11px;color:#8C928E;margin-top:-4px">Simulated movement · not actual PBS GPS</div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

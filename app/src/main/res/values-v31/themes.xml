@@ -1,0 +1,8 @@
+<resources>
+    <!-- Android 12+ system splash: same dark background, so there is no white flash. -->
+    <style name="Theme.Ravaan.Splash" parent="Theme.Ravaan">
+        <item name="android:windowBackground">@color/ravaan_splash_bg</item>
+        <item name="android:colorBackground">@color/ravaan_splash_bg</item>
+        <item name="android:windowSplashScreenBackground">@color/ravaan_splash_bg</item>
+    </style>
+</resources>

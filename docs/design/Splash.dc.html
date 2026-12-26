@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ravaan – Splash</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.ravaan{font-family:Inter,system-ui,sans-serif}
+.disp{font-family:'Bricolage Grotesque',Inter,sans-serif}
+.ur{font-family:'Noto Nastaliq Urdu',serif}
+@keyframes load{from{width:8%}to{width:62%}}
+.bar{animation:load 2.2s ease-out both}
+@media (prefers-reduced-motion: reduce){.bar{animation:none}}
+</style>
+</helmet>
+<div class="ravaan" style="width:390px;height:844px;box-sizing:border-box;background:#161A18;color:#F4F1EA;position:relative;overflow:hidden">
+  <svg width="390" height="844" viewBox="0 0 390 844" style="position:absolute;inset:0" aria-hidden="true">
+    <g fill="none" stroke-width="2" stroke-linecap="round">
+      <path d="M310 -10 L 310 150 L 400 240" stroke="#E1474F" opacity="0.55"/>
+      <path d="M-10 120 L 90 120 L 150 60 L 150 -10" stroke="#3A403C"/>
+      <path d="M400 640 L 300 640 L 230 710 L 230 750" stroke="#D6417F" opacity="0.5"/>
+      <path d="M-10 610 L 70 690 L 70 750" stroke="#1F8A66" opacity="0.6"/>
+      <path d="M400 420 L 360 420" stroke="#3A403C"/>
+    </g>
+    <g stroke="#161A18" stroke-width="3"><circle cx="310" cy="150" r="6" fill="#E1474F"/><circle cx="90" cy="120" r="5" fill="#6B726D"/><circle cx="300" cy="640" r="6" fill="#D6417F"/><circle cx="70" cy="690" r="6" fill="#1F8A66"/></g>
+  </svg>
+
+  <div style="position:absolute;left:0;right:0;top:250px;display:flex;flex-direction:column;align-items:center;gap:18px">
+    <svg width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="Ravaan logo">
+      <circle cx="30" cy="26" r="12" fill="none" stroke="#F4F1EA" stroke-width="9"/>
+      <path d="M30 38 V 104" stroke="#F4F1EA" stroke-width="12" stroke-linecap="round" fill="none"/>
+      <path d="M42 26 H 70 a 22 22 0 0 1 0 44 H 46 L 92 108" stroke="#F4F1EA" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <path d="M44 86 L 64 108" stroke="#E1474F" stroke-width="6" stroke-linecap="round" fill="none"/>
+    </svg>
+    <h1 class="disp" style="margin:0;font-size:50px;font-weight:800;letter-spacing:3px">RAVAAN</h1>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+      <p style="margin:0;font-size:17px;color:#D5D9D5">The City, Always Moving.</p>
+      <p class="ur" lang="ur" dir="rtl" style="margin:0;font-size:18px;color:#B9BFB9;line-height:2">شہر، ہمیشہ متحرک</p>
+    </div>
+  </div>
+
+  <div style="position:absolute;left:24px;right:24px;bottom:56px;display:flex;flex-direction:column;align-items:center;gap:14px">
+    <div style="width:100%;height:3px;border-radius:3px;background:#2C312E;overflow:hidden"><div class="bar" style="width:62%;height:3px;background:#E1474F;border-radius:3px"></div></div>
+    <span style="font-size:11px;font-weight:600;letter-spacing:2.5px;color:#8C928E">KARACHI TRANSIT · SIMULATED DEMO</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

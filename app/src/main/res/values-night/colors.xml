@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ravaan_background">#FF121513</color>
+    <color name="ravaan_surface">#FF1D211F</color>
+    <color name="ravaan_border">#FF2C312E</color>
+    <color name="ravaan_text_primary">#FFF4F1EA</color>
+    <color name="ravaan_text_secondary">#FFB9BFB9</color>
+    <color name="ravaan_primary">#FFF4F1EA</color>
+    <color name="ravaan_on_primary">#FF1D211F</color>
+</resources>

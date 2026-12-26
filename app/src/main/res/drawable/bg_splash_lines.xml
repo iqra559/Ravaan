@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Decorative route lines behind the logo (from docs/design/Splash.dc.html, 390 x 844). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="390dp"
+    android:height="844dp"
+    android:viewportWidth="390"
+    android:viewportHeight="844">
+    <path
+        android:pathData="M310,-10L310,150L400,240"
+        android:strokeColor="#E1474F"
+        android:strokeAlpha="0.55"
+        android:strokeWidth="2"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M-10,120L90,120L150,60L150,-10"
+        android:strokeColor="#3A403C"
+        android:strokeWidth="2"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M400,640L300,640L230,710L230,750"
+        android:strokeColor="#D6417F"
+        android:strokeAlpha="0.5"
+        android:strokeWidth="2"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M-10,610L70,690L70,750"
+        android:strokeColor="#1F8A66"
+        android:strokeAlpha="0.6"
+        android:strokeWidth="2"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M400,420L360,420"
+        android:strokeColor="#3A403C"
+        android:strokeWidth="2"
+        android:strokeLineCap="round" />
+    <!-- Stop dots -->
+    <path
+        android:fillColor="#E1474F"
+        android:pathData="M304,150a6,6 0 1,0 12,0a6,6 0 1,0 -12,0"
+        android:strokeColor="#161A18"
+        android:strokeWidth="3" />
+    <path
+        android:fillColor="#6B726D"
+        android:pathData="M85,120a5,5 0 1,0 10,0a5,5 0 1,0 -10,0"
+        android:strokeColor="#161A18"
+        android:strokeWidth="3" />
+    <path
+        android:fillColor="#D6417F"
+        android:pathData="M294,640a6,6 0 1,0 12,0a6,6 0 1,0 -12,0"
+        android:strokeColor="#161A18"
+        android:strokeWidth="3" />
+    <path
+        android:fillColor="#1F8A66"
+        android:pathData="M64,690a6,6 0 1,0 12,0a6,6 0 1,0 -12,0"
+        android:strokeColor="#161A18"
+        android:strokeWidth="3" />
+</vector>

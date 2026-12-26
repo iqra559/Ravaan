@@ -1,0 +1,25 @@
+<resources>
+    <string name="app_name">Ravaan</string>
+
+    <!-- Brand -->
+    <string name="app_name_caps" translatable="false">RAVAAN</string>
+    <string name="tagline">The City, Always Moving.</string>
+    <string name="tagline_ur" translatable="false">شہر، ہمیشہ متحرک</string>
+    <string name="logo_description">Ravaan logo</string>
+    <string name="splash_footer">KARACHI TRANSIT · SIMULATED DEMO</string>
+
+    <!-- Bottom navigation (exactly five tabs) -->
+    <string name="nav_home">Home</string>
+    <string name="nav_routes">Routes</string>
+    <string name="nav_map">Map</string>
+    <string name="nav_saved">Saved</string>
+    <string name="nav_more">More</string>
+
+    <!-- Placeholder screens (replaced in later phases) -->
+    <string name="placeholder_subtitle">This screen is built in a later phase.</string>
+
+    <!-- Simulation disclosure (spec FR-15) -->
+    <string name="simulated">Simulated</string>
+    <string name="simulation_disclosure">Every bus position, speed and arrival time in Ravaan is simulated for a university demonstration. It does not show real Karachi buses.</string>
+    <string name="route_lines_approximate">Route lines are approximate.</string>
+</resources>

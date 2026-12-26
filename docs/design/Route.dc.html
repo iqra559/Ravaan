@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ravaan – Route R1 live ribbon</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.ravaan{font-family:Inter,system-ui,sans-serif}
+.disp{font-family:'Bricolage Grotesque',Inter,sans-serif}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(225,71,79,.45)}100%{box-shadow:0 0 0 10px rgba(225,71,79,0)}}
+.live{animation:pulse 1.8s ease-out infinite}
+@media (prefers-reduced-motion: reduce){.live{animation:none}}
+</style>
+</helmet>
+<div class="ravaan" style="width:390px;height:844px;box-sizing:border-box;background:#F4F1EA;color:#1D211F;display:flex;flex-direction:column;overflow:hidden">
+
+  <div style="padding:18px 20px 14px;display:flex;flex-direction:column;gap:14px">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <a href="Main.dc.html" aria-label="Back" style="width:40px;height:40px;border-radius:12px;background:#FFFFFF;border:1.5px solid #E1DBCE;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D211F" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></a>
+      <button aria-label="Save route" style="width:40px;height:40px;border-radius:12px;background:#FFFFFF;border:1.5px solid #E1DBCE;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="#1D211F" stroke="#1D211F" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button>
+    </div>
+    <div style="display:flex;align-items:flex-end;gap:12px">
+      <span class="disp" style="font-size:54px;font-weight:800;line-height:0.85;letter-spacing:-2px;color:#E1474F">R1</span>
+      <div style="padding-bottom:2px">
+        <div style="font-size:12px;font-weight:600;color:#5A615C">Red · 4 buses running</div>
+        <h1 class="disp" style="margin:2px 0 0;font-size:20px;font-weight:700;line-height:1.15">{{fromName}} → {{toName}}</h1>
+      </div>
+    </div>
+    <div role="group" aria-label="Direction" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:#E8E3D8;border-radius:14px;padding:4px">
+      <button onClick="{{goUp}}" style="border:none;height:38px;border-radius:11px;font-size:13px;font-weight:600;background:{{upBg}};color:{{upFg}}">Up · to Tower</button>
+      <button onClick="{{goDown}}" style="border:none;height:38px;border-radius:11px;font-size:13px;font-weight:600;background:{{downBg}};color:{{downFg}}">Down · to Model Colony</button>
+    </div>
+  </div>
+
+  <div style="flex:1;overflow:auto;padding:4px 20px 12px">
+    <sc-for list="{{stops}}" as="s" hint-placeholder-count="12">
+      <div style="display:flex;align-items:stretch;gap:14px;min-height:46px">
+        <div style="width:22px;position:relative;display:flex;justify-content:center">
+          <div style="position:absolute;top:0;bottom:0;width:6px;background:#E1474F;border-radius:{{s.lineRadius}};opacity:{{s.lineOpacity}}"></div>
+          <div style="position:relative;margin-top:15px;width:{{s.dot}}px;height:{{s.dot}}px;border-radius:50%;background:#F4F1EA;border:3.5px solid #E1474F;box-sizing:border-box"></div>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;justify-content:center;padding:6px 0">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <span style="font-size:15px;font-weight:{{s.weight}};color:{{s.color}}">{{s.name}}</span>
+            <span style="font-size:13px;font-weight:600;color:#5A615C;white-space:nowrap">{{s.eta}}</span>
+          </div>
+          <sc-if value="{{s.hasBus}}" hint-placeholder-val="{{false}}">
+            <div style="display:flex;align-items:center;gap:8px;margin-top:8px">
+              <span class="live" style="background:#E1474F;color:#fff;font-size:11px;font-weight:700;padding:5px 10px;border-radius:999px;display:inline-flex;align-items:center;gap:6px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>{{s.busId}}</span>
+              <span style="font-size:12px;color:#5A615C">{{s.busNote}}</span>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="margin:0 14px 14px;background:#1D211F;color:#F4F1EA;border-radius:18px;padding:12px 16px;display:flex;align-items:center;gap:12px">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F4F1EA" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>
+    <span style="font-size:12px;line-height:1.4;color:#D5D9D5;flex:1">Bus positions and times are simulated for this demo. Route line is approximate.</span>
+    <a href="Map.dc.html" style="font-size:13px;font-weight:700;color:#F4F1EA;white-space:nowrap">Map →</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { dir: 'up' }; }
+  renderVals() {
+    const names = ['Model Colony','Malir Halt','Colony Gate','Natha Khan Bridge','Drigh Road Station','Karsaz','Nursery','FTC','Regent Plaza','Metropole','I.I. Chundrigar Road','Tower'];
+    const up = this.state.dir === 'up';
+    const list = up ? names : names.slice().reverse();
+    const passed = 3;
+    const buses = { 2: ['SIM-R1-RED-02', 'leaving Colony Gate'], 7: ['SIM-R1-RED-01', 'at FTC · 30 s stop'] };
+    const etas = up ? ['','','','2 min','4 min','9 min','12 min','At stop','5 min','9 min','12 min','15 min'] : ['8 min','11 min','14 min','17 min','At stop','3 min','6 min','9 min','12 min','15 min','18 min','21 min'];
+    const busesDown = { 3: ['SIM-R1-RED-03', 'near Regent Plaza'], 9: ['SIM-R1-RED-04', 'leaving Natha Khan Bridge'] };
+    const B = up ? buses : busesDown;
+    const stops = list.map((name, i) => {
+      const isPassed = up && i < passed;
+      const terminal = i === 0 || i === list.length - 1;
+      return {
+        name,
+        eta: isPassed ? 'Passed' : etas[i],
+        weight: terminal ? 700 : 500,
+        color: isPassed ? '#646A66' : '#1D211F',
+        dot: terminal ? 18 : 14,
+        lineOpacity: isPassed ? 0.35 : 1,
+        lineRadius: i === 0 ? '6px 6px 0 0' : (i === list.length - 1 ? '0 0 6px 6px' : '0'),
+        hasBus: !!B[i], busId: B[i] ? B[i][0] : '', busNote: B[i] ? B[i][1] : ''
+      };
+    });
+    return {
+      stops,
+      fromName: up ? 'Model Colony' : 'Tower',
+      toName: up ? 'Tower' : 'Model Colony',
+      goUp: () => this.setState({ dir: 'up' }),
+      goDown: () => this.setState({ dir: 'down' }),
+      upBg: up ? '#1D211F' : 'transparent', upFg: up ? '#F4F1EA' : '#3E4541',
+      downBg: up ? 'transparent' : '#1D211F', downFg: up ? '#3E4541' : '#F4F1EA'
+    };
+  }
+}
+</script>
+</body>
+</html>

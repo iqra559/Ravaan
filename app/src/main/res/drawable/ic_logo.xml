@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ravaan logo: an "R" whose bowl is a location-pin loop. Drawn from docs/design/Splash.dc.html. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    <path
+        android:pathData="M18,26a12,12 0 1,0 24,0a12,12 0 1,0 -24,0"
+        android:strokeColor="@color/ravaan_cream"
+        android:strokeWidth="9" />
+    <path
+        android:pathData="M30,38V104"
+        android:strokeColor="@color/ravaan_cream"
+        android:strokeWidth="12"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M42,26H70a22,22 0 0 1 0,44H46L92,108"
+        android:strokeColor="@color/ravaan_cream"
+        android:strokeWidth="12"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M44,86L64,108"
+        android:strokeColor="@color/ravaan_brand_red"
+        android:strokeWidth="6"
+        android:strokeLineCap="round" />
+</vector>

@@ -1,0 +1,21 @@
+<resources>
+    <!-- Spacing tokens (spec 13.3) -->
+    <dimen name="space_4">4dp</dimen>
+    <dimen name="space_8">8dp</dimen>
+    <dimen name="space_12">12dp</dimen>
+    <dimen name="space_16">16dp</dimen>
+    <dimen name="space_24">24dp</dimen>
+    <dimen name="space_32">32dp</dimen>
+    <dimen name="screen_gutter">20dp</dimen>
+
+    <!-- Corner radii from the approved design -->
+    <dimen name="radius_card">16dp</dimen>
+    <dimen name="radius_card_large">24dp</dimen>
+    <dimen name="radius_nav">22dp</dimen>
+
+    <!-- Floating bottom navigation -->
+    <dimen name="nav_height">66dp</dimen>
+    <dimen name="nav_margin_horizontal">14dp</dimen>
+    <dimen name="nav_margin_top">12dp</dimen>
+    <dimen name="nav_margin_bottom">14dp</dimen>
+</resources>
