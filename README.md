@@ -23,7 +23,7 @@ The app is under development. This is where each feature stands.
 **Done**
 
 - App foundation: splash screen, five tabs, light/dark theme and the design fonts (bundled).
-- Still to come on these screens: Map, Saved and More are placeholders.
+- The Map, Saved and More tabs are still placeholders.
 - Route data: routes, stops and both directions packaged with the app and imported into a local Room database on first launch.
 - 32 simulated bus configurations (4 per service on each route).
 - Home screen with service cards and a featured route.
