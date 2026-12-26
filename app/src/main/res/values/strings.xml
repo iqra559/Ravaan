@@ -55,7 +55,7 @@
     <string name="group_red">RED BUS SERVICE</string>
     <string name="group_pink">PINK BUS SERVICE · WOMEN ONLY</string>
     <string name="group_ev">ELECTRIC BUS SERVICE</string>
-    <string name="route_name_spoken">%1$s to %2$s, both directions</string>
+    <string name="route_name_spoken">%1$s to %2$s</string>
     <plurals name="stop_count">
         <item quantity="one">%1$d stop</item>
         <item quantity="other">%1$d stops</item>

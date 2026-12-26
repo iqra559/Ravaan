@@ -1,34 +1,19 @@
 package com.example.mdaproject.presentation.passenger;
 
-import android.graphics.drawable.Drawable;
-import android.text.SpannableStringBuilder;
-import android.text.Spanned;
-import android.text.style.ImageSpan;
-import android.widget.TextView;
-
-import androidx.appcompat.content.res.AppCompatResources;
-
 import com.example.mdaproject.R;
+import com.example.mdaproject.databinding.ViewRouteEndsBinding;
 
-/** Shows "From [two-way arrow] To" using a vector icon, not a font character. */
+/** Fills the "From [arrow] To" line (view_route_ends.xml). */
 final class RouteNames {
 
     private RouteNames() {
     }
 
-    static void show(TextView view, String from, String to) {
-        Drawable arrow = AppCompatResources.getDrawable(view.getContext(), R.drawable.ic_two_way)
-                .mutate();
-        arrow.setTint(view.getCurrentTextColor());
-        arrow.setBounds(0, 0, arrow.getIntrinsicWidth(), arrow.getIntrinsicHeight());
-
-        SpannableStringBuilder text = new SpannableStringBuilder(from).append("  ");
-        int position = text.length();
-        text.append(" ").setSpan(new ImageSpan(arrow, ImageSpan.ALIGN_BASELINE),
-                position, position + 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        text.append("  ").append(to);
-        view.setText(text);
-        // Screen readers cannot read the icon.
-        view.setContentDescription(view.getContext().getString(R.string.route_name_spoken, from, to));
+    static void show(ViewRouteEndsBinding ends, String from, String to) {
+        ends.from.setText(from);
+        ends.to.setText(to);
+        // Screen readers cannot read the icon, so describe the whole line.
+        ends.getRoot().setContentDescription(
+                ends.getRoot().getContext().getString(R.string.route_name_spoken, from, to));
     }
 }

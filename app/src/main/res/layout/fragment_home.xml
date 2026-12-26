@@ -442,12 +442,9 @@
                 android:layout_weight="1"
                 android:orientation="vertical">
 
-                <TextView
-                    android:id="@+id/popular_name"
-                    style="@style/Text.Ravaan.SemiBold"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textSize="14sp" />
+                <include
+                    android:id="@+id/popular_ends"
+                    layout="@layout/view_route_ends" />
 
                 <TextView
                     android:id="@+id/popular_meta"
