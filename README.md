@@ -1,0 +1,102 @@
+# Ravaan
+
+**The City, Always Moving.**
+
+A simulated live bus tracking app for Karachi, built as a university Mobile Application Development course project.
+
+> **Simulated demo.** Ravaan does not track real buses. All bus movement and arrival times are simulated, and route lines and stop coordinates are approximate.
+
+## Problem
+
+Karachi bus passengers don't know where the Peoples Bus is or when the next one will arrive, so they wait at stops without information.
+
+## Solution
+
+Ravaan is a simulated live bus tracking demo that shows buses moving on real Karachi routes, with an estimated arrival time (ETA) at each stop.
+
+The movement is simulated, not real GPS. In a real deployment, the same app would read GPS positions sent by the buses.
+
+## Features
+
+The app is under development. This is where each feature stands.
+
+**Done**
+
+- App foundation: splash screen, five tabs (Home, Routes, Map, Saved, More) and light/dark theme. The tab screens are still placeholders.
+- Route data: routes, stops and both directions packaged with the app and imported into a local Room database on first launch.
+- 32 simulated bus configurations (4 per service on each route).
+
+**Planned**
+
+- Routes list with Red / Pink / EV filter, route details with ordered stops, search and favourites.
+- Map with route lines, stops and moving buses.
+- Live bus positions shared through Firebase, with ETA per stop and stale / paused / offline states.
+- Admin-only simulator controls (Start, Pause, Resume, Stop).
+- Nearby stops using optional foreground location. The location stays on the device.
+
+## Tech stack
+
+| Area | Choice |
+|---|---|
+| Language | Java |
+| UI | XML layouts with ViewBinding, Material components |
+| Local database | Room |
+| Live data (planned) | Firebase Realtime Database and Firebase Authentication |
+| Maps (planned) | MapLibre with OpenFreeMap |
+
+## Routes covered
+
+| Route | Services |
+|---|---|
+| R1 | Red, Pink |
+| R9 | Red, Pink |
+| R2 | Red |
+| R12 | Red |
+| EV-1 | EV |
+| EV-2 | EV |
+
+## Setup
+
+1. Install a recent version of Android Studio with Android SDK 37.
+2. Clone the repository:
+   ```
+   git clone https://github.com/iqra559/Ravaan.git
+   ```
+3. Open the folder in Android Studio and let Gradle sync.
+4. Run the `app` configuration on an emulator or phone (Android 7.0 / API 24 or newer).
+
+### Firebase (`google-services.json`)
+
+The current version builds and runs without Firebase. The live tracking features will need your own Firebase project:
+
+1. Create a project in the [Firebase console](https://console.firebase.google.com/).
+2. Add an Android app with the package name `com.example.mdaproject`.
+3. Download `google-services.json` and place it in the `app/` folder.
+
+This file is listed in `.gitignore` and is not committed. Do not add it to the repository.
+
+### Updating route data
+
+Route data is kept in [`docs/data/ravaan_route_data.csv`](docs/data/ravaan_route_data.csv). After editing it, run this from the project folder, then rebuild:
+
+```
+java tools/CsvToSeed.java
+```
+
+### Tests
+
+```
+./gradlew testDebugUnitTest
+```
+
+## Screenshots
+
+Coming soon.
+
+## Group members
+
+| Name | ID |
+|---|---|
+| Iqra | IU05-0323-0229 |
+| Ameen Dahani | 0124-0198 |
+| Bahzad Shah | 0124-0233 |
