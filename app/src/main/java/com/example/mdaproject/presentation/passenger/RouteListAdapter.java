@@ -93,7 +93,7 @@ class RouteListAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         binding.stripe.getBackground().mutate().setTint(color);
         binding.code.setText(row.routeCode);
         binding.code.setTextColor(color);
-        binding.name.setText(context.getString(R.string.route_name, row.fromName, row.toName));
+        RouteNames.show(binding.name, row.fromName, row.toName);
         String stops = context.getResources()
                 .getQuantityString(R.plurals.stop_count, row.stopCount, row.stopCount);
         binding.meta.setText(type == ServiceType.PINK

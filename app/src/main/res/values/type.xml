@@ -8,22 +8,28 @@
     <style name="Text.Ravaan">
         <item name="android:textColor">@color/ravaan_text_primary</item>
         <item name="android:fontFamily">@font/inter_regular</item>
+        <item name="fontFamily">@font/inter_regular</item>
         <item name="android:includeFontPadding">false</item>
     </style>
     <style name="Text.Ravaan.Medium">
         <item name="android:fontFamily">@font/inter_medium</item>
+        <item name="fontFamily">@font/inter_medium</item>
     </style>
     <style name="Text.Ravaan.SemiBold">
         <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="fontFamily">@font/inter_semibold</item>
     </style>
     <style name="Text.Ravaan.Bold">
         <item name="android:fontFamily">@font/inter_bold</item>
+        <item name="fontFamily">@font/inter_bold</item>
     </style>
     <style name="Text.Ravaan.Heading">
         <item name="android:fontFamily">@font/bricolage_bold</item>
+        <item name="fontFamily">@font/bricolage_bold</item>
     </style>
     <style name="Text.Ravaan.Display">
         <item name="android:fontFamily">@font/bricolage_extrabold</item>
+        <item name="fontFamily">@font/bricolage_extrabold</item>
     </style>
 
     <!-- Splash title -->

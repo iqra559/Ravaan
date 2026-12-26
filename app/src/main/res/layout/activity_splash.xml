@@ -50,6 +50,7 @@
             android:layout_marginTop="18dp"
             android:text="@string/tagline"
             android:fontFamily="@font/inter_regular"
+            app:fontFamily="@font/inter_regular"
             android:textColor="#D5D9D5"
             android:textSize="17sp" />
 
@@ -58,6 +59,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
             android:fontFamily="@font/noto_nastaliq_urdu"
+            app:fontFamily="@font/noto_nastaliq_urdu"
             android:lineSpacingMultiplier="1.5"
             android:text="@string/tagline_ur"
             android:textColor="#B9BFB9"

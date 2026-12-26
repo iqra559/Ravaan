@@ -76,7 +76,7 @@ public class HomeFragment extends Fragment {
         binding.popularStripe.getBackground().mutate().setTint(color);
         binding.popularCode.getBackground().mutate().setTint(color);
         binding.popularCode.setText(route.routeCode);
-        binding.popularName.setText(getString(R.string.route_name, route.fromName, route.toName));
+        RouteNames.show(binding.popularName, route.fromName, route.toName);
         binding.popularMeta.setText(getString(R.string.from_to_meta,
                 getString(ServiceStyle.shortName(ServiceType.valueOf(route.serviceType))),
                 getResources().getQuantityString(R.plurals.stop_count, route.stopCount, route.stopCount),

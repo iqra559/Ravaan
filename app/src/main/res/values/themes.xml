@@ -16,9 +16,9 @@
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
 
-        <!-- Inter is the body font; Bricolage Grotesque is used by the headline styles. -->
+        <!-- Default font. Do NOT also set the non-"android:" fontFamily here: AppCompat would use
+             it on every text view and override the fonts chosen in styles and layouts. -->
         <item name="android:fontFamily">@font/inter</item>
-        <item name="fontFamily">@font/inter</item>
 
         <item name="textAppearanceDisplayLarge">@style/TextAppearance.Ravaan.Theme.DisplayLarge</item>
         <item name="textAppearanceDisplayMedium">@style/TextAppearance.Ravaan.Theme.DisplayMedium</item>

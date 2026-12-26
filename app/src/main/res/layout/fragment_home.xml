@@ -424,7 +424,7 @@
 
             <TextView
                 android:id="@+id/popular_code"
-                style="@style/Text.Ravaan.Bold"
+                style="@style/Text.Ravaan.Display"
                 android:layout_width="wrap_content"
                 android:layout_height="30dp"
                 android:layout_marginStart="12dp"
