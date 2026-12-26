@@ -1,10 +1,10 @@
 <resources>
     <!-- Typography from the approved design. Headings/numbers: Bricolage Grotesque. Body: Inter. -->
     <style name="TextAppearance.Ravaan.Display" parent="TextAppearance.Material3.DisplaySmall">
-        <item name="android:fontFamily">@font/bricolage_grotesque</item>
-        <item name="fontFamily">@font/bricolage_grotesque</item>
+        <!-- The ExtraBold file itself: textFontWeight is ignored below API 28. -->
+        <item name="android:fontFamily">@font/bricolage_extrabold</item>
+        <item name="fontFamily">@font/bricolage_extrabold</item>
         <item name="android:textStyle">normal</item>
-        <item name="android:textFontWeight">800</item>
         <item name="android:textSize">50sp</item>
         <item name="android:letterSpacing">0.06</item>
     </style>
