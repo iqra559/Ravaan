@@ -116,7 +116,8 @@ public class CsvToSeed {
                     + "],\"directions\":[\n" + direction(routeId, "A", a) + ",\n"
                     + direction(routeId, "B", b) + "]}");
 
-            // Buses 1 and 2 start on A, 3 and 4 on B; odd buses at 15% of the line, even at 60%.
+            // Buses 1 and 2 start on A, 3 and 4 on B. Odd and even buses start at 15% and 60% of
+            // the line; PINK starts at 30% and 75% so it never sits on top of a RED bus.
             for (String service : serviceList) {
                 for (int n = 1; n <= BUSES_PER_SERVICE; n++) {
                     String busId = "SIM-" + routeId + (service.equals("EV") ? "" : "-" + service)
@@ -124,7 +125,7 @@ public class CsvToSeed {
                     busJson.add("{\"busId\":" + quote(busId) + ",\"routeId\":" + quote(routeId)
                             + ",\"serviceType\":" + quote(service)
                             + ",\"initialDirectionId\":" + quote(routeId + (n <= 2 ? "_A" : "_B"))
-                            + ",\"initialFraction\":" + (n % 2 == 1 ? "0.15" : "0.60") + "}");
+                            + ",\"initialFraction\":" + startFraction(service, n) + "}");
                 }
             }
         }
@@ -138,6 +139,14 @@ public class CsvToSeed {
         Files.writeString(OUT, out, StandardCharsets.UTF_8);
         System.out.println("Wrote " + OUT + ": " + routes.size() + " routes, " + stops.size()
                 + " stops, " + busJson.size() + " buses");
+    }
+
+    private static String startFraction(String service, int busNumber) {
+        boolean odd = busNumber % 2 == 1;
+        if (service.equals("PINK")) {
+            return odd ? "0.30" : "0.75";
+        }
+        return odd ? "0.15" : "0.60";
     }
 
     private static String direction(String routeId, String code, List<Row> rows) {

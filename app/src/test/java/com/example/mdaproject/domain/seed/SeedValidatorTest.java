@@ -62,6 +62,24 @@ public class SeedValidatorTest {
     }
 
     @Test
+    public void pinkBusesDoNotStartOnTopOfRedBuses() {
+        for (SeedData.Bus red : seed.buses) {
+            for (SeedData.Bus pink : seed.buses) {
+                if (red.routeId.equals(pink.routeId) && red.serviceType.equals("RED")
+                        && pink.serviceType.equals("PINK")) {
+                    double gap = Math.abs(positionAlongA(red) - positionAlongA(pink));
+                    assertTrue(red.busId + " and " + pink.busId, gap > 0.09);
+                }
+            }
+        }
+    }
+
+    /** Where a bus starts, measured along direction A (B is the same line backwards). */
+    private static double positionAlongA(SeedData.Bus bus) {
+        return bus.initialDirectionId.endsWith("_A") ? bus.initialFraction : 1 - bus.initialFraction;
+    }
+
+    @Test
     public void rejectsDuplicatePointSequence() {
         firstDirection().points.get(1).sequence = 0;
         assertRejected("point sequences");
