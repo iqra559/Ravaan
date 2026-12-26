@@ -20,8 +20,8 @@ public interface FavouriteDao {
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     void addStop(FavouriteStop favourite);
 
-    @Query("DELETE FROM favourite_route WHERE routeId = :routeId")
-    void removeRoute(String routeId);
+    @Query("DELETE FROM favourite_route WHERE routeId = :routeId AND serviceType = :serviceType")
+    void removeRoute(String routeId, String serviceType);
 
     @Query("DELETE FROM favourite_stop WHERE stopId = :stopId")
     void removeStop(String stopId);

@@ -26,14 +26,15 @@ import com.example.mdaproject.data.local.entity.ServiceCategory;
 import com.example.mdaproject.data.local.entity.Stop;
 
 /**
- * Room database (spec section 10). Version 2 added the route, favourite and bus tables.
+ * Room database (spec section 10). Version 2 added the route, favourite and bus tables;
+ * version 3 stores favourite routes per service.
  * For every later change bump the version and add a migration; never use destructive migration.
  */
 @Database(
         entities = {DataSetMeta.class, ServiceCategory.class, Route.class, RouteService.class,
                 Stop.class, RouteDirection.class, RoutePoint.class, RouteStop.class,
                 FavouriteRoute.class, FavouriteStop.class, FleetBusConfig.class},
-        version = 2,
+        version = 3,
         exportSchema = true,
         autoMigrations = {@AutoMigration(from = 1, to = 2)})
 public abstract class AppDatabase extends RoomDatabase {
@@ -54,6 +55,7 @@ public abstract class AppDatabase extends RoomDatabase {
 
     public static AppDatabase create(Context context) {
         return Room.databaseBuilder(context.getApplicationContext(), AppDatabase.class, DB_NAME)
+                .addMigrations(Migrations.FROM_2_TO_3)
                 .build();
     }
 }

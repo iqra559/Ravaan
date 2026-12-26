@@ -7,4 +7,10 @@
     <color name="ravaan_text_secondary">#FFB9BFB9</color>
     <color name="ravaan_primary">#FFF4F1EA</color>
     <color name="ravaan_on_primary">#FF1D211F</color>
+    <color name="ravaan_text_muted">#FF8C928E</color>
+    <color name="ravaan_control_border">#FF3A403C</color>
+    <color name="ravaan_button_border">#FF3A403C</color>
+    <color name="ravaan_segment_track">#FF2C312E</color>
+    <color name="ravaan_badge_bg">#FF2C312E</color>
+    <color name="ravaan_badge_text">#FFD5D9D5</color>
 </resources>

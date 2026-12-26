@@ -70,6 +70,7 @@ public abstract class DataImportDao {
         upsertStops(data.stops);
 
         insertRouteServices(data.routeServices);
+        deleteFavouritesOfRemovedServices();
         insertDirections(data.directions);
         insertRoutePoints(data.points);
         insertRouteStops(data.routeStops);
@@ -97,6 +98,11 @@ public abstract class DataImportDao {
 
     @Query("DELETE FROM favourite_route WHERE routeId NOT IN (:keep)")
     abstract void deleteObsoleteFavouriteRoutes(List<String> keep);
+
+    @Query("DELETE FROM favourite_route WHERE NOT EXISTS (SELECT 1 FROM route_service s "
+            + "WHERE s.routeId = favourite_route.routeId "
+            + "AND s.serviceType = favourite_route.serviceType)")
+    abstract void deleteFavouritesOfRemovedServices();
 
     @Query("DELETE FROM favourite_stop WHERE stopId NOT IN (:keep)")
     abstract void deleteObsoleteFavouriteStops(List<String> keep);

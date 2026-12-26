@@ -30,4 +30,9 @@
         android:name="com.example.mdaproject.presentation.passenger.MoreFragment"
         android:label="@string/nav_more"
         tools:layout="@layout/fragment_placeholder" />
+    <!-- Not a tab: the bottom bar is hidden here (see MainActivity). -->
+    <fragment
+        android:id="@+id/routeDetailFragment"
+        android:name="com.example.mdaproject.presentation.passenger.RouteDetailFragment"
+        tools:layout="@layout/fragment_route_detail" />
 </navigation>

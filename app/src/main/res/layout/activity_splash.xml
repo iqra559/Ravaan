@@ -49,7 +49,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="18dp"
             android:text="@string/tagline"
-            android:textAppearance="@style/TextAppearance.Ravaan.Body"
+            android:fontFamily="@font/inter_regular"
             android:textColor="#D5D9D5"
             android:textSize="17sp" />
 

@@ -1,8 +1,10 @@
 package com.example.mdaproject;
 
 import android.os.Bundle;
+import android.view.View;
 
 import androidx.activity.EdgeToEdge;
+import androidx.annotation.IdRes;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -17,6 +19,7 @@ import com.example.mdaproject.databinding.ActivityMainBinding;
 public class MainActivity extends AppCompatActivity {
 
     private ActivityMainBinding binding;
+    private NavController navController;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -35,7 +38,17 @@ public class MainActivity extends AppCompatActivity {
 
         NavHostFragment navHost = (NavHostFragment) getSupportFragmentManager()
                 .findFragmentById(R.id.nav_host);
-        NavController navController = navHost.getNavController();
+        navController = navHost.getNavController();
         NavigationUI.setupWithNavController(binding.bottomNav, navController);
+        // The route ribbon has its own bar at the bottom, as in the design.
+        navController.addOnDestinationChangedListener((controller, destination, args) ->
+                binding.bottomNav.setVisibility(destination.getId() == R.id.routeDetailFragment
+                        ? View.GONE : View.VISIBLE));
+    }
+
+    /** Switches to a tab and shows its first screen. */
+    public void openTab(@IdRes int tabId) {
+        binding.bottomNav.setSelectedItemId(tabId);
+        navController.popBackStack(tabId, false);
     }
 }

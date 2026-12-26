@@ -30,4 +30,13 @@
     <color name="ravaan_text_secondary">#FF5A615C</color>
     <color name="ravaan_primary">#FF1D211F</color>
     <color name="ravaan_on_primary">#FFF4F1EA</color>
+
+    <color name="ravaan_text_muted">#FF8C928E</color>
+    <color name="ravaan_control_border">#FFD9D3C6</color>
+    <color name="ravaan_button_border">#FFE1DBCE</color>
+    <color name="ravaan_segment_track">#FFE8E3D8</color>
+    <color name="ravaan_badge_bg">#FFEFEBE2</color>
+    <color name="ravaan_badge_text">#FF3E4541</color>
+    <color name="card_dark_track">#FF3B403D</color>
+    <color name="on_card_dark_body">#FFD5D9D5</color>
 </resources>

@@ -1,0 +1,697 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 3,
+    "identityHash": "a7b4f698617b3cd96bbdd7a412009c7a",
+    "entities": [
+      {
+        "tableName": "data_set_meta",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`singletonId` INTEGER NOT NULL, `routeDataVersion` TEXT NOT NULL, `importedAt` INTEGER NOT NULL, `sourceNotes` TEXT NOT NULL, PRIMARY KEY(`singletonId`))",
+        "fields": [
+          {
+            "fieldPath": "singletonId",
+            "columnName": "singletonId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "routeDataVersion",
+            "columnName": "routeDataVersion",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "importedAt",
+            "columnName": "importedAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sourceNotes",
+            "columnName": "sourceNotes",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "singletonId"
+          ]
+        }
+      },
+      {
+        "tableName": "service_category",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`serviceType` TEXT NOT NULL, `nameEn` TEXT NOT NULL, `nameUr` TEXT NOT NULL, `colorToken` TEXT NOT NULL, PRIMARY KEY(`serviceType`))",
+        "fields": [
+          {
+            "fieldPath": "serviceType",
+            "columnName": "serviceType",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nameEn",
+            "columnName": "nameEn",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nameUr",
+            "columnName": "nameUr",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "colorToken",
+            "columnName": "colorToken",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "serviceType"
+          ]
+        }
+      },
+      {
+        "tableName": "route",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`routeId` TEXT NOT NULL, `routeCode` TEXT NOT NULL, `nameEn` TEXT NOT NULL, `nameUr` TEXT, `routeStatus` TEXT NOT NULL, PRIMARY KEY(`routeId`))",
+        "fields": [
+          {
+            "fieldPath": "routeId",
+            "columnName": "routeId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "routeCode",
+            "columnName": "routeCode",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nameEn",
+            "columnName": "nameEn",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nameUr",
+            "columnName": "nameUr",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "routeStatus",
+            "columnName": "routeStatus",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "routeId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_route_routeCode",
+            "unique": true,
+            "columnNames": [
+              "routeCode"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_route_routeCode` ON `${TABLE_NAME}` (`routeCode`)"
+          }
+        ]
+      },
+      {
+        "tableName": "route_service",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`routeId` TEXT NOT NULL, `serviceType` TEXT NOT NULL, PRIMARY KEY(`routeId`, `serviceType`), FOREIGN KEY(`routeId`) REFERENCES `route`(`routeId`) ON UPDATE NO ACTION ON DELETE NO ACTION , FOREIGN KEY(`serviceType`) REFERENCES `service_category`(`serviceType`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
+        "fields": [
+          {
+            "fieldPath": "routeId",
+            "columnName": "routeId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "serviceType",
+            "columnName": "serviceType",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "routeId",
+            "serviceType"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_route_service_serviceType",
+            "unique": false,
+            "columnNames": [
+              "serviceType"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_route_service_serviceType` ON `${TABLE_NAME}` (`serviceType`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "route",
+            "onDelete": "NO ACTION",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "routeId"
+            ],
+            "referencedColumns": [
+              "routeId"
+            ]
+          },
+          {
+            "table": "service_category",
+            "onDelete": "NO ACTION",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "serviceType"
+            ],
+            "referencedColumns": [
+              "serviceType"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "stop",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`stopId` TEXT NOT NULL, `nameEn` TEXT NOT NULL, `nameUr` TEXT, `latitude` REAL NOT NULL, `longitude` REAL NOT NULL, `sourceRef` TEXT, `verificationStatus` TEXT NOT NULL, PRIMARY KEY(`stopId`))",
+        "fields": [
+          {
+            "fieldPath": "stopId",
+            "columnName": "stopId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nameEn",
+            "columnName": "nameEn",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nameUr",
+            "columnName": "nameUr",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "latitude",
+            "columnName": "latitude",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "longitude",
+            "columnName": "longitude",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sourceRef",
+            "columnName": "sourceRef",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "verificationStatus",
+            "columnName": "verificationStatus",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "stopId"
+          ]
+        }
+      },
+      {
+        "tableName": "route_direction",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`directionId` TEXT NOT NULL, `routeId` TEXT NOT NULL, `directionCode` TEXT NOT NULL, `startStopId` TEXT NOT NULL, `endStopId` TEXT NOT NULL, `totalDistanceMeters` REAL NOT NULL, PRIMARY KEY(`directionId`), FOREIGN KEY(`routeId`) REFERENCES `route`(`routeId`) ON UPDATE NO ACTION ON DELETE NO ACTION , FOREIGN KEY(`startStopId`) REFERENCES `stop`(`stopId`) ON UPDATE NO ACTION ON DELETE NO ACTION , FOREIGN KEY(`endStopId`) REFERENCES `stop`(`stopId`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
+        "fields": [
+          {
+            "fieldPath": "directionId",
+            "columnName": "directionId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "routeId",
+            "columnName": "routeId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "directionCode",
+            "columnName": "directionCode",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "startStopId",
+            "columnName": "startStopId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "endStopId",
+            "columnName": "endStopId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "totalDistanceMeters",
+            "columnName": "totalDistanceMeters",
+            "affinity": "REAL",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "directionId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_route_direction_routeId_directionCode",
+            "unique": true,
+            "columnNames": [
+              "routeId",
+              "directionCode"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_route_direction_routeId_directionCode` ON `${TABLE_NAME}` (`routeId`, `directionCode`)"
+          },
+          {
+            "name": "index_route_direction_startStopId",
+            "unique": false,
+            "columnNames": [
+              "startStopId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_route_direction_startStopId` ON `${TABLE_NAME}` (`startStopId`)"
+          },
+          {
+            "name": "index_route_direction_endStopId",
+            "unique": false,
+            "columnNames": [
+              "endStopId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_route_direction_endStopId` ON `${TABLE_NAME}` (`endStopId`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "route",
+            "onDelete": "NO ACTION",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "routeId"
+            ],
+            "referencedColumns": [
+              "routeId"
+            ]
+          },
+          {
+            "table": "stop",
+            "onDelete": "NO ACTION",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "startStopId"
+            ],
+            "referencedColumns": [
+              "stopId"
+            ]
+          },
+          {
+            "table": "stop",
+            "onDelete": "NO ACTION",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "endStopId"
+            ],
+            "referencedColumns": [
+              "stopId"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "route_point",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`directionId` TEXT NOT NULL, `pointSequence` INTEGER NOT NULL, `latitude` REAL NOT NULL, `longitude` REAL NOT NULL, `pointType` TEXT NOT NULL, `cumulativeMeters` REAL NOT NULL, PRIMARY KEY(`directionId`, `pointSequence`), FOREIGN KEY(`directionId`) REFERENCES `route_direction`(`directionId`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
+        "fields": [
+          {
+            "fieldPath": "directionId",
+            "columnName": "directionId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "pointSequence",
+            "columnName": "pointSequence",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "latitude",
+            "columnName": "latitude",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "longitude",
+            "columnName": "longitude",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "pointType",
+            "columnName": "pointType",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "cumulativeMeters",
+            "columnName": "cumulativeMeters",
+            "affinity": "REAL",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "directionId",
+            "pointSequence"
+          ]
+        },
+        "foreignKeys": [
+          {
+            "table": "route_direction",
+            "onDelete": "NO ACTION",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "directionId"
+            ],
+            "referencedColumns": [
+              "directionId"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "route_stop",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`directionId` TEXT NOT NULL, `sequenceNo` INTEGER NOT NULL, `stopId` TEXT NOT NULL, `anchorPointSequence` INTEGER NOT NULL, `isKeyStop` INTEGER NOT NULL, `dwellOverrideSeconds` INTEGER, PRIMARY KEY(`directionId`, `sequenceNo`), FOREIGN KEY(`stopId`) REFERENCES `stop`(`stopId`) ON UPDATE NO ACTION ON DELETE NO ACTION , FOREIGN KEY(`directionId`, `anchorPointSequence`) REFERENCES `route_point`(`directionId`, `pointSequence`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
+        "fields": [
+          {
+            "fieldPath": "directionId",
+            "columnName": "directionId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sequenceNo",
+            "columnName": "sequenceNo",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "stopId",
+            "columnName": "stopId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "anchorPointSequence",
+            "columnName": "anchorPointSequence",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isKeyStop",
+            "columnName": "isKeyStop",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "dwellOverrideSeconds",
+            "columnName": "dwellOverrideSeconds",
+            "affinity": "INTEGER"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "directionId",
+            "sequenceNo"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_route_stop_stopId",
+            "unique": false,
+            "columnNames": [
+              "stopId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_route_stop_stopId` ON `${TABLE_NAME}` (`stopId`)"
+          },
+          {
+            "name": "index_route_stop_directionId_anchorPointSequence",
+            "unique": false,
+            "columnNames": [
+              "directionId",
+              "anchorPointSequence"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_route_stop_directionId_anchorPointSequence` ON `${TABLE_NAME}` (`directionId`, `anchorPointSequence`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "stop",
+            "onDelete": "NO ACTION",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "stopId"
+            ],
+            "referencedColumns": [
+              "stopId"
+            ]
+          },
+          {
+            "table": "route_point",
+            "onDelete": "NO ACTION",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "directionId",
+              "anchorPointSequence"
+            ],
+            "referencedColumns": [
+              "directionId",
+              "pointSequence"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "favourite_route",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`routeId` TEXT NOT NULL, `serviceType` TEXT NOT NULL, `createdAt` INTEGER NOT NULL, PRIMARY KEY(`routeId`, `serviceType`), FOREIGN KEY(`routeId`) REFERENCES `route`(`routeId`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
+        "fields": [
+          {
+            "fieldPath": "routeId",
+            "columnName": "routeId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "serviceType",
+            "columnName": "serviceType",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "createdAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "routeId",
+            "serviceType"
+          ]
+        },
+        "foreignKeys": [
+          {
+            "table": "route",
+            "onDelete": "NO ACTION",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "routeId"
+            ],
+            "referencedColumns": [
+              "routeId"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "favourite_stop",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`stopId` TEXT NOT NULL, `createdAt` INTEGER NOT NULL, PRIMARY KEY(`stopId`), FOREIGN KEY(`stopId`) REFERENCES `stop`(`stopId`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
+        "fields": [
+          {
+            "fieldPath": "stopId",
+            "columnName": "stopId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "createdAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "stopId"
+          ]
+        },
+        "foreignKeys": [
+          {
+            "table": "stop",
+            "onDelete": "NO ACTION",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "stopId"
+            ],
+            "referencedColumns": [
+              "stopId"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "fleet_bus_config",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`busId` TEXT NOT NULL, `routeId` TEXT NOT NULL, `serviceType` TEXT NOT NULL, `initialDirectionId` TEXT NOT NULL, `initialFraction` REAL NOT NULL, `enabled` INTEGER NOT NULL, `speedOverrideKmh` REAL, PRIMARY KEY(`busId`), FOREIGN KEY(`routeId`) REFERENCES `route`(`routeId`) ON UPDATE NO ACTION ON DELETE NO ACTION , FOREIGN KEY(`initialDirectionId`) REFERENCES `route_direction`(`directionId`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
+        "fields": [
+          {
+            "fieldPath": "busId",
+            "columnName": "busId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "routeId",
+            "columnName": "routeId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "serviceType",
+            "columnName": "serviceType",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "initialDirectionId",
+            "columnName": "initialDirectionId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "initialFraction",
+            "columnName": "initialFraction",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "enabled",
+            "columnName": "enabled",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "speedOverrideKmh",
+            "columnName": "speedOverrideKmh",
+            "affinity": "REAL"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "busId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_fleet_bus_config_routeId",
+            "unique": false,
+            "columnNames": [
+              "routeId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_fleet_bus_config_routeId` ON `${TABLE_NAME}` (`routeId`)"
+          },
+          {
+            "name": "index_fleet_bus_config_initialDirectionId",
+            "unique": false,
+            "columnNames": [
+              "initialDirectionId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_fleet_bus_config_initialDirectionId` ON `${TABLE_NAME}` (`initialDirectionId`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "route",
+            "onDelete": "NO ACTION",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "routeId"
+            ],
+            "referencedColumns": [
+              "routeId"
+            ]
+          },
+          {
+            "table": "route_direction",
+            "onDelete": "NO ACTION",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "initialDirectionId"
+            ],
+            "referencedColumns": [
+              "directionId"
+            ]
+          }
+        ]
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'a7b4f698617b3cd96bbdd7a412009c7a')"
+    ]
+  }
+}

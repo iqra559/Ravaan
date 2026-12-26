@@ -19,6 +19,22 @@
         <!-- Inter is the body font; Bricolage Grotesque is used by the headline styles. -->
         <item name="android:fontFamily">@font/inter</item>
         <item name="fontFamily">@font/inter</item>
+
+        <item name="textAppearanceDisplayLarge">@style/TextAppearance.Ravaan.Theme.DisplayLarge</item>
+        <item name="textAppearanceDisplayMedium">@style/TextAppearance.Ravaan.Theme.DisplayMedium</item>
+        <item name="textAppearanceDisplaySmall">@style/TextAppearance.Ravaan.Theme.DisplaySmall</item>
+        <item name="textAppearanceHeadlineLarge">@style/TextAppearance.Ravaan.Theme.HeadlineLarge</item>
+        <item name="textAppearanceHeadlineMedium">@style/TextAppearance.Ravaan.Theme.HeadlineMedium</item>
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.Ravaan.Theme.HeadlineSmall</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.Ravaan.Theme.TitleLarge</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.Ravaan.Theme.TitleMedium</item>
+        <item name="textAppearanceTitleSmall">@style/TextAppearance.Ravaan.Theme.TitleSmall</item>
+        <item name="textAppearanceBodyLarge">@style/TextAppearance.Ravaan.Theme.BodyLarge</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.Ravaan.Theme.BodyMedium</item>
+        <item name="textAppearanceBodySmall">@style/TextAppearance.Ravaan.Theme.BodySmall</item>
+        <item name="textAppearanceLabelLarge">@style/TextAppearance.Ravaan.Theme.LabelLarge</item>
+        <item name="textAppearanceLabelMedium">@style/TextAppearance.Ravaan.Theme.LabelMedium</item>
+        <item name="textAppearanceLabelSmall">@style/TextAppearance.Ravaan.Theme.LabelSmall</item>
     </style>
 
     <style name="Theme.Ravaan" parent="Base.Theme.Ravaan" />

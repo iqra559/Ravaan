@@ -1,50 +1,114 @@
 <resources>
-    <!-- Typography from the approved design. Headings/numbers: Bricolage Grotesque. Body: Inter. -->
+    <!--
+        Fonts from the approved design: Bricolage Grotesque for headings and big numbers,
+        Inter for everything else. Each style names the exact font file, because
+        textFontWeight is ignored below API 28.
+    -->
+    <style name="Text" />
+    <style name="Text.Ravaan">
+        <item name="android:textColor">@color/ravaan_text_primary</item>
+        <item name="android:fontFamily">@font/inter_regular</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+    <style name="Text.Ravaan.Medium">
+        <item name="android:fontFamily">@font/inter_medium</item>
+    </style>
+    <style name="Text.Ravaan.SemiBold">
+        <item name="android:fontFamily">@font/inter_semibold</item>
+    </style>
+    <style name="Text.Ravaan.Bold">
+        <item name="android:fontFamily">@font/inter_bold</item>
+    </style>
+    <style name="Text.Ravaan.Heading">
+        <item name="android:fontFamily">@font/bricolage_bold</item>
+    </style>
+    <style name="Text.Ravaan.Display">
+        <item name="android:fontFamily">@font/bricolage_extrabold</item>
+    </style>
+
+    <!-- Splash title -->
     <style name="TextAppearance.Ravaan.Display" parent="TextAppearance.Material3.DisplaySmall">
-        <!-- The ExtraBold file itself: textFontWeight is ignored below API 28. -->
         <item name="android:fontFamily">@font/bricolage_extrabold</item>
         <item name="fontFamily">@font/bricolage_extrabold</item>
-        <item name="android:textStyle">normal</item>
         <item name="android:textSize">50sp</item>
         <item name="android:letterSpacing">0.06</item>
     </style>
 
-    <style name="TextAppearance.Ravaan.Headline" parent="TextAppearance.Material3.TitleLarge">
-        <item name="android:fontFamily">@font/bricolage_grotesque</item>
-        <item name="fontFamily">@font/bricolage_grotesque</item>
-        <item name="android:textFontWeight">700</item>
-        <item name="android:textSize">18sp</item>
+    <!--
+        Material components set their own font through these theme text appearances, which
+        would override the theme's fontFamily. So each one is replaced.
+    -->
+    <style name="TextAppearance.Ravaan.Theme.DisplayLarge" parent="TextAppearance.Material3.DisplayLarge">
+        <item name="android:fontFamily">@font/bricolage_extrabold</item>
+        <item name="fontFamily">@font/bricolage_extrabold</item>
     </style>
-
-    <style name="TextAppearance.Ravaan.BigNumber" parent="TextAppearance.Material3.DisplaySmall">
-        <item name="android:fontFamily">@font/bricolage_grotesque</item>
-        <item name="fontFamily">@font/bricolage_grotesque</item>
-        <item name="android:textFontWeight">800</item>
-        <item name="android:textSize">44sp</item>
-        <item name="android:letterSpacing">-0.02</item>
+    <style name="TextAppearance.Ravaan.Theme.DisplayMedium" parent="TextAppearance.Material3.DisplayMedium">
+        <item name="android:fontFamily">@font/bricolage_extrabold</item>
+        <item name="fontFamily">@font/bricolage_extrabold</item>
     </style>
-
-    <style name="TextAppearance.Ravaan.Body" parent="TextAppearance.Material3.BodyLarge">
-        <item name="android:fontFamily">@font/inter</item>
-        <item name="fontFamily">@font/inter</item>
-        <item name="android:textSize">15sp</item>
+    <style name="TextAppearance.Ravaan.Theme.DisplaySmall" parent="TextAppearance.Material3.DisplaySmall">
+        <item name="android:fontFamily">@font/bricolage_extrabold</item>
+        <item name="fontFamily">@font/bricolage_extrabold</item>
     </style>
-
-    <style name="TextAppearance.Ravaan.Caption" parent="TextAppearance.Material3.BodySmall">
-        <item name="android:fontFamily">@font/inter</item>
-        <item name="fontFamily">@font/inter</item>
-        <item name="android:textSize">12sp</item>
+    <style name="TextAppearance.Ravaan.Theme.HeadlineLarge" parent="TextAppearance.Material3.HeadlineLarge">
+        <item name="android:fontFamily">@font/bricolage_bold</item>
+        <item name="fontFamily">@font/bricolage_bold</item>
+    </style>
+    <style name="TextAppearance.Ravaan.Theme.HeadlineMedium" parent="TextAppearance.Material3.HeadlineMedium">
+        <item name="android:fontFamily">@font/bricolage_bold</item>
+        <item name="fontFamily">@font/bricolage_bold</item>
+    </style>
+    <style name="TextAppearance.Ravaan.Theme.HeadlineSmall" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="android:fontFamily">@font/bricolage_bold</item>
+        <item name="fontFamily">@font/bricolage_bold</item>
+    </style>
+    <style name="TextAppearance.Ravaan.Theme.TitleLarge" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:fontFamily">@font/bricolage_bold</item>
+        <item name="fontFamily">@font/bricolage_bold</item>
+    </style>
+    <style name="TextAppearance.Ravaan.Theme.TitleMedium" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="fontFamily">@font/inter_semibold</item>
+    </style>
+    <style name="TextAppearance.Ravaan.Theme.TitleSmall" parent="TextAppearance.Material3.TitleSmall">
+        <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="fontFamily">@font/inter_semibold</item>
+    </style>
+    <style name="TextAppearance.Ravaan.Theme.BodyLarge" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:fontFamily">@font/inter_regular</item>
+        <item name="fontFamily">@font/inter_regular</item>
+    </style>
+    <style name="TextAppearance.Ravaan.Theme.BodyMedium" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:fontFamily">@font/inter_regular</item>
+        <item name="fontFamily">@font/inter_regular</item>
+    </style>
+    <style name="TextAppearance.Ravaan.Theme.BodySmall" parent="TextAppearance.Material3.BodySmall">
+        <item name="android:fontFamily">@font/inter_regular</item>
+        <item name="fontFamily">@font/inter_regular</item>
+    </style>
+    <style name="TextAppearance.Ravaan.Theme.LabelLarge" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="fontFamily">@font/inter_semibold</item>
+    </style>
+    <style name="TextAppearance.Ravaan.Theme.LabelMedium" parent="TextAppearance.Material3.LabelMedium">
+        <item name="android:fontFamily">@font/inter_medium</item>
+        <item name="fontFamily">@font/inter_medium</item>
+    </style>
+    <style name="TextAppearance.Ravaan.Theme.LabelSmall" parent="TextAppearance.Material3.LabelSmall">
+        <item name="android:fontFamily">@font/inter_medium</item>
+        <item name="fontFamily">@font/inter_medium</item>
     </style>
 
     <style name="TextAppearance.Ravaan.NavLabel" parent="TextAppearance.Material3.LabelSmall">
-        <item name="android:fontFamily">@font/inter</item>
-        <item name="fontFamily">@font/inter</item>
+        <item name="android:fontFamily">@font/inter_medium</item>
+        <item name="fontFamily">@font/inter_medium</item>
         <item name="android:textSize">11sp</item>
         <item name="android:letterSpacing">0</item>
     </style>
 
     <style name="TextAppearance.Ravaan.NavLabel.Active">
-        <item name="android:textFontWeight">600</item>
+        <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="fontFamily">@font/inter_semibold</item>
     </style>
 
     <!-- Floating dark rounded bottom navigation -->

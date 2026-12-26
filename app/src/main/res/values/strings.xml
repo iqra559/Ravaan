@@ -22,4 +22,61 @@
     <string name="simulated">Simulated</string>
     <string name="simulation_disclosure">Every bus position, speed and arrival time in Ravaan is simulated for a university demonstration. It does not show real Karachi buses.</string>
     <string name="route_lines_approximate">Route lines are approximate.</string>
+
+    <!-- Home -->
+    <string name="tagline_short">The City, Always Moving</string>
+    <string name="notifications">Notifications</string>
+    <string name="search_hint">Where to go? Stop or route</string>
+    <string name="search_filters">Search filters</string>
+    <string name="coming_soon">Coming in a later phase</string>
+    <string name="next_bus_label">Next bus at your stop</string>
+    <string name="simulator_not_running">Simulator not running</string>
+    <string name="next_bus_hint">Arrival times appear while the simulator runs.</string>
+    <string name="bus_services">Bus services</string>
+    <string name="red_bus">Red Bus</string>
+    <string name="pink_bus">Pink Bus</string>
+    <string name="electric_bus">Electric Bus</string>
+    <string name="women_only_suffix">%1$s · women only</string>
+    <string name="nearby_stops">Nearby stops</string>
+    <string name="within_2km">within 2 km</string>
+    <string name="location_off">Location off</string>
+    <string name="location_off_hint">Nearby stops will appear here when location is added. Your location will stay on this phone.</string>
+    <string name="popular_route">Popular route</string>
+    <string name="from_to_meta">%1$s · %2$s · %3$s</string>
+
+    <!-- Routes -->
+    <string name="routes_title">Routes</string>
+    <string name="routes_summary">PEOPLES BUS SERVICE · %1$d ROUTES · %2$d SERVICES</string>
+    <string name="search_routes">Search routes</string>
+    <string name="filter_all">All (%1$d)</string>
+    <string name="filter_red">Red (%1$d)</string>
+    <string name="filter_pink">Pink (%1$d)</string>
+    <string name="filter_ev">EV (%1$d)</string>
+    <string name="group_red">RED BUS SERVICE</string>
+    <string name="group_pink">PINK BUS SERVICE · WOMEN ONLY</string>
+    <string name="group_ev">ELECTRIC BUS SERVICE</string>
+    <string name="route_name">%1$s ⇄ %2$s</string>
+    <plurals name="stop_count">
+        <item quantity="one">%1$d stop</item>
+        <item quantity="other">%1$d stops</item>
+    </plurals>
+    <plurals name="bus_count">
+        <item quantity="one">%1$d bus</item>
+        <item quantity="other">%1$d buses</item>
+    </plurals>
+    <string name="women_only_meta">Women only · %1$s</string>
+    <string name="save_route">Save route %1$s</string>
+    <string name="remove_saved_route">Remove saved route %1$s</string>
+
+    <!-- Route details -->
+    <string name="back">Back</string>
+    <string name="service_red">Red</string>
+    <string name="service_pink">Pink · women only</string>
+    <string name="service_ev">Electric</string>
+    <string name="no_buses_running">%1$s · No simulated buses running</string>
+    <string name="from_to">%1$s → %2$s</string>
+    <string name="direction_up">Up · to %1$s</string>
+    <string name="direction_down">Down · to %1$s</string>
+    <string name="ribbon_disclosure">Bus positions and times are simulated for this demo. Route line is approximate.</string>
+    <string name="open_map">Map →</string>
 </resources>

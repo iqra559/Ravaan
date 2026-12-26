@@ -10,7 +10,7 @@
         android:id="@+id/title"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:textAppearance="@style/TextAppearance.Ravaan.Headline"
+        android:textAppearance="@style/TextAppearance.Ravaan.Theme.TitleLarge"
         android:textColor="@color/ravaan_text_primary"
         android:textSize="28sp" />
 
@@ -21,6 +21,6 @@
         android:layout_marginTop="@dimen/space_8"
         android:gravity="center"
         android:text="@string/placeholder_subtitle"
-        android:textAppearance="@style/TextAppearance.Ravaan.Body"
+        android:textAppearance="@style/TextAppearance.Ravaan.Theme.BodyLarge"
         android:textColor="@color/ravaan_text_secondary" />
 </LinearLayout>

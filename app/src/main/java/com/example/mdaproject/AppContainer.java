@@ -3,6 +3,7 @@ package com.example.mdaproject;
 import android.content.Context;
 
 import com.example.mdaproject.data.local.AppDatabase;
+import com.example.mdaproject.data.repository.RouteRepository;
 
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -20,6 +21,10 @@ public class AppContainer {
 
     AppContainer(Context appContext) {
         this.appContext = appContext.getApplicationContext();
+    }
+
+    public RouteRepository getRouteRepository() {
+        return new RouteRepository(getDatabase(), ioExecutor);
     }
 
     public ExecutorService getIoExecutor() {

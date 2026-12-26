@@ -41,6 +41,7 @@ public class SeedReimportTest {
 
             FavouriteRoute route = new FavouriteRoute();
             route.routeId = "R1";
+            route.serviceType = "PINK";
             db.favouriteDao().addRoute(route);
             FavouriteStop stop = new FavouriteStop();
             stop.stopId = "tower";
