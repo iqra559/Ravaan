@@ -32,13 +32,6 @@
         <item name="fontFamily">@font/bricolage_extrabold</item>
     </style>
 
-    <!-- Splash title -->
-    <style name="TextAppearance.Ravaan.Display" parent="TextAppearance.Material3.DisplaySmall">
-        <item name="android:fontFamily">@font/bricolage_extrabold</item>
-        <item name="fontFamily">@font/bricolage_extrabold</item>
-        <item name="android:textSize">50sp</item>
-        <item name="android:letterSpacing">0.06</item>
-    </style>
 
     <!--
         Material components set their own font through these theme text appearances, which

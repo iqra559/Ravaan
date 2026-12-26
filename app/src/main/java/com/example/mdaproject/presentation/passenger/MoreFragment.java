@@ -1,12 +1,59 @@
 package com.example.mdaproject.presentation.passenger;
 
-import com.example.mdaproject.R;
+import android.os.Bundle;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.Toast;
 
-/** Placeholder for the More tab. */
-public class MoreFragment extends PlaceholderFragment {
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
+import androidx.navigation.Navigation;
+
+import com.example.mdaproject.R;
+import com.example.mdaproject.databinding.FragmentMoreBinding;
+import com.example.mdaproject.platform.ThemePreference;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+
+/** More tab: theme, language (placeholder) and About. */
+public class MoreFragment extends Fragment {
+
+    private FragmentMoreBinding binding;
+
+    @Nullable
+    @Override
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
+                             @Nullable Bundle savedInstanceState) {
+        binding = FragmentMoreBinding.inflate(inflater, container, false);
+        return binding.getRoot();
+    }
 
     @Override
-    protected int getTitleRes() {
-        return R.string.nav_more;
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        String[] themes = getResources().getStringArray(R.array.theme_choices);
+        binding.themeValue.setText(themes[ThemePreference.get(requireContext())]);
+        binding.languageValue.setText(R.string.language_english);
+
+        binding.theme.setOnClickListener(v -> new MaterialAlertDialogBuilder(requireContext())
+                .setTitle(R.string.theme_title)
+                .setSingleChoiceItems(themes, ThemePreference.get(requireContext()),
+                        (dialog, choice) -> {
+                            dialog.dismiss();
+                            binding.themeValue.setText(themes[choice]);
+                            ThemePreference.set(requireContext(), choice);
+                        })
+                .show());
+        binding.language.setOnClickListener(v ->
+                Toast.makeText(requireContext(), R.string.language_soon, Toast.LENGTH_SHORT).show());
+        binding.about.setOnClickListener(v ->
+                Navigation.findNavController(v).navigate(R.id.aboutFragment));
+    }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        binding = null;
     }
 }

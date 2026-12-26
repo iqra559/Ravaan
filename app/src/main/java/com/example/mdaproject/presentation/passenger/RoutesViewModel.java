@@ -10,19 +10,21 @@ import androidx.lifecycle.MutableLiveData;
 
 import com.example.mdaproject.RavaanApp;
 import com.example.mdaproject.data.local.entity.RouteRow;
+import com.example.mdaproject.data.local.entity.StopRow;
 import com.example.mdaproject.data.repository.RouteRepository;
 import com.example.mdaproject.domain.ServiceType;
 
 import java.util.List;
 
 /**
- * Route list and selected filter. Scoped to the activity so Home can open the Routes tab
- * with a filter already chosen.
+ * Routes, stops and the selected filter, used by Home, Routes, Search and Saved. Scoped to the
+ * activity so Home can open the Routes tab with a filter already chosen.
  */
 public class RoutesViewModel extends AndroidViewModel {
 
     private final RouteRepository repository;
     private final LiveData<List<RouteRow>> rows;
+    private final LiveData<List<StopRow>> stops;
     /** null means "All". */
     private final MutableLiveData<ServiceType> filter = new MutableLiveData<>(null);
 
@@ -30,6 +32,7 @@ public class RoutesViewModel extends AndroidViewModel {
         super(application);
         repository = ((RavaanApp) application).getContainer().getRouteRepository();
         rows = repository.observeRouteRows();
+        stops = repository.observeStopRows();
     }
 
     LiveData<List<RouteRow>> getRows() {
@@ -45,6 +48,14 @@ public class RoutesViewModel extends AndroidViewModel {
     }
 
     void toggleSaved(RouteRow row) {
+        repository.toggleSaved(row);
+    }
+
+    LiveData<List<StopRow>> getStops() {
+        return stops;
+    }
+
+    void toggleSaved(StopRow row) {
         repository.toggleSaved(row);
     }
 }

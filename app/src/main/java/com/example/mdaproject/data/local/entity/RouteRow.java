@@ -8,6 +8,8 @@ public class RouteRow {
     /** Terminals of direction A. */
     public String fromName;
     public String toName;
+    public String fromNameUr;
+    public String toNameUr;
     public int stopCount;
     public int busCount;
     public boolean saved;

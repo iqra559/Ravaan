@@ -5,6 +5,8 @@ import androidx.lifecycle.Transformations;
 
 import com.example.mdaproject.data.local.AppDatabase;
 import com.example.mdaproject.data.local.entity.FavouriteRoute;
+import com.example.mdaproject.data.local.entity.FavouriteStop;
+import com.example.mdaproject.data.local.entity.StopRow;
 import com.example.mdaproject.data.local.entity.RibbonStop;
 import com.example.mdaproject.data.local.entity.RouteRow;
 import com.example.mdaproject.domain.RouteOrder;
@@ -35,6 +37,29 @@ public class RouteRepository {
 
     public LiveData<List<RibbonStop>> observeRibbon(String directionId) {
         return database.routeDao().observeRibbon(directionId);
+    }
+
+    public LiveData<List<StopRow>> observeStopRows() {
+        return database.stopDao().observeStopRows();
+    }
+
+    public LiveData<List<String>> observeRouteIdsAt(String stopId) {
+        return database.stopDao().observeRouteIds(stopId);
+    }
+
+    public void toggleSaved(StopRow row) {
+        boolean wasSaved = row.saved;
+        String stopId = row.stopId;
+        io.execute(() -> {
+            if (wasSaved) {
+                database.favouriteDao().removeStop(stopId);
+            } else {
+                FavouriteStop favourite = new FavouriteStop();
+                favourite.stopId = stopId;
+                favourite.createdAt = System.currentTimeMillis();
+                database.favouriteDao().addStop(favourite);
+            }
+        });
     }
 
     /** Flips the bookmark. The list updates by itself through LiveData. */

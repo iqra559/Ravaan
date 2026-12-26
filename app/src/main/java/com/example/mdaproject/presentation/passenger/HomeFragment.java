@@ -11,6 +11,7 @@ import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.Navigation;
 
 import com.example.mdaproject.MainActivity;
 import com.example.mdaproject.R;
@@ -43,7 +44,8 @@ public class HomeFragment extends Fragment {
         View.OnClickListener comingSoon = v ->
                 Toast.makeText(requireContext(), R.string.coming_soon, Toast.LENGTH_SHORT).show();
         binding.notifications.setOnClickListener(comingSoon);
-        binding.search.setOnClickListener(comingSoon);
+        binding.search.setOnClickListener(v ->
+                Navigation.findNavController(v).navigate(R.id.searchFragment));
         binding.searchFilters.setOnClickListener(comingSoon);
 
         binding.cardRed.setOnClickListener(v -> openRoutes(ServiceType.RED));

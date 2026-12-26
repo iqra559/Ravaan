@@ -51,7 +51,8 @@ public class RouteDetailFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
         viewModel = new ViewModelProvider(this).get(RouteDetailViewModel.class);
 
-        RibbonAdapter adapter = new RibbonAdapter();
+        RibbonAdapter adapter =
+                new RibbonAdapter((row, stop) -> StopDetailFragment.open(row, stop.stopId));
         binding.ribbon.setAdapter(adapter);
         binding.ribbon.setItemAnimator(null);
 
@@ -83,10 +84,9 @@ public class RouteDetailFragment extends Fragment {
                 getString(ServiceStyle.shortName(type))));
         binding.up.setText(getString(R.string.direction_up, route.toName));
         binding.down.setText(getString(R.string.direction_down, route.fromName));
-        binding.save.setImageResource(route.saved
-                ? R.drawable.ic_bookmark_filled : R.drawable.ic_bookmark);
-        binding.save.setContentDescription(getString(route.saved
-                ? R.string.remove_saved_route : R.string.save_route, route.routeCode));
+        Bookmarks.show(binding.save, route.saved,
+                route.routeCode + " " + getString(ServiceStyle.chipName(type)),
+                R.color.ravaan_text_primary, R.color.ravaan_text_primary);
         adapter.setColor(color);
     }
 

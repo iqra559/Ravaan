@@ -30,7 +30,19 @@
         android:name="com.example.mdaproject.presentation.passenger.MoreFragment"
         android:label="@string/nav_more"
         tools:layout="@layout/fragment_placeholder" />
-    <!-- Not a tab: the bottom bar is hidden here (see MainActivity). -->
+    <!-- The screens below are not tabs: the bottom bar is hidden on them (see MainActivity). -->
+    <fragment
+        android:id="@+id/stopDetailFragment"
+        android:name="com.example.mdaproject.presentation.passenger.StopDetailFragment"
+        tools:layout="@layout/fragment_stop_detail" />
+    <fragment
+        android:id="@+id/searchFragment"
+        android:name="com.example.mdaproject.presentation.passenger.SearchFragment"
+        tools:layout="@layout/fragment_search" />
+    <fragment
+        android:id="@+id/aboutFragment"
+        android:name="com.example.mdaproject.presentation.passenger.AboutFragment"
+        tools:layout="@layout/fragment_about" />
     <fragment
         android:id="@+id/routeDetailFragment"
         android:name="com.example.mdaproject.presentation.passenger.RouteDetailFragment"

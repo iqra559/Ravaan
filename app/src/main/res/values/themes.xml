@@ -16,9 +16,10 @@
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
 
-        <!-- Default font. Do NOT also set the non-"android:" fontFamily here: AppCompat would use
-             it on every text view and override the fonts chosen in styles and layouts. -->
-        <item name="android:fontFamily">@font/inter</item>
+
+        <!-- Fonts come from these text appearances. Do not set a theme-wide fontFamily: it
+             overrides fonts that a view gets through textAppearance. -->
+        <item name="colorSurfaceContainerHigh">@color/ravaan_surface</item>
 
         <item name="textAppearanceDisplayLarge">@style/TextAppearance.Ravaan.Theme.DisplayLarge</item>
         <item name="textAppearanceDisplayMedium">@style/TextAppearance.Ravaan.Theme.DisplayMedium</item>

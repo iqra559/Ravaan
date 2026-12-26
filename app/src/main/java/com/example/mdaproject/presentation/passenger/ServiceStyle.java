@@ -36,6 +36,19 @@ final class ServiceStyle {
         }
     }
 
+    /** The shortest name, for small route chips. */
+    @StringRes
+    static int chipName(ServiceType type) {
+        switch (type) {
+            case PINK:
+                return R.string.chip_pink;
+            case EV:
+                return R.string.chip_ev;
+            default:
+                return R.string.service_red;
+        }
+    }
+
     @StringRes
     static int groupTitle(ServiceType type) {
         switch (type) {

@@ -23,16 +23,20 @@ The app is under development. This is where each feature stands.
 **Done**
 
 - App foundation: splash screen, five tabs, light/dark theme and the design fonts (bundled).
-- The Map, Saved and More tabs are still placeholders.
+- The Map tab is still a placeholder.
 - Route data: routes, stops and both directions packaged with the app and imported into a local Room database on first launch.
 - 32 simulated bus configurations (4 per service on each route).
 - Home screen with service cards and a featured route.
 - Routes list with Red / Pink / EV filter and bookmarks.
 - Route details (Live Ribbon) with ordered stops and an Up / Down direction toggle.
+- Stop details with the routes that serve the stop.
+- Search for routes and stops in English or Urdu.
+- Saved tab for bookmarked routes and stops.
+- More tab with System / Light / Dark theme and an About screen.
 
 **Planned**
 
-- Search, the Saved tab and stop details.
+- Urdu interface.
 - Map with route lines, stops and moving buses.
 - Live bus positions shared through Firebase, with ETA per stop and stale / paused / offline states.
 - Admin-only simulator controls (Start, Pause, Resume, Stop).

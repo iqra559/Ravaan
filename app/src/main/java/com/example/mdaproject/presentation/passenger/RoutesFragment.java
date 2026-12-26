@@ -5,12 +5,12 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.Navigation;
 
 import com.example.mdaproject.R;
 import com.example.mdaproject.data.local.entity.RouteRow;
@@ -42,23 +42,13 @@ public class RoutesFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
         viewModel = new ViewModelProvider(requireActivity()).get(RoutesViewModel.class);
 
-        adapter = new RouteListAdapter(new RouteListAdapter.Listener() {
-            @Override
-            public void onOpen(View card, RouteRow row) {
-                RouteDetailFragment.open(card, row);
-            }
-
-            @Override
-            public void onToggleSaved(RouteRow row) {
-                viewModel.toggleSaved(row);
-            }
-        });
+        adapter = new RouteListAdapter(new ListListener(viewModel));
         binding.list.setAdapter(adapter);
         // No change animation, so a card does not blink when its bookmark changes.
         binding.list.setItemAnimator(null);
 
         binding.search.setOnClickListener(v ->
-                Toast.makeText(requireContext(), R.string.coming_soon, Toast.LENGTH_SHORT).show());
+                Navigation.findNavController(v).navigate(R.id.searchFragment));
         binding.chipAll.setOnClickListener(v -> viewModel.setFilter(null));
         binding.chipRed.setOnClickListener(v -> viewModel.setFilter(ServiceType.RED));
         binding.chipPink.setOnClickListener(v -> viewModel.setFilter(ServiceType.PINK));

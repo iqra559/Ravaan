@@ -31,7 +31,8 @@ public class MainActivity extends AppCompatActivity {
         // Keep content and the floating nav clear of the status bar and system navigation bar.
         ViewCompat.setOnApplyWindowInsetsListener(binding.getRoot(), (v, insets) -> {
             Insets bars = insets.getInsets(
-                    WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
+                    WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout()
+                            | WindowInsetsCompat.Type.ime());
             v.setPadding(bars.left, bars.top, bars.right, bars.bottom);
             return WindowInsetsCompat.CONSUMED;
         });
@@ -40,10 +41,11 @@ public class MainActivity extends AppCompatActivity {
                 .findFragmentById(R.id.nav_host);
         navController = navHost.getNavController();
         NavigationUI.setupWithNavController(binding.bottomNav, navController);
-        // The route ribbon has its own bar at the bottom, as in the design.
+        // The bottom bar shows only on the five tabs; other screens have a back button.
         navController.addOnDestinationChangedListener((controller, destination, args) ->
-                binding.bottomNav.setVisibility(destination.getId() == R.id.routeDetailFragment
-                        ? View.GONE : View.VISIBLE));
+                binding.bottomNav.setVisibility(
+                        binding.bottomNav.getMenu().findItem(destination.getId()) != null
+                                ? View.VISIBLE : View.GONE));
     }
 
     /** Switches to a tab and shows its first screen. */

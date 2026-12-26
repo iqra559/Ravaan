@@ -36,6 +36,7 @@ public interface RouteDao {
     /** Every route service with its terminals, counts and bookmark; updates by itself. */
     @Query("SELECT r.routeId, r.routeCode, rs.serviceType, "
             + "s1.nameEn AS fromName, s2.nameEn AS toName, "
+            + "s1.nameUr AS fromNameUr, s2.nameUr AS toNameUr, "
             + "(SELECT COUNT(*) FROM route_stop st WHERE st.directionId = d.directionId) AS stopCount, "
             + "(SELECT COUNT(*) FROM fleet_bus_config b WHERE b.routeId = r.routeId "
             + "AND b.serviceType = rs.serviceType) AS busCount, "
