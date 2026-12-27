@@ -9,7 +9,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.example.mdaproject"
+        applicationId = "com.ravaan.app"
         minSdk = 24
         targetSdk = 37
         versionCode = 1

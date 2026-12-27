@@ -78,7 +78,7 @@ The app is under development. This is where each feature stands.
 The current version builds and runs without Firebase (the map needs an internet connection). The live tracking features will need your own Firebase project:
 
 1. Create a project in the [Firebase console](https://console.firebase.google.com/).
-2. Add an Android app with the package name `com.example.mdaproject`.
+2. Add an Android app with the package name `com.ravaan.app`.
 3. Download `google-services.json` and place it in the `app/` folder.
 
 This file is listed in `.gitignore` and is not committed. Do not add it to the repository.
