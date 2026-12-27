@@ -28,7 +28,6 @@
     <string name="coming_soon">Coming in a later phase</string>
     <string name="next_bus_label">Next bus at your stop</string>
     <string name="simulator_not_running">Simulator not running</string>
-    <string name="next_bus_hint">Arrival times appear while the simulator runs.</string>
     <string name="bus_services">Bus services</string>
     <string name="red_bus">Red Bus</string>
     <string name="pink_bus">Pink Bus</string>
@@ -68,7 +67,6 @@
     <string name="service_red">Red</string>
     <string name="service_pink">Pink · women only</string>
     <string name="service_ev">Electric</string>
-    <string name="no_buses_running">%1$s · No simulated buses running</string>
     <string name="from_to">%1$s → %2$s</string>
     <string name="direction_up">Up · to %1$s</string>
     <string name="direction_down">Down · to %1$s</string>
@@ -118,7 +116,6 @@
     <string name="close">Close</string>
     <string name="map_all">All</string>
     <string name="map_only_route">%1$s %2$s  ✕</string>
-    <string name="map_disclosure">Simulated demo · route lines are approximate</string>
     <string name="map_attribution">© OpenStreetMap · OpenFreeMap</string>
     <string name="map_failed">The map could not load. Check your internet connection.</string>
     <string name="retry">Retry</string>
@@ -169,7 +166,7 @@
     <string name="sim_stop">Stop</string>
     <string name="stop_title">Stop the simulation?</string>
     <string name="stop_message">All simulated buses are removed from the live data.</string>
-    <string name="leave_pauses">Leaving this screen or the app pauses the buses.</string>
+    <string name="leave_pauses">Buses keep moving while you use the app. Leaving the app pauses them.</string>
     <string name="service_running">%1$d moving · %2$d waiting</string>
     <string name="service_paused">%1$d buses paused</string>
     <string name="service_idle">%1$d buses not running</string>
@@ -177,4 +174,51 @@
     <string name="problem_network">Connection lost, so the buses are paused. Tap Resume when connected.</string>
     <string name="problem_gap">The phone stopped the timer for a while, so the buses are paused.</string>
     <string name="problem_write">The database did not accept the update: %1$s</string>
+
+    <!-- Live tracking -->
+    <string name="live_not_configured">Live data is not set up</string>
+    <string name="live_loading">Checking for live buses…</string>
+    <string name="live_offline">Offline · live arrivals unavailable</string>
+    <string name="live_mismatch">Route data differs: update the app on both phones</string>
+    <string name="live_paused">Simulation paused</string>
+    <string name="live_stale">Stale · no recent update</string>
+    <string name="live_stale_age">Stale · last update %1$s ago</string>
+    <string name="live_running">Live</string>
+    <string name="age_seconds">%1$d s</string>
+    <string name="age_minutes">%1$d min</string>
+    <string name="updated_ago">updated %1$s ago</string>
+    <string name="arriving">Arriving</string>
+    <string name="now">Now</string>
+    <string name="min">min</string>
+    <string name="eta_minutes">%1$d min</string>
+    <string name="at_stop">At stop</string>
+    <string name="to_stop">To %1$s</string>
+    <string name="turning_around">Turning around</string>
+    <string name="no_bus_approaching">No simulated bus is approaching this stop.</string>
+    <string name="arrival_title">%1$s %2$s · to %3$s</string>
+    <plurals name="buses_running">
+        <item quantity="one">%1$d bus running</item>
+        <item quantity="other">%1$d buses running</item>
+    </plurals>
+    <plurals name="stops_away">
+        <item quantity="one">%1$d stop away</item>
+        <item quantity="other">%1$d stops away</item>
+    </plurals>
+
+    <!-- Bus sheet and next bus card -->
+    <string name="map_disclosure_live">Simulated · %1$s · route lines are approximate</string>
+    <string name="bus_title">Bus %1$s</string>
+    <string name="bus_subtitle">%1$s bus · towards %2$s</string>
+    <string name="estimated_arrival">ESTIMATED ARRIVAL</string>
+    <string name="next_stop">NEXT STOP</string>
+    <string name="bus_meta">%1$.1f km · %2$d km/h · updated %3$s ago</string>
+    <string name="upcoming_stops">UPCOMING STOPS</string>
+    <string name="passed">Passed</string>
+    <string name="watch_bus">Watch this bus</string>
+    <string name="stop_watching">Stop watching</string>
+    <string name="live_ribbon">Live ribbon</string>
+    <string name="not_real_gps">Simulated movement · not real bus GPS</string>
+    <string name="choose_stop">Choose your stop</string>
+    <string name="choose_stop_hint">Save a stop or find nearby stops to see its next bus.</string>
+    <string name="next_bus_detail">%1$s %2$s · to %3$s · %4$s</string>
 </resources>

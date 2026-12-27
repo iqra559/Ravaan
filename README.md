@@ -27,6 +27,7 @@ The app is under development. This is where each feature stands.
 - Nearby stops within 2 km on Home, using optional foreground location. The location stays on the device.
 - Route data: routes, stops and both directions packaged with the app and imported into a local Room database on first launch.
 - 32 simulated bus configurations (4 per service on each route).
+- Live tracking: moving buses on the map and the live ribbon, arrival times at stops, and clear paused, stale and offline states.
 - Admin simulator (5 taps on the version in About): Start, Pause, Resume and Stop, publishing bus positions to Firebase every 5 seconds.
 - Home screen with service cards and a featured route.
 - Routes list with Red / Pink / EV filter and bookmarks.
@@ -39,8 +40,6 @@ The app is under development. This is where each feature stands.
 **Planned**
 
 - Urdu interface.
-- Moving buses on the map.
-- Passenger screens that show the live bus positions, with ETA per stop and stale / paused / offline states.
 
 ## Tech stack
 

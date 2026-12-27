@@ -74,6 +74,10 @@ public class MapViewModel extends AndroidViewModel {
 
     /** The stop shown in the bottom sheet, or null when the sheet is closed. */
     String sheetStopId;
+    /** The bus shown in the bottom sheet, or null. */
+    String sheetBusId;
+    /** True while the camera follows that bus. */
+    boolean following;
     /** The selection the camera has already moved to. */
     Selection fitted;
     /** Where the camera was when the map was last closed. */
@@ -99,6 +103,13 @@ public class MapViewModel extends AndroidViewModel {
 
     LiveData<Layers> getLayers() {
         return layers;
+    }
+
+    /** Closes whichever bottom sheet is open. */
+    void clearSheet() {
+        sheetStopId = null;
+        sheetBusId = null;
+        following = false;
     }
 
     @Nullable
@@ -130,16 +141,17 @@ public class MapViewModel extends AndroidViewModel {
     }
 
     void showService(@Nullable ServiceType service) {
-        sheetStopId = null;
+        clearSheet();
         selection.setValue(new Selection(service, null, null));
     }
 
     void showRoute(String routeId, ServiceType service) {
-        sheetStopId = null;
+        clearSheet();
         selection.setValue(new Selection(service, routeId, null));
     }
 
     void showStop(String stopId) {
+        clearSheet();
         sheetStopId = stopId;
         selection.setValue(new Selection(null, null, stopId));
     }

@@ -2,6 +2,11 @@ package com.example.mdaproject;
 
 import android.app.Application;
 
+import androidx.annotation.NonNull;
+import androidx.lifecycle.DefaultLifecycleObserver;
+import androidx.lifecycle.LifecycleOwner;
+import androidx.lifecycle.ProcessLifecycleOwner;
+
 import com.example.mdaproject.data.repository.SeedImporter;
 import com.example.mdaproject.platform.ThemePreference;
 
@@ -21,6 +26,18 @@ public class RavaanApp extends Application {
         // First launch (or new route data): load the packaged routes in the background.
         container.getIoExecutor().execute(() ->
                 new SeedImporter(this, container.getDatabase()).importIfNeeded());
+        // "The whole app went to the background": screen changes and rotation do not count.
+        ProcessLifecycleOwner.get().getLifecycle().addObserver(new DefaultLifecycleObserver() {
+            @Override
+            public void onStart(@NonNull LifecycleOwner owner) {
+                container.getSimulator().appShown();
+            }
+
+            @Override
+            public void onStop(@NonNull LifecycleOwner owner) {
+                container.getSimulator().appHidden();
+            }
+        });
     }
 
     public AppContainer getContainer() {

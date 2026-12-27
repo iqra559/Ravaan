@@ -1,15 +1,12 @@
-package com.example.mdaproject.presentation.admin;
+package com.example.mdaproject.platform;
 
-import android.app.Application;
 import android.os.SystemClock;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
-import com.example.mdaproject.RavaanApp;
+import com.example.mdaproject.data.local.AppDatabase;
 import com.example.mdaproject.data.remote.FleetPublisher;
 import com.example.mdaproject.data.repository.FleetRepository;
 import com.example.mdaproject.domain.simulation.BusFrame;
@@ -20,38 +17,38 @@ import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.Executors;
-import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
 
 /**
- * The simulator. One background thread owns every field below the executor: it moves the buses about
+ * The simulator. It lives as long as the app process, so the buses keep moving on any screen and
+ * pause only when the whole app goes to the background. One background thread owns every field below the executor: it moves the buses about
  * once a second and publishes them every five seconds. Nothing here runs on the main thread.
  */
-public class SimulatorViewModel extends AndroidViewModel {
+public class FleetSimulator {
 
-    enum State { STOPPED, STARTING, RUNNING, PAUSED }
+    public enum State { STOPPED, STARTING, RUNNING, PAUSED }
 
-    enum Problem { NONE, NO_DATA, NETWORK, SCHEDULER_GAP, WRITE_FAILED }
+    public enum Problem { NONE, NO_DATA, NETWORK, SCHEDULER_GAP, WRITE_FAILED }
 
     /** What the screen shows. */
-    static final class Status {
-        State state = State.STOPPED;
-        Problem problem = Problem.NONE;
-        String errorDetail;
-        boolean connected;
+    public static final class Status {
+        public State state = State.STOPPED;
+        public Problem problem = Problem.NONE;
+        public String errorDetail;
+        public boolean connected;
         /** Wall-clock time of the last write the server accepted, or 0. */
-        long lastPublishAt;
-        final List<Service> services = new ArrayList<>();
+        public long lastPublishAt;
+        public final List<Service> services = new ArrayList<>();
     }
 
-    static final class Service {
-        String routeId;
-        String serviceType;
-        int buses;
-        int moving;
-        int waiting;
+    public static final class Service {
+        public String routeId;
+        public String serviceType;
+        public int buses;
+        public int moving;
+        public int waiting;
     }
 
     private static final long TICK_MS = 1_000;
@@ -85,41 +82,46 @@ public class SimulatorViewModel extends AndroidViewModel {
     private boolean publishAgain;
     private Runnable afterStop;
 
-    public SimulatorViewModel(@NonNull Application application) {
-        super(application);
-        repository = new FleetRepository(
-                ((RavaanApp) application).getContainer().getDatabase());
+    public FleetSimulator(AppDatabase database) {
+        repository = new FleetRepository(database);
     }
 
-    LiveData<Status> getStatus() {
+    public LiveData<Status> getStatus() {
         return status;
     }
 
     // Called from the main thread; each one is queued on the simulator thread.
 
-    void screenShown() {
+    /** Connects to the database. Called when the admin screen opens. */
+    public void prepare() {
         run(() -> {
             if (publisher == null) {
                 publisher = new FleetPublisher();
                 publisher.listen(value -> run(() -> connectionChanged(value)));
             }
             loadFleet();
-            if (ticker == null) {
-                ticker = executor.scheduleWithFixedDelay(
-                        this::tick, TICK_MS, TICK_MS, TimeUnit.MILLISECONDS);
-            }
+            startTicker();
             post();
         });
     }
 
-    /** Leaving the screen or the app pauses the buses: there is no background simulation. */
-    void screenHidden() {
+    public void appShown() {
+        run(() -> {
+            if (publisher != null) {
+                startTicker();
+                post();
+            }
+        });
+    }
+
+    /** Leaving the app pauses the buses: there is no background simulation. */
+    public void appHidden() {
         run(() -> {
             if (state == State.RUNNING) {
-                pauseNow(Problem.NONE, "DASHBOARD_EXIT");
+                pauseNow(Problem.NONE, "APP_BACKGROUND");
             } else if (state == State.STARTING) {
                 state = State.PAUSED;
-                pauseReason = "DASHBOARD_EXIT";
+                pauseReason = "APP_BACKGROUND";
                 publish();
             }
             if (ticker != null) {
@@ -129,7 +131,7 @@ public class SimulatorViewModel extends AndroidViewModel {
         });
     }
 
-    void start() {
+    public void start() {
         run(() -> {
             if (state != State.STOPPED || !connected || !loadFleet()) {
                 post();
@@ -146,7 +148,7 @@ public class SimulatorViewModel extends AndroidViewModel {
         });
     }
 
-    void pause() {
+    public void pause() {
         run(() -> {
             if (state == State.RUNNING) {
                 pauseNow(Problem.NONE, "USER");
@@ -154,7 +156,7 @@ public class SimulatorViewModel extends AndroidViewModel {
         });
     }
 
-    void resume() {
+    public void resume() {
         run(() -> {
             if (state != State.PAUSED || !connected) {
                 return;
@@ -168,7 +170,7 @@ public class SimulatorViewModel extends AndroidViewModel {
     }
 
     /** Ends the session and removes the buses from the database, then runs {@code done}. */
-    void stop(@Nullable Runnable done) {
+    public void stop(@Nullable Runnable done) {
         run(() -> {
             engine = null;
             state = State.STOPPED;
@@ -185,6 +187,13 @@ public class SimulatorViewModel extends AndroidViewModel {
 
     // Simulator thread only.
 
+    private void startTicker() {
+        if (ticker == null) {
+            ticker = executor.scheduleWithFixedDelay(
+                    this::tick, TICK_MS, TICK_MS, TimeUnit.MILLISECONDS);
+        }
+    }
+
     private boolean loadFleet() {
         if (fleet == null) {
             fleet = repository.load();
@@ -195,6 +204,9 @@ public class SimulatorViewModel extends AndroidViewModel {
     }
 
     private void tick() {
+        if (state == State.STOPPED && !writing) {
+            return;
+        }
         long now = SystemClock.elapsedRealtime();
         if (state == State.RUNNING) {
             long elapsed = now - lastTick;
@@ -349,20 +361,6 @@ public class SimulatorViewModel extends AndroidViewModel {
     }
 
     private void run(Runnable task) {
-        try {
-            executor.execute(task);
-        } catch (RejectedExecutionException e) {
-            // The screen is gone; a late answer from Firebase has nothing left to update.
-        }
-    }
-
-    @Override
-    protected void onCleared() {
-        run(() -> {
-            if (publisher != null) {
-                publisher.close();
-            }
-        });
-        executor.shutdown();
+        executor.execute(task);
     }
 }

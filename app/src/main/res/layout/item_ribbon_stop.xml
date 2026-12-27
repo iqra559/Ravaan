@@ -25,14 +25,36 @@
             android:layout_gravity="center" />
     </FrameLayout>
 
-    <TextView
-        android:id="@+id/name"
-        style="@style/Text.Ravaan.Medium"
+    <LinearLayout
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_gravity="center_vertical"
         android:layout_marginStart="14dp"
         android:layout_weight="1"
-        android:paddingVertical="12dp"
-        android:textSize="15sp" />
+        android:orientation="vertical"
+        android:paddingVertical="12dp">
+
+        <TextView
+            android:id="@+id/name"
+            style="@style/Text.Ravaan.Medium"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="15sp" />
+
+        <LinearLayout
+            android:id="@+id/buses"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/eta"
+        style="@style/Text.Ravaan.SemiBold"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical"
+        android:layout_marginStart="8dp"
+        android:textColor="@color/ravaan_text_secondary"
+        android:textSize="13sp" />
 </LinearLayout>

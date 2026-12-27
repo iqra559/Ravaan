@@ -18,7 +18,7 @@ import java.util.List;
 /** One route service and the chosen direction. The arguments arrive in the SavedStateHandle. */
 public class RouteDetailViewModel extends AndroidViewModel {
 
-    private static final String KEY_UP = "up";
+    static final String KEY_UP = "up";
 
     private final RouteRepository repository;
     private final SavedStateHandle state;

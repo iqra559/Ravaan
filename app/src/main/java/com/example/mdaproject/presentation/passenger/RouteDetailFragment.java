@@ -16,12 +16,17 @@ import com.example.mdaproject.MainActivity;
 import com.example.mdaproject.R;
 import com.example.mdaproject.data.local.entity.RibbonStop;
 import com.example.mdaproject.data.local.entity.RouteRow;
+import com.example.mdaproject.data.repository.LiveSnapshot;
 import com.example.mdaproject.databinding.FragmentRouteDetailBinding;
+import com.example.mdaproject.domain.simulation.RouteLine;
+import com.example.mdaproject.domain.tracking.Eta;
+import com.example.mdaproject.domain.tracking.LiveBus;
 import com.example.mdaproject.domain.ServiceType;
 
+import java.util.ArrayList;
 import java.util.List;
 
-/** Route details, the "Live Ribbon" (docs/design/Route.dc.html). Buses come in a later phase. */
+/** Route details, the "Live Ribbon" (docs/design/Route.dc.html). Simulated buses move along it. */
 public class RouteDetailFragment extends Fragment {
 
     static final String ARG_ROUTE_ID = "routeId";
@@ -30,11 +35,21 @@ public class RouteDetailFragment extends Fragment {
     private FragmentRouteDetailBinding binding;
     private RouteDetailViewModel viewModel;
 
+    /** The route and its latest ribbon stops, to place the live buses on. */
+    private RouteRow route;
+    private List<RibbonStop> stops;
+
     /** Opens the ribbon of one route service from any screen inside the navigation graph. */
     static void open(View from, RouteRow row) {
+        open(from, row.routeId, row.serviceType, true);
+    }
+
+    static void open(View from, String routeId, String serviceType, boolean up) {
         Bundle args = new Bundle();
-        args.putString(ARG_ROUTE_ID, row.routeId);
-        args.putString(ARG_SERVICE_TYPE, row.serviceType);
+        args.putString(ARG_ROUTE_ID, routeId);
+        args.putString(ARG_SERVICE_TYPE, serviceType);
+        // The view model reads this as its starting direction.
+        args.putBoolean(RouteDetailViewModel.KEY_UP, up);
         Navigation.findNavController(from).navigate(R.id.routeDetailFragment, args);
     }
 
@@ -77,22 +92,27 @@ public class RouteDetailFragment extends Fragment {
                 showRoute(route, adapter);
             }
         });
-        viewModel.getStops().observe(getViewLifecycleOwner(), stops -> showStops(stops, adapter));
+        viewModel.getStops().observe(getViewLifecycleOwner(), newStops -> {
+            showStops(newStops, adapter);
+            stops = newStops;
+            showLive(adapter);
+        });
+        LiveText.tracking(this).observe(getViewLifecycleOwner(), live -> showLive(adapter));
     }
 
     private void showRoute(RouteRow route, RibbonAdapter adapter) {
+        this.route = route;
         ServiceType type = ServiceType.valueOf(route.serviceType);
         int color = ContextCompat.getColor(requireContext(), ServiceStyle.color(type));
         binding.code.setText(route.routeCode);
         binding.code.setTextColor(color);
-        binding.status.setText(getString(R.string.no_buses_running,
-                getString(ServiceStyle.shortName(type))));
         binding.up.setText(getString(R.string.direction_up, route.toName));
         binding.down.setText(getString(R.string.direction_down, route.fromName));
         Bookmarks.show(binding.save, route.saved,
                 route.routeCode + " " + getString(ServiceStyle.chipName(type)),
                 R.color.ravaan_text_primary, R.color.ravaan_text_primary);
         adapter.setColor(color);
+        showLive(adapter);
     }
 
     private void showStops(List<RibbonStop> stops, RibbonAdapter adapter) {
@@ -103,8 +123,66 @@ public class RouteDetailFragment extends Fragment {
         adapter.submit(stops);
     }
 
+    /** Puts the buses of this service and direction on the ribbon, with a time for each stop. */
+    private void showLive(RibbonAdapter adapter) {
+        LiveSnapshot live = LiveText.tracking(this).getValue();
+        if (binding == null || route == null || stops == null || live == null) {
+            return;
+        }
+        String service = getString(ServiceStyle.shortName(ServiceType.valueOf(route.serviceType)));
+        String directionId = route.routeId
+                + (Boolean.FALSE.equals(viewModel.isUp().getValue()) ? "_B" : "_A");
+        RouteLine line = live.line(directionId);
+
+        int running = 0;
+        List<RibbonAdapter.Pill> pills = new ArrayList<>();
+        Eta[] soonest = new Eta[stops.size()];
+        for (LiveBus bus : live.buses) {
+            if (!bus.routeId.equals(route.routeId)
+                    || !bus.serviceType.equals(route.serviceType)) {
+                continue;
+            }
+            running++;
+            if (line == null || !bus.directionId.equals(directionId)
+                    || line.stopCount() != stops.size()) {
+                continue;
+            }
+            int current = Eta.indexOfSequence(line, bus.currentStopSequenceNo);
+            int next = Eta.indexOfSequence(line, bus.nextStopSequenceNo);
+            boolean waiting = !bus.status.equals("MOVING");
+            int position = waiting ? current : next - 1;
+            String note = !live.isRunning() ? getString(LiveText.title(live.state))
+                    : bus.status.equals("TERMINAL_DWELL") ? getString(R.string.turning_around)
+                    : waiting ? getString(R.string.at_stop)
+                    : getString(R.string.to_stop, live.stopName(line.stopId(Math.max(0, next))));
+            pills.add(new RibbonAdapter.Pill(
+                    Math.max(0, position), bus.label(), note, live.isRunning()));
+            for (int i = 0; live.isRunning() && i < stops.size(); i++) {
+                Eta eta = Eta.to(bus, line, i);
+                if (eta != null && (soonest[i] == null || eta.seconds < soonest[i].seconds)) {
+                    soonest[i] = eta;
+                }
+            }
+        }
+
+        String[] etas = new String[stops.size()];
+        int firstWithBus = -1;
+        for (int i = 0; i < etas.length; i++) {
+            etas[i] = soonest[i] == null ? "" : LiveText.eta(requireContext(), soonest[i]);
+            if (firstWithBus < 0 && soonest[i] != null) {
+                firstWithBus = i;
+            }
+        }
+        binding.status.setText(getString(R.string.meta_two, service, live.isRunning()
+                ? getResources().getQuantityString(R.plurals.buses_running, running, running)
+                : LiveText.describe(requireContext(), live)));
+        adapter.setLive(etas, pills, Math.max(0, firstWithBus));
+    }
+
     @Override
     public void onDestroyView() {
+        route = null;
+        stops = null;
         super.onDestroyView();
         binding = null;
     }

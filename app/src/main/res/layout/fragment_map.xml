@@ -67,6 +67,7 @@
         </HorizontalScrollView>
 
         <TextView
+            android:id="@+id/disclosure"
             style="@style/Text.Ravaan.SemiBold"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -74,7 +75,6 @@
             android:background="@drawable/bg_map_label"
             android:paddingHorizontal="8dp"
             android:paddingVertical="4dp"
-            android:text="@string/map_disclosure"
             android:textColor="@color/map_on_control"
             android:textSize="11sp" />
     </LinearLayout>
@@ -132,6 +132,13 @@
                 android:background="@color/ravaan_control_border" />
 
             <LinearLayout
+                android:id="@+id/stop_sheet"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
@@ -184,6 +191,187 @@
                 android:layout_marginTop="6dp"
                 android:text="@string/open_stop"
                 app:cornerRadius="14dp" />
+            </LinearLayout>
+
+            <!-- Bus sheet, as in docs/design/Map.dc.html. -->
+            <LinearLayout
+                android:id="@+id/bus_sheet"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/bus_code"
+                        style="@style/Text.Ravaan.Display"
+                        android:layout_width="wrap_content"
+                        android:layout_height="34dp"
+                        android:background="@drawable/bg_route_tag"
+                        android:gravity="center"
+                        android:minWidth="42dp"
+                        android:paddingHorizontal="6dp"
+                        android:textColor="@color/on_service"
+                        android:textSize="14sp" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/bus_name"
+                            style="@style/Text.Ravaan.Heading"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textSize="20sp" />
+
+                        <TextView
+                            android:id="@+id/bus_route"
+                            style="@style/Text.Ravaan"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/ravaan_text_secondary"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/bus_close"
+                        style="@style/Text.Ravaan.SemiBold"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="@string/close"
+                        android:gravity="center"
+                        android:text="✕"
+                        android:textSize="18sp" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/bus_state"
+                    style="@style/Text.Ravaan.Bold"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_pill_dark"
+                    android:paddingHorizontal="8dp"
+                    android:paddingVertical="3dp"
+                    android:textColor="@color/on_card_dark"
+                    android:textSize="11sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="120dp"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/bus_eta"
+                            style="@style/Text.Ravaan.Display"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textSize="26sp" />
+
+                        <TextView
+                            style="@style/Text.Ravaan"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/estimated_arrival"
+                            android:textColor="@color/ravaan_text_muted"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/Text.Ravaan"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/next_stop"
+                            android:textColor="@color/ravaan_text_muted"
+                            android:textSize="11sp" />
+
+                        <TextView
+                            android:id="@+id/bus_next"
+                            style="@style/Text.Ravaan.SemiBold"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textSize="16sp" />
+
+                        <TextView
+                            android:id="@+id/bus_meta"
+                            style="@style/Text.Ravaan"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/ravaan_text_secondary"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <TextView
+                    style="@style/Text.Ravaan"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/upcoming_stops"
+                    android:textColor="@color/ravaan_text_muted"
+                    android:textSize="11sp" />
+
+                <LinearLayout
+                    android:id="@+id/bus_stops"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/watch"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_weight="1"
+                        app:cornerRadius="14dp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/open_ribbon"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_marginStart="10dp"
+                        android:layout_weight="1"
+                        android:text="@string/live_ribbon"
+                        app:cornerRadius="14dp" />
+                </LinearLayout>
+
+                <TextView
+                    style="@style/Text.Ravaan"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:text="@string/not_real_gps"
+                    android:textColor="@color/ravaan_text_muted"
+                    android:textSize="11sp" />
+            </LinearLayout>
         </LinearLayout>
     </LinearLayout>
 

@@ -19,8 +19,13 @@ import com.example.mdaproject.MainActivity;
 import com.example.mdaproject.R;
 import com.example.mdaproject.data.local.entity.MapStop;
 import com.example.mdaproject.data.local.entity.RouteRow;
+import com.example.mdaproject.data.repository.LiveSnapshot;
 import com.example.mdaproject.databinding.FragmentMapBinding;
+import com.example.mdaproject.databinding.ItemUpcomingStopBinding;
+import com.example.mdaproject.domain.simulation.RouteLine;
 import com.example.mdaproject.domain.ServiceType;
+import com.example.mdaproject.domain.tracking.Eta;
+import com.example.mdaproject.domain.tracking.LiveBus;
 
 import org.maplibre.android.MapLibre;
 import org.maplibre.android.camera.CameraPosition;
@@ -40,11 +45,12 @@ import org.maplibre.geojson.Feature;
 import org.maplibre.geojson.FeatureCollection;
 import org.maplibre.geojson.Point;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Map tab: route lines and stops on an OpenFreeMap map, light or dark like the app theme. Buses
- * come with the simulator.
+ * Map tab: route lines, stops and the simulated buses on an OpenFreeMap map, light or dark like the
+ * app theme.
  */
 public class MapFragment extends Fragment {
 
@@ -52,6 +58,9 @@ public class MapFragment extends Fragment {
     private static final String STOPS = "ravaan-stops";
     private static final String ME = "ravaan-me";
     private static final String SELECTED = "ravaan-selected";
+    private static final String BUSES = "ravaan-buses";
+    private static final String BUS_LAYER = "ravaan-bus-dots";
+    private static final String BUS_NAMES = "ravaan-bus-names";
     private static final String STOP_LAYER = "ravaan-stop-circles";
     /** OpenFreeMap serves this font; the MapLibre default is not available there. */
     private static final String[] FONT = {"Noto Sans Regular"};
@@ -74,6 +83,8 @@ public class MapFragment extends Fragment {
             closeSheet();
         }
     };
+    /** The newest live data, or null before the first. */
+    private LiveSnapshot live;
 
     @Nullable
     @Override
@@ -113,6 +124,18 @@ public class MapFragment extends Fragment {
         });
 
         binding.sheetClose.setOnClickListener(v -> closeSheet());
+        binding.busClose.setOnClickListener(v -> closeSheet());
+        binding.watch.setOnClickListener(v -> {
+            viewModel.following = !viewModel.following;
+            showLive();
+        });
+        binding.openRibbon.setOnClickListener(v -> {
+            LiveBus bus = live == null ? null : live.bus(viewModel.sheetBusId);
+            if (bus != null) {
+                RouteDetailFragment.open(v, bus.routeId, bus.serviceType,
+                        bus.directionId.endsWith("_A"));
+            }
+        });
         binding.openStop.setOnClickListener(v ->
                 StopDetailFragment.open(v, viewModel.sheetStopId));
         requireActivity().getOnBackPressedDispatcher()
@@ -122,8 +145,13 @@ public class MapFragment extends Fragment {
         viewModel.getLayers().observe(getViewLifecycleOwner(), layers -> {
             render();
             showSheet();
+            showLive();
         });
         location.getState().observe(getViewLifecycleOwner(), this::showMe);
+        LiveText.tracking(this).observe(getViewLifecycleOwner(), snapshot -> {
+            live = snapshot;
+            showLive();
+        });
     }
 
     private void showChips(MapViewModel.Selection selection) {
@@ -139,11 +167,124 @@ public class MapFragment extends Fragment {
         binding.chipEv.setChecked(!oneRoute && selection.service == ServiceType.EV);
     }
 
+    /** Moves the bus markers and refreshes the open bus sheet; runs at most once a second. */
+    private void showLive() {
+        if (binding == null || live == null) {
+            return;
+        }
+        binding.disclosure.setText(getString(R.string.map_disclosure_live,
+                getString(LiveText.title(live.state))));
+        MapViewModel.Selection selection = viewModel.getSelection().getValue();
+        if (style != null && style.isFullyLoaded() && selection != null) {
+            List<Feature> features = new ArrayList<>();
+            for (LiveBus bus : live.buses) {
+                if ((selection.routeId != null && !selection.routeId.equals(bus.routeId))
+                        || (selection.service != null
+                        && !selection.service.name().equals(bus.serviceType))) {
+                    continue;
+                }
+                Feature feature = Feature.fromGeometry(
+                        Point.fromLngLat(bus.longitude, bus.latitude));
+                feature.addStringProperty("busId", bus.busId);
+                feature.addStringProperty("label", bus.label());
+                // Grey means this is only the last known position.
+                int color = ContextCompat.getColor(requireContext(), live.isRunning()
+                        ? ServiceStyle.color(ServiceType.valueOf(bus.serviceType))
+                        : R.color.ravaan_text_muted);
+                feature.addStringProperty("color", String.format("#%06X", color & 0xFFFFFF));
+                features.add(feature);
+            }
+            setData(BUSES, FeatureCollection.fromFeatures(features));
+        }
+        showBusSheet();
+    }
+
+    private void showBusSheet() {
+        LiveBus bus = live == null ? null : live.bus(viewModel.sheetBusId);
+        RouteLine line = bus == null ? null : live.line(bus.directionId);
+        binding.busSheet.setVisibility(line == null ? View.GONE : View.VISIBLE);
+        showSheetFrame();
+        if (line == null) {
+            return;
+        }
+        ServiceType type = ServiceType.valueOf(bus.serviceType);
+        boolean running = live.isRunning();
+        boolean waiting = !bus.status.equals("MOVING");
+        int current = Eta.indexOfSequence(line, bus.currentStopSequenceNo);
+        int next = Eta.indexOfSequence(line, bus.nextStopSequenceNo);
+
+        binding.busCode.setText(bus.routeId);
+        binding.busCode.getBackground().mutate()
+                .setTint(ContextCompat.getColor(requireContext(), ServiceStyle.color(type)));
+        binding.busName.setText(getString(R.string.bus_title, bus.label()));
+        binding.busRoute.setText(getString(R.string.bus_subtitle,
+                getString(ServiceStyle.chipName(type)), live.destination(bus.directionId)));
+        binding.busState.setText(getString(R.string.meta_two, getString(R.string.simulated),
+                getString(LiveText.title(live.state))));
+
+        Eta toNext = running && next >= 0 ? Eta.to(bus, line, next) : null;
+        binding.busEta.setText(toNext == null ? "—" : LiveText.eta(requireContext(), toNext));
+        if (next >= 0) {
+            binding.busNext.setText(live.stopName(line.stopId(next)));
+            float km = (float) Math.max(0,
+                    line.stopMeters(next) - bus.distanceAlongMeters) / 1000;
+            binding.busMeta.setText(getString(R.string.bus_meta, km,
+                    running && !waiting ? (int) Math.round(bus.cruiseSpeedKmh) : 0,
+                    LiveText.age(requireContext(), live.ageSeconds)));
+        } else {
+            binding.busNext.setText(R.string.turning_around);
+            binding.busMeta.setText(getString(R.string.updated_ago,
+                    LiveText.age(requireContext(), live.ageSeconds)));
+        }
+
+        binding.busStops.removeAllViews();
+        int last = line.stopCount() - 1;
+        int passed = waiting ? current - 1 : next - 1;
+        if (passed >= 0) {
+            addStopRow(live.stopName(line.stopId(passed)), getString(R.string.passed), 0.5f);
+        }
+        if (waiting && current >= 0) {
+            addStopRow(live.stopName(line.stopId(current)), getString(R.string.at_stop), 1f);
+        }
+        if (next >= 0) {
+            // The next three stops, then the end of the line.
+            for (int i = next; i <= last; i++) {
+                if (i < next + 3 || i == last) {
+                    Eta eta = running ? Eta.to(bus, line, i) : null;
+                    addStopRow(live.stopName(line.stopId(i)),
+                            eta == null ? "—" : LiveText.eta(requireContext(), eta), 1f);
+                }
+            }
+        }
+        binding.watch.setText(viewModel.following
+                ? R.string.stop_watching : R.string.watch_bus);
+        if (viewModel.following && map != null) {
+            map.animateCamera(CameraUpdateFactory.newLatLng(
+                    new LatLng(bus.latitude, bus.longitude)));
+        }
+    }
+
+    private void addStopRow(String name, String time, float alpha) {
+        ItemUpcomingStopBinding row = ItemUpcomingStopBinding.inflate(
+                getLayoutInflater(), binding.busStops, true);
+        row.name.setText(name);
+        row.time.setText(time);
+        row.getRoot().setAlpha(alpha);
+    }
+
+    /** The sheet is visible when it holds a stop or a bus; Back closes it. */
+    private void showSheetFrame() {
+        boolean open = binding.stopSheet.getVisibility() == View.VISIBLE
+                || binding.busSheet.getVisibility() == View.VISIBLE;
+        binding.sheet.setVisibility(open ? View.VISIBLE : View.GONE);
+        closeOnBack.setEnabled(open);
+    }
+
     /** Fills the bottom sheet for the chosen stop, or hides it. */
     private void showSheet() {
         MapStop stop = viewModel.findStop(viewModel.sheetStopId);
-        binding.sheet.setVisibility(stop == null ? View.GONE : View.VISIBLE);
-        closeOnBack.setEnabled(stop != null);
+        binding.stopSheet.setVisibility(stop == null ? View.GONE : View.VISIBLE);
+        showSheetFrame();
         if (style != null && style.isFullyLoaded()) {
             setData(SELECTED, stop == null
                     ? FeatureCollection.fromFeatures(new Feature[0])
@@ -163,8 +304,9 @@ public class MapFragment extends Fragment {
     }
 
     private void closeSheet() {
-        viewModel.sheetStopId = null;
+        viewModel.clearSheet();
         showSheet();
+        showBusSheet();
     }
 
     private void onMapReady(MapLibreMap ready) {
@@ -194,6 +336,7 @@ public class MapFragment extends Fragment {
             addLayers(loaded);
             render();
             showSheet();
+            showLive();
             showMe(location.getState().getValue());
         });
     }
@@ -203,6 +346,7 @@ public class MapFragment extends Fragment {
         loaded.addSource(new GeoJsonSource(STOPS));
         loaded.addSource(new GeoJsonSource(ME));
         loaded.addSource(new GeoJsonSource(SELECTED));
+        loaded.addSource(new GeoJsonSource(BUSES));
         Expression color = Expression.toColor(Expression.get("color"));
         int background = ContextCompat.getColor(requireContext(), R.color.map_land);
         int label = ContextCompat.getColor(requireContext(), R.color.map_label);
@@ -249,6 +393,25 @@ public class MapFragment extends Fragment {
                 PropertyFactory.textHaloWidth(1.5f));
         stopNames.setMinZoom(12f);
         loaded.addLayer(stopNames);
+        loaded.addLayer(new CircleLayer(BUS_LAYER, BUSES).withProperties(
+                PropertyFactory.circleColor(
+                        ContextCompat.getColor(requireContext(), R.color.on_service)),
+                PropertyFactory.circleRadius(7f),
+                PropertyFactory.circleStrokeColor(color),
+                PropertyFactory.circleStrokeWidth(4f)));
+        // The wide halo in the service colour makes the label look like a pill.
+        loaded.addLayer(new SymbolLayer(BUS_NAMES, BUSES).withProperties(
+                PropertyFactory.textField(Expression.get("label")),
+                PropertyFactory.textFont(FONT),
+                PropertyFactory.textSize(12f),
+                PropertyFactory.textAnchor(Property.TEXT_ANCHOR_BOTTOM),
+                PropertyFactory.textOffset(new Float[]{0f, -1.1f}),
+                PropertyFactory.textAllowOverlap(true),
+                PropertyFactory.textIgnorePlacement(true),
+                PropertyFactory.textColor(
+                        ContextCompat.getColor(requireContext(), R.color.on_service)),
+                PropertyFactory.textHaloColor(color),
+                PropertyFactory.textHaloWidth(3f)));
         loaded.addLayer(new CircleLayer("ravaan-me-dot", ME).withProperties(
                 PropertyFactory.circleColor(
                         ContextCompat.getColor(requireContext(), R.color.map_me)),
@@ -322,22 +485,26 @@ public class MapFragment extends Fragment {
         }
     }
 
-    /** Shows the sheet for the stop under the finger, with some room around it for easy tapping. */
+    /** Shows the sheet for the bus or stop under the finger, with some room around it for easy tapping. */
     private boolean openStopAt(LatLng tapped) {
         if (binding == null || style == null) {
             return false;
         }
         PointF at = map.getProjection().toScreenLocation(tapped);
         float reach = dp(20);
-        List<Feature> hits = map.queryRenderedFeatures(
-                new RectF(at.x - reach, at.y - reach, at.x + reach, at.y + reach), STOP_LAYER);
-        if (hits.isEmpty()) {
-            closeSheet();
-            return false;
+        RectF area = new RectF(at.x - reach, at.y - reach, at.x + reach, at.y + reach);
+        // A bus is drawn above the stops, so it wins.
+        List<Feature> buses = map.queryRenderedFeatures(area, BUS_LAYER, BUS_NAMES);
+        List<Feature> stops = map.queryRenderedFeatures(area, STOP_LAYER);
+        viewModel.clearSheet();
+        if (!buses.isEmpty()) {
+            viewModel.sheetBusId = buses.get(0).getStringProperty("busId");
+        } else if (!stops.isEmpty()) {
+            viewModel.sheetStopId = stops.get(0).getStringProperty("stopId");
         }
-        viewModel.sheetStopId = hits.get(0).getStringProperty("stopId");
         showSheet();
-        return true;
+        showBusSheet();
+        return !buses.isEmpty() || !stops.isEmpty();
     }
 
     private int dp(int value) {

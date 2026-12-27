@@ -33,8 +33,8 @@ public final class RouteLine {
         }
     }
 
-    final String directionId;
-    final String routeId;
+    public final String directionId;
+    public final String routeId;
     private final double[] latitudes;
     private final double[] longitudes;
     /** Distance from the start of the line to each point. */
@@ -64,19 +64,19 @@ public final class RouteLine {
         return meters[meters.length - 1];
     }
 
-    int stopCount() {
+    public int stopCount() {
         return stops.size();
     }
 
-    String stopId(int index) {
+    public String stopId(int index) {
         return stops.get(index).stopId;
     }
 
-    int stopSequence(int index) {
+    public int stopSequence(int index) {
         return stops.get(index).sequence;
     }
 
-    double stopMeters(int index) {
+    public double stopMeters(int index) {
         return meters[stops.get(index).pointIndex];
     }
 

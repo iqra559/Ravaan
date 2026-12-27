@@ -2,6 +2,7 @@ package com.example.mdaproject;
 
 import android.os.Bundle;
 import android.view.View;
+import android.view.WindowManager;
 
 import androidx.activity.EdgeToEdge;
 import androidx.annotation.IdRes;
@@ -14,6 +15,7 @@ import androidx.navigation.fragment.NavHostFragment;
 import androidx.navigation.ui.NavigationUI;
 
 import com.example.mdaproject.databinding.ActivityMainBinding;
+import com.example.mdaproject.platform.FleetSimulator;
 
 /** Single activity that hosts the five passenger tabs and the floating bottom navigation. */
 public class MainActivity extends AppCompatActivity {
@@ -41,6 +43,15 @@ public class MainActivity extends AppCompatActivity {
                 .findFragmentById(R.id.nav_host);
         navController = navHost.getNavController();
         NavigationUI.setupWithNavController(binding.bottomNav, navController);
+        // Keep the screen awake while this phone is running the simulator.
+        ((RavaanApp) getApplication()).getContainer().getSimulator().getStatus()
+                .observe(this, status -> {
+                    if (status.state == FleetSimulator.State.RUNNING) {
+                        getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+                    } else {
+                        getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+                    }
+                });
         // The bottom bar shows only on the five tabs; other screens have a back button.
         navController.addOnDestinationChangedListener((controller, destination, args) ->
                 binding.bottomNav.setVisibility(

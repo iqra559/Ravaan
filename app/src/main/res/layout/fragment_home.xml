@@ -114,8 +114,10 @@
                 app:tint="@color/ravaan_text_primary" />
         </LinearLayout>
 
-        <!-- Next bus card: shows "Simulator not running" until the simulator exists. -->
+        <!-- Next bus card. -->
         <LinearLayout
+            android:id="@+id/next_card"
+            android:foreground="?attr/selectableItemBackground"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="20dp"
@@ -153,43 +155,50 @@
                     android:textSize="11sp" />
             </LinearLayout>
 
-            <TextView
-                style="@style/Text.Ravaan.SemiBold"
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
-                android:text="@string/simulator_not_running"
-                android:textColor="@color/on_card_dark"
-                android:textSize="17sp" />
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
-            <FrameLayout
+                <TextView
+                    android:id="@+id/next_stop"
+                    style="@style/Text.Ravaan.SemiBold"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:textColor="@color/on_card_dark"
+                    android:textSize="17sp" />
+
+                <TextView
+                    android:id="@+id/next_eta"
+                    style="@style/Text.Ravaan.Display"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:textColor="@color/on_card_dark"
+                    android:textSize="30sp" />
+            </LinearLayout>
+
+            <!-- How close the bus is, on a ten minute scale. -->
+            <com.google.android.material.progressindicator.LinearProgressIndicator
+                android:id="@+id/next_progress"
                 android:layout_width="match_parent"
-                android:layout_height="26dp"
-                android:layout_marginTop="12dp">
-
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="3dp"
-                    android:layout_gravity="center_vertical"
-                    android:background="@color/card_dark_track" />
-
-                <View android:layout_width="11dp" android:layout_height="11dp" android:layout_gravity="center_vertical" android:background="@drawable/bg_line_ring" />
-
-                <View android:layout_width="11dp" android:layout_height="11dp" android:layout_gravity="center_vertical" android:background="@drawable/bg_line_ring" android:layout_marginStart="100dp" />
-
-                <View
-                    android:layout_width="17dp"
-                    android:layout_height="17dp"
-                    android:layout_gravity="end|center_vertical"
-                    android:background="@drawable/bg_line_ring" />
-            </FrameLayout>
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:importantForAccessibility="no"
+                android:max="600"
+                app:indicatorColor="@color/ravaan_brand_red"
+                app:trackColor="@color/card_dark_track"
+                app:trackCornerRadius="3dp" />
 
             <TextView
+                android:id="@+id/next_detail"
                 style="@style/Text.Ravaan"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:text="@string/next_bus_hint"
                 android:textColor="@color/on_card_dark_secondary"
                 android:textSize="12sp" />
         </LinearLayout>

@@ -1,6 +1,7 @@
 package com.example.mdaproject.presentation.passenger;
 
 import android.content.Context;
+import android.content.res.ColorStateList;
 import android.graphics.drawable.GradientDrawable;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -13,6 +14,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.mdaproject.R;
 import com.example.mdaproject.data.local.entity.RibbonStop;
+import com.example.mdaproject.databinding.ItemRibbonBusBinding;
 import com.example.mdaproject.databinding.ItemRibbonStopBinding;
 
 import java.util.ArrayList;
@@ -25,7 +27,29 @@ class RibbonAdapter extends RecyclerView.Adapter<RibbonAdapter.StopHolder> {
         void onStop(View view, RibbonStop stop);
     }
 
+    /** A bus shown under the stop it is at or has just left. */
+    static final class Pill {
+        final int position;
+        final String label;
+        final String note;
+        /** Grey while the position is not live. */
+        final boolean live;
+
+        Pill(int position, String label, String note, boolean live) {
+            this.position = position;
+            this.label = label;
+            this.note = note;
+            this.live = live;
+        }
+    }
+
     private final List<RibbonStop> stops = new ArrayList<>();
+    private final List<Pill> pills = new ArrayList<>();
+    /** Arrival text for each stop position; empty when there is none. */
+    private String[] etas = new String[0];
+    /** Stops before this position have no bus coming. */
+    private int fadeBefore;
+    private String shown = "";
     private final Listener listener;
     private int color;
 
@@ -36,6 +60,26 @@ class RibbonAdapter extends RecyclerView.Adapter<RibbonAdapter.StopHolder> {
     void submit(List<RibbonStop> newStops) {
         stops.clear();
         stops.addAll(newStops);
+        notifyDataSetChanged();
+    }
+
+    void setLive(String[] newEtas, List<Pill> newPills, int newFadeBefore) {
+        StringBuilder next = new StringBuilder().append(newFadeBefore);
+        for (String eta : newEtas) {
+            next.append(eta).append(';');
+        }
+        for (Pill pill : newPills) {
+            next.append(pill.position).append(pill.label).append(pill.note).append(pill.live);
+        }
+        // Redraw only when something visible has changed.
+        if (next.toString().equals(shown)) {
+            return;
+        }
+        shown = next.toString();
+        etas = newEtas;
+        fadeBefore = newFadeBefore;
+        pills.clear();
+        pills.addAll(newPills);
         notifyDataSetChanged();
     }
 
@@ -90,6 +134,26 @@ class RibbonAdapter extends RecyclerView.Adapter<RibbonAdapter.StopHolder> {
         params.width = size;
         params.height = size;
         binding.dot.setLayoutParams(params);
+        showLive(holder, position);
+    }
+
+    private void showLive(StopHolder holder, int position) {
+        ItemRibbonStopBinding binding = holder.binding;
+        Context context = binding.getRoot().getContext();
+        binding.eta.setText(position < etas.length ? etas[position] : "");
+        binding.getRoot().setAlpha(position < fadeBefore ? 0.5f : 1f);
+        binding.buses.removeAllViews();
+        for (Pill pill : pills) {
+            if (pill.position != position) {
+                continue;
+            }
+            ItemRibbonBusBinding bus = ItemRibbonBusBinding.inflate(
+                    LayoutInflater.from(context), binding.buses, true);
+            bus.label.setText(pill.label);
+            bus.note.setText(pill.note);
+            bus.label.setBackgroundTintList(ColorStateList.valueOf(pill.live ? color
+                    : ContextCompat.getColor(context, R.color.ravaan_text_muted)));
+        }
     }
 
     private static float dp(Context context, float value) {

@@ -18,16 +18,20 @@ import androidx.navigation.Navigation;
 import com.example.mdaproject.MainActivity;
 import com.example.mdaproject.R;
 import com.example.mdaproject.data.local.entity.RouteRow;
+import com.example.mdaproject.data.repository.LiveSnapshot;
 import com.example.mdaproject.databinding.FragmentStopDetailBinding;
+import com.example.mdaproject.databinding.ItemArrivalBinding;
 import com.example.mdaproject.domain.ServiceType;
 import com.google.android.material.chip.Chip;
 
 import java.util.List;
 
-/** One stop (docs/design/Stop.dc.html). Arrival times come with the simulator. */
+/** One stop (docs/design/Stop.dc.html). Arrival times are from the simulator. */
 public class StopDetailFragment extends Fragment {
 
     static final String ARG_STOP_ID = "stopId";
+
+    private static final int ARRIVALS_SHOWN = 5;
 
     private FragmentStopDetailBinding binding;
 
@@ -70,6 +74,44 @@ public class StopDetailFragment extends Fragment {
                     R.color.ravaan_text_primary, R.color.ravaan_text_primary);
         });
         viewModel.getRoutes().observe(getViewLifecycleOwner(), this::showRoutes);
+        LiveText.tracking(this).observe(getViewLifecycleOwner(), this::showArrivals);
+    }
+
+    private void showArrivals(LiveSnapshot live) {
+        binding.updated.setText(getString(R.string.meta_two, getString(R.string.simulated),
+                live.isRunning() ? getString(R.string.updated_ago,
+                        LiveText.age(requireContext(), live.ageSeconds))
+                        : getString(LiveText.title(live.state))));
+        List<LiveSnapshot.Arrival> arrivals =
+                live.arrivalsAt(requireArguments().getString(ARG_STOP_ID));
+        binding.arrivals.removeAllViews();
+        for (LiveSnapshot.Arrival arrival
+                : arrivals.subList(0, Math.min(ARRIVALS_SHOWN, arrivals.size()))) {
+            addArrival(live, arrival);
+        }
+        binding.noArrivals.setVisibility(arrivals.isEmpty() ? View.VISIBLE : View.GONE);
+        binding.noArrivals.setText(live.isRunning()
+                ? getString(R.string.no_bus_approaching) : LiveText.describe(requireContext(), live));
+    }
+
+    private void addArrival(LiveSnapshot live, LiveSnapshot.Arrival arrival) {
+        ItemArrivalBinding card =
+                ItemArrivalBinding.inflate(getLayoutInflater(), binding.arrivals, true);
+        ServiceType type = ServiceType.valueOf(arrival.bus.serviceType);
+        long minutes = arrival.eta.minutes();
+        card.number.setText(minutes == 0 ? getString(R.string.now) : String.valueOf(minutes));
+        card.unit.setText(minutes == 0 ? R.string.arriving : R.string.min);
+        card.number.setTextColor(
+                ContextCompat.getColor(requireContext(), ServiceStyle.color(type)));
+        card.title.setText(getString(R.string.arrival_title, arrival.bus.routeId,
+                getString(ServiceStyle.chipName(type)),
+                live.destination(arrival.bus.directionId)));
+        card.detail.setText(getString(R.string.meta_two, arrival.bus.label(),
+                arrival.eta.stopsAway == 0 ? getString(R.string.at_stop)
+                        : getResources().getQuantityString(R.plurals.stops_away,
+                        arrival.eta.stopsAway, arrival.eta.stopsAway)));
+        card.getRoot().setOnClickListener(v -> RouteDetailFragment.open(v, arrival.bus.routeId,
+                arrival.bus.serviceType, arrival.bus.directionId.endsWith("_A")));
     }
 
     /** One chip per route service, with the service written out as well as coloured. */

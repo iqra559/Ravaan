@@ -5,29 +5,29 @@ import android.text.format.DateFormat;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.WindowManager;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentActivity;
-import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.NavController;
 import androidx.navigation.Navigation;
 import androidx.navigation.fragment.NavHostFragment;
 
 import com.example.mdaproject.R;
+import com.example.mdaproject.RavaanApp;
 import com.example.mdaproject.databinding.FragmentAdminSimulatorBinding;
 import com.example.mdaproject.databinding.ItemServiceStatusBinding;
 import com.example.mdaproject.domain.ServiceType;
+import com.example.mdaproject.platform.FleetSimulator;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.firebase.auth.FirebaseAuth;
 
-/** Start, pause, resume and stop the simulated fleet. Leaving this screen pauses it. */
+/** Start, pause, resume and stop the simulated fleet. The buses keep moving on other screens; leaving the app pauses them. */
 public class AdminSimulatorFragment extends Fragment {
 
     private FragmentAdminSimulatorBinding binding;
-    private SimulatorViewModel viewModel;
+    private FleetSimulator viewModel;
 
     @Nullable
     @Override
@@ -40,7 +40,8 @@ public class AdminSimulatorFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-        viewModel = new ViewModelProvider(requireActivity()).get(SimulatorViewModel.class);
+        viewModel = ((RavaanApp) requireActivity().getApplication())
+                .getContainer().getSimulator();
         binding.back.setOnClickListener(v -> Navigation.findNavController(v).popBackStack());
         binding.start.setOnClickListener(v -> viewModel.start());
         binding.pause.setOnClickListener(v -> viewModel.pause());
@@ -71,19 +72,11 @@ public class AdminSimulatorFragment extends Fragment {
     @Override
     public void onStart() {
         super.onStart();
-        requireActivity().getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
-        viewModel.screenShown();
+        viewModel.prepare();
     }
 
-    @Override
-    public void onStop() {
-        requireActivity().getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
-        viewModel.screenHidden();
-        super.onStop();
-    }
-
-    private void show(SimulatorViewModel.Status status) {
-        SimulatorViewModel.State state = status.state;
+    private void show(FleetSimulator.Status status) {
+        FleetSimulator.State state = status.state;
         binding.state.setText(stateText(state));
         binding.connection.setText(status.connected ? R.string.connected : R.string.not_connected);
         binding.lastPublish.setText(status.lastPublishAt == 0
@@ -96,16 +89,16 @@ public class AdminSimulatorFragment extends Fragment {
         binding.problem.setText(problem);
         binding.problem.setVisibility(problem == null ? View.GONE : View.VISIBLE);
 
-        binding.start.setEnabled(status.connected && state == SimulatorViewModel.State.STOPPED);
-        binding.pause.setEnabled(state == SimulatorViewModel.State.RUNNING);
-        binding.resume.setEnabled(status.connected && state == SimulatorViewModel.State.PAUSED);
+        binding.start.setEnabled(status.connected && state == FleetSimulator.State.STOPPED);
+        binding.pause.setEnabled(state == FleetSimulator.State.RUNNING);
+        binding.resume.setEnabled(status.connected && state == FleetSimulator.State.PAUSED);
         // Also usable when stopped, to clear buses left over from an app that was closed.
         binding.stop.setEnabled(status.connected);
 
         showServices(status);
     }
 
-    private void showServices(SimulatorViewModel.Status status) {
+    private void showServices(FleetSimulator.Status status) {
         // The rows are created once and then only their text changes.
         if (binding.services.getChildCount() != status.services.size()) {
             binding.services.removeAllViews();
@@ -115,17 +108,17 @@ public class AdminSimulatorFragment extends Fragment {
         }
         int total = 0;
         for (int i = 0; i < status.services.size(); i++) {
-            SimulatorViewModel.Service service = status.services.get(i);
+            FleetSimulator.Service service = status.services.get(i);
             total += service.buses;
             ItemServiceStatusBinding row =
                     ItemServiceStatusBinding.bind(binding.services.getChildAt(i));
             row.name.setText(getString(R.string.route_chip, service.routeId,
                     getString(serviceName(ServiceType.valueOf(service.serviceType)))));
-            if (status.state == SimulatorViewModel.State.RUNNING) {
+            if (status.state == FleetSimulator.State.RUNNING) {
                 row.detail.setText(getString(
                         R.string.service_running, service.moving, service.waiting));
             } else {
-                row.detail.setText(getString(status.state == SimulatorViewModel.State.PAUSED
+                row.detail.setText(getString(status.state == FleetSimulator.State.PAUSED
                         ? R.string.service_paused : R.string.service_idle, service.buses));
             }
         }
@@ -137,7 +130,7 @@ public class AdminSimulatorFragment extends Fragment {
                 : type == ServiceType.EV ? R.string.chip_ev : R.string.service_red;
     }
 
-    private static int stateText(SimulatorViewModel.State state) {
+    private static int stateText(FleetSimulator.State state) {
         switch (state) {
             case STARTING:
                 return R.string.state_starting;
@@ -151,7 +144,7 @@ public class AdminSimulatorFragment extends Fragment {
     }
 
     @Nullable
-    private String problemText(SimulatorViewModel.Status status) {
+    private String problemText(FleetSimulator.Status status) {
         switch (status.problem) {
             case NO_DATA:
                 return getString(R.string.problem_no_data);

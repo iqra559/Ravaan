@@ -58,6 +58,7 @@ dependencies {
     implementation(libs.navigation.ui)
     implementation(libs.lifecycle.viewmodel)
     implementation(libs.lifecycle.livedata)
+    implementation(libs.lifecycle.process)
     implementation(libs.recyclerview)
     implementation(libs.gson)
     implementation(libs.maplibre)
