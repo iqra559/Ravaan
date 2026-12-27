@@ -114,6 +114,9 @@
     <string name="admin_later">The admin simulator arrives in a later phase.</string>
 
     <!-- Map -->
+    <string name="map_style_url" translatable="false">https://tiles.openfreemap.org/styles/positron</string>
+    <string name="open_stop">Open stop</string>
+    <string name="close">Close</string>
     <string name="map_all">All</string>
     <string name="map_only_route">%1$s %2$s  ✕</string>
     <string name="map_disclosure">Simulated demo · route lines are approximate</string>

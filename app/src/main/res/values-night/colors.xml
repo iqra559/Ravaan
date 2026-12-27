@@ -13,4 +13,9 @@
     <color name="ravaan_segment_track">#FF2C312E</color>
     <color name="ravaan_badge_bg">#FF2C312E</color>
     <color name="ravaan_badge_text">#FFD5D9D5</color>
+    <color name="map_land">#FF1A1E1C</color>
+    <color name="map_control">#FF2A2F2C</color>
+    <color name="map_on_control">#FFF4F1EA</color>
+    <color name="map_label">#FFC9CEC9</color>
+    <color name="map_label_background">#CC121513</color>
 </resources>

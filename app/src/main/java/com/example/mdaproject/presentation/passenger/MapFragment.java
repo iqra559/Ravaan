@@ -8,6 +8,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Toast;
 
+import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
@@ -16,6 +17,8 @@ import androidx.lifecycle.ViewModelProvider;
 
 import com.example.mdaproject.MainActivity;
 import com.example.mdaproject.R;
+import com.example.mdaproject.data.local.entity.MapStop;
+import com.example.mdaproject.data.local.entity.RouteRow;
 import com.example.mdaproject.databinding.FragmentMapBinding;
 import com.example.mdaproject.domain.ServiceType;
 
@@ -39,13 +42,16 @@ import org.maplibre.geojson.Point;
 
 import java.util.List;
 
-/** Map tab: route lines and stops on an OpenFreeMap map. Buses come with the simulator. */
+/**
+ * Map tab: route lines and stops on an OpenFreeMap map, light or dark like the app theme. Buses
+ * come with the simulator.
+ */
 public class MapFragment extends Fragment {
 
-    private static final String STYLE_URL = "https://tiles.openfreemap.org/styles/dark";
     private static final String LINES = "ravaan-lines";
     private static final String STOPS = "ravaan-stops";
     private static final String ME = "ravaan-me";
+    private static final String SELECTED = "ravaan-selected";
     private static final String STOP_LAYER = "ravaan-stop-circles";
     /** OpenFreeMap serves this font; the MapLibre default is not available there. */
     private static final String[] FONT = {"Noto Sans Regular"};
@@ -61,6 +67,13 @@ public class MapFragment extends Fragment {
     private Style style;
     /** True after the location button is tapped, until the camera has moved there. */
     private boolean centerOnMe;
+    /** Back closes the stop sheet before it leaves the map. */
+    private final OnBackPressedCallback closeOnBack = new OnBackPressedCallback(false) {
+        @Override
+        public void handleOnBackPressed() {
+            closeSheet();
+        }
+    };
 
     @Nullable
     @Override
@@ -99,8 +112,17 @@ public class MapFragment extends Fragment {
             locationAccess.request();
         });
 
+        binding.sheetClose.setOnClickListener(v -> closeSheet());
+        binding.openStop.setOnClickListener(v ->
+                StopDetailFragment.open(v, viewModel.sheetStopId));
+        requireActivity().getOnBackPressedDispatcher()
+                .addCallback(getViewLifecycleOwner(), closeOnBack);
+
         viewModel.getSelection().observe(getViewLifecycleOwner(), this::showChips);
-        viewModel.getLayers().observe(getViewLifecycleOwner(), layers -> render());
+        viewModel.getLayers().observe(getViewLifecycleOwner(), layers -> {
+            render();
+            showSheet();
+        });
         location.getState().observe(getViewLifecycleOwner(), this::showMe);
     }
 
@@ -115,6 +137,34 @@ public class MapFragment extends Fragment {
         binding.chipRed.setChecked(!oneRoute && selection.service == ServiceType.RED);
         binding.chipPink.setChecked(!oneRoute && selection.service == ServiceType.PINK);
         binding.chipEv.setChecked(!oneRoute && selection.service == ServiceType.EV);
+    }
+
+    /** Fills the bottom sheet for the chosen stop, or hides it. */
+    private void showSheet() {
+        MapStop stop = viewModel.findStop(viewModel.sheetStopId);
+        binding.sheet.setVisibility(stop == null ? View.GONE : View.VISIBLE);
+        closeOnBack.setEnabled(stop != null);
+        if (style != null && style.isFullyLoaded()) {
+            setData(SELECTED, stop == null
+                    ? FeatureCollection.fromFeatures(new Feature[0])
+                    : FeatureCollection.fromFeature(Feature.fromGeometry(
+                            Point.fromLngLat(stop.longitude, stop.latitude))));
+        }
+        if (stop == null) {
+            return;
+        }
+        binding.sheetName.setText(stop.nameEn);
+        binding.sheetNameUr.setText(stop.nameUr);
+        binding.sheetRoutes.removeAllViews();
+        for (RouteRow route : viewModel.routesAt(stop)) {
+            binding.sheetRoutes.addView(
+                    StopDetailFragment.routeChip(requireContext(), route));
+        }
+    }
+
+    private void closeSheet() {
+        viewModel.sheetStopId = null;
+        showSheet();
     }
 
     private void onMapReady(MapLibreMap ready) {
@@ -134,7 +184,8 @@ public class MapFragment extends Fragment {
         if (map == null) {
             return;
         }
-        map.setStyle(new Style.Builder().fromUri(STYLE_URL), loaded -> {
+        // The URL is a resource, so values-night picks the dark style.
+        map.setStyle(new Style.Builder().fromUri(getString(R.string.map_style_url)), loaded -> {
             if (binding == null) {
                 return;
             }
@@ -142,6 +193,7 @@ public class MapFragment extends Fragment {
             binding.error.setVisibility(View.GONE);
             addLayers(loaded);
             render();
+            showSheet();
             showMe(location.getState().getValue());
         });
     }
@@ -150,6 +202,7 @@ public class MapFragment extends Fragment {
         loaded.addSource(new GeoJsonSource(LINES));
         loaded.addSource(new GeoJsonSource(STOPS));
         loaded.addSource(new GeoJsonSource(ME));
+        loaded.addSource(new GeoJsonSource(SELECTED));
         Expression color = Expression.toColor(Expression.get("color"));
         int background = ContextCompat.getColor(requireContext(), R.color.map_land);
         int label = ContextCompat.getColor(requireContext(), R.color.map_label);
@@ -159,6 +212,12 @@ public class MapFragment extends Fragment {
                 PropertyFactory.lineWidth(4.5f),
                 PropertyFactory.lineCap(Property.LINE_CAP_ROUND),
                 PropertyFactory.lineJoin(Property.LINE_JOIN_ROUND)));
+        LineLayer second = new LineLayer("ravaan-route-second", LINES).withProperties(
+                PropertyFactory.lineColor(Expression.toColor(Expression.get("color2"))),
+                PropertyFactory.lineWidth(4.5f),
+                PropertyFactory.lineDasharray(new Float[]{2f, 2f}));
+        second.setFilter(Expression.has("color2"));
+        loaded.addLayer(second);
         loaded.addLayer(new SymbolLayer("ravaan-route-names", LINES).withProperties(
                 PropertyFactory.symbolPlacement(Property.SYMBOL_PLACEMENT_LINE),
                 PropertyFactory.textField(Expression.get("label")),
@@ -168,6 +227,12 @@ public class MapFragment extends Fragment {
                 PropertyFactory.textColor(label),
                 PropertyFactory.textHaloColor(background),
                 PropertyFactory.textHaloWidth(2f)));
+        // A halo under the stop whose sheet is open.
+        loaded.addLayer(new CircleLayer("ravaan-selected-halo", SELECTED).withProperties(
+                PropertyFactory.circleColor(
+                        ContextCompat.getColor(requireContext(), R.color.map_label)),
+                PropertyFactory.circleRadius(11f),
+                PropertyFactory.circleOpacity(0.45f)));
         loaded.addLayer(new CircleLayer(STOP_LAYER, STOPS).withProperties(
                 PropertyFactory.circleColor(background),
                 PropertyFactory.circleRadius(5f),
@@ -257,7 +322,7 @@ public class MapFragment extends Fragment {
         }
     }
 
-    /** Opens the stop under the finger, with some room around it for easy tapping. */
+    /** Shows the sheet for the stop under the finger, with some room around it for easy tapping. */
     private boolean openStopAt(LatLng tapped) {
         if (binding == null || style == null) {
             return false;
@@ -267,9 +332,11 @@ public class MapFragment extends Fragment {
         List<Feature> hits = map.queryRenderedFeatures(
                 new RectF(at.x - reach, at.y - reach, at.x + reach, at.y + reach), STOP_LAYER);
         if (hits.isEmpty()) {
+            closeSheet();
             return false;
         }
-        StopDetailFragment.open(binding.getRoot(), hits.get(0).getStringProperty("stopId"));
+        viewModel.sheetStopId = hits.get(0).getStringProperty("stopId");
+        showSheet();
         return true;
     }
 

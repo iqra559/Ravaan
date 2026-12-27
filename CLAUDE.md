@@ -51,7 +51,7 @@ Deliverables besides the app: public GitHub repo with a good README (problem, so
 The approved design is in `docs/design/` as one HTML file per screen (Splash, Main = Home, Routes, Route = live ribbon, Stop = arrivals, Map = live bus) plus a README. Read those files for exact colors, sizes, spacing and layout and match them closely in Android XML. Never use a WebView for them.
 - Brand: name RAVAAN, logo = "R" with a location-pin loop, tagline "The City, Always Moving." / Urdu "شہر، ہمیشہ متحرک".
 - Light theme: warm cream background #F4F1EA, charcoal #1D211F text and dark cards, white cards with #E5DFD3 borders, 16–24dp corners.
-- Dark theme (and the Map screen): #121513 / #1D211F surfaces, light text #F4F1EA.
+- Dark theme: #121513 / #1D211F surfaces, light text #F4F1EA. The Map screen follows the app theme (light or dark map style).
 - Service colors: Red #D63A43, Pink #C8336F, EV #1A7D5C (always paired with text, never color alone).
 - Fonts: Bricolage Grotesque (headings, big numbers) and Inter (body), bundled as downloadable/res fonts.
 - Signature feature: the **Live Ribbon** on Route Details — the route as a vertical colored line, stops as rings, passed stops faded, simulated buses as pills on the line with per-stop ETA, and an Up/Down direction toggle.

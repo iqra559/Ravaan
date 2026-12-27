@@ -25,6 +25,7 @@ import org.maplibre.geojson.LineString;
 import org.maplibre.geojson.Point;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -71,6 +72,8 @@ public class MapViewModel extends AndroidViewModel {
     private final LiveData<List<LinePoint>> points;
     private final LiveData<List<MapStop>> stops;
 
+    /** The stop shown in the bottom sheet, or null when the sheet is closed. */
+    String sheetStopId;
     /** The selection the camera has already moved to. */
     Selection fitted;
     /** Where the camera was when the map was last closed. */
@@ -98,15 +101,46 @@ public class MapViewModel extends AndroidViewModel {
         return layers;
     }
 
+    @Nullable
+    MapStop findStop(@Nullable String stopId) {
+        List<MapStop> all = stops.getValue();
+        if (stopId != null && all != null) {
+            for (MapStop stop : all) {
+                if (stop.stopId.equals(stopId)) {
+                    return stop;
+                }
+            }
+        }
+        return null;
+    }
+
+    /** Every route service through a stop, whatever the map filter is. */
+    List<RouteRow> routesAt(MapStop stop) {
+        List<RouteRow> here = new ArrayList<>();
+        List<RouteRow> all = rows.getValue();
+        if (all != null) {
+            List<String> ids = Arrays.asList(stop.routeIds.split(","));
+            for (RouteRow row : all) {
+                if (ids.contains(row.routeId)) {
+                    here.add(row);
+                }
+            }
+        }
+        return here;
+    }
+
     void showService(@Nullable ServiceType service) {
+        sheetStopId = null;
         selection.setValue(new Selection(service, null, null));
     }
 
     void showRoute(String routeId, ServiceType service) {
+        sheetStopId = null;
         selection.setValue(new Selection(service, routeId, null));
     }
 
     void showStop(String stopId) {
+        sheetStopId = stopId;
         selection.setValue(new Selection(null, null, stopId));
     }
 
@@ -162,6 +196,11 @@ public class MapViewModel extends AndroidViewModel {
             List<ServiceType> onRoute = services.get(routeId);
             Feature feature = Feature.fromGeometry(LineString.fromLngLats(line.getValue()));
             feature.addStringProperty("color", colorOf(onRoute, current.service));
+            // With all services shown, a shared line gets dashes in its second colour. Only
+            // direction A, otherwise the reversed B dashes would fill the gaps.
+            if (current.service == null && onRoute.size() > 1 && line.getKey().endsWith("_A")) {
+                feature.addStringProperty("color2", colorOf(onRoute, onRoute.get(1)));
+            }
             // Label one direction only, so the two lines do not print the name twice.
             feature.addStringProperty("label",
                     line.getKey().endsWith("_A") ? label(routeId, onRoute) : "");

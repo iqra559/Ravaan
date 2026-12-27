@@ -23,7 +23,7 @@ The app is under development. This is where each feature stands.
 **Done**
 
 - App foundation: splash screen, five tabs, light/dark theme and the design fonts (bundled).
-- Map tab (MapLibre with OpenFreeMap) with route lines, stops, a Red / Pink / EV filter and attribution.
+- Map tab (MapLibre with OpenFreeMap) with route lines, stops, a Red / Pink / EV filter, a stop sheet, light and dark styles and attribution.
 - Nearby stops within 2 km on Home, using optional foreground location. The location stays on the device.
 - Route data: routes, stops and both directions packaged with the app and imported into a local Room database on first launch.
 - 32 simulated bus configurations (4 per service on each route).

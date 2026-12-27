@@ -1,5 +1,6 @@
 package com.example.mdaproject.presentation.passenger;
 
+import android.content.Context;
 import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -75,18 +76,23 @@ public class StopDetailFragment extends Fragment {
     private void showRoutes(List<RouteRow> routes) {
         binding.routes.removeAllViews();
         for (RouteRow route : routes) {
-            ServiceType type = ServiceType.valueOf(route.serviceType);
-            Chip chip = new Chip(requireContext());
-            chip.setText(getString(R.string.route_chip, route.routeCode,
-                    getString(ServiceStyle.chipName(type))));
-            chip.setTypeface(ResourcesCompat.getFont(requireContext(), R.font.inter_bold));
-            chip.setTextColor(ContextCompat.getColor(requireContext(), R.color.on_service));
-            chip.setChipBackgroundColor(ColorStateList.valueOf(
-                    ContextCompat.getColor(requireContext(), ServiceStyle.color(type))));
-            chip.setChipStrokeWidth(0);
-            chip.setOnClickListener(v -> RouteDetailFragment.open(v, route));
-            binding.routes.addView(chip);
+            binding.routes.addView(routeChip(requireContext(), route));
         }
+    }
+
+    /** A tappable "R1 Red" chip that opens the route. Also used by the map's stop sheet. */
+    static Chip routeChip(Context context, RouteRow route) {
+        ServiceType type = ServiceType.valueOf(route.serviceType);
+        Chip chip = new Chip(context);
+        chip.setText(context.getString(R.string.route_chip, route.routeCode,
+                context.getString(ServiceStyle.chipName(type))));
+        chip.setTypeface(ResourcesCompat.getFont(context, R.font.inter_bold));
+        chip.setTextColor(ContextCompat.getColor(context, R.color.on_service));
+        chip.setChipBackgroundColor(ColorStateList.valueOf(
+                ContextCompat.getColor(context, ServiceStyle.color(type))));
+        chip.setChipStrokeWidth(0);
+        chip.setOnClickListener(v -> RouteDetailFragment.open(v, route));
+        return chip;
     }
 
     @Override

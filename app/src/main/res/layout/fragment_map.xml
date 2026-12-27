@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Follows docs/design/Map.dc.html: the map is dark in both themes. -->
+<!-- Follows docs/design/Map.dc.html; light or dark with the app theme. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
@@ -75,35 +75,117 @@
             android:paddingHorizontal="8dp"
             android:paddingVertical="4dp"
             android:text="@string/map_disclosure"
-            android:textColor="@color/on_card_dark"
+            android:textColor="@color/map_on_control"
             android:textSize="11sp" />
     </LinearLayout>
 
-    <ImageButton
-        android:id="@+id/my_location"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
-        android:layout_gravity="end|bottom"
-        android:layout_marginEnd="16dp"
-        android:layout_marginBottom="36dp"
-        android:background="@drawable/bg_map_button"
-        android:contentDescription="@string/show_my_location"
-        android:src="@drawable/ic_my_location"
-        app:tint="@color/on_card_dark" />
-
-    <TextView
-        style="@style/Text.Ravaan"
-        android:layout_width="wrap_content"
+    <!-- Stacked so the sheet pushes the button and the attribution up instead of covering them. -->
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_gravity="end|bottom"
-        android:layout_marginEnd="10dp"
-        android:layout_marginBottom="8dp"
-        android:background="@drawable/bg_map_label"
-        android:paddingHorizontal="6dp"
-        android:paddingVertical="2dp"
-        android:text="@string/map_attribution"
-        android:textColor="@color/on_card_dark_secondary"
-        android:textSize="10sp" />
+        android:layout_gravity="bottom"
+        android:orientation="vertical">
+
+        <ImageButton
+            android:id="@+id/my_location"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_gravity="end"
+            android:layout_marginEnd="16dp"
+            android:layout_marginBottom="8dp"
+            android:background="@drawable/bg_map_button"
+            android:contentDescription="@string/show_my_location"
+            android:src="@drawable/ic_my_location"
+            app:tint="@color/map_on_control" />
+
+        <TextView
+            style="@style/Text.Ravaan"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end"
+            android:layout_marginEnd="10dp"
+            android:layout_marginBottom="8dp"
+            android:background="@drawable/bg_map_label"
+            android:paddingHorizontal="6dp"
+            android:paddingVertical="2dp"
+            android:text="@string/map_attribution"
+            android:textColor="@color/map_on_control"
+            android:textSize="10sp" />
+
+        <!-- Stop sheet, styled like the sheet in docs/design/Map.dc.html. -->
+        <LinearLayout
+            android:id="@+id/sheet"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_map_sheet"
+            android:clickable="true"
+            android:orientation="vertical"
+            android:paddingHorizontal="20dp"
+            android:paddingTop="10dp"
+            android:paddingBottom="16dp"
+            android:visibility="gone">
+
+            <View
+                android:layout_width="44dp"
+                android:layout_height="5dp"
+                android:layout_gravity="center_horizontal"
+                android:background="@color/ravaan_control_border" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/sheet_name"
+                        style="@style/Text.Ravaan.Heading"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textSize="20sp" />
+
+                    <TextView
+                        android:id="@+id/sheet_name_ur"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/noto_nastaliq_urdu"
+                        android:textColor="@color/ravaan_text_secondary"
+                        android:textSize="14sp"
+                        app:fontFamily="@font/noto_nastaliq_urdu" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/sheet_close"
+                    style="@style/Text.Ravaan.SemiBold"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/close"
+                    android:gravity="center"
+                    android:text="✕"
+                    android:textSize="18sp" />
+            </LinearLayout>
+
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/sheet_routes"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/open_stop"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="6dp"
+                android:text="@string/open_stop"
+                app:cornerRadius="14dp" />
+        </LinearLayout>
+    </LinearLayout>
 
     <LinearLayout
         android:id="@+id/error"

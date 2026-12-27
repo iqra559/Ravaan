@@ -23,11 +23,11 @@ public interface StopDao {
     LiveData<List<StopRow>> observeStopRows();
 
     /** Stops with their position and the routes through them, for the map and nearby stops. */
-    @Query("SELECT s.stopId, s.nameEn, s.latitude, s.longitude, "
+    @Query("SELECT s.stopId, s.nameEn, s.nameUr, s.latitude, s.longitude, "
             + "GROUP_CONCAT(DISTINCT d.routeId) AS routeIds "
             + "FROM stop s JOIN route_stop st ON st.stopId = s.stopId "
             + "JOIN route_direction d ON d.directionId = st.directionId "
-            + "GROUP BY s.stopId, s.nameEn, s.latitude, s.longitude")
+            + "GROUP BY s.stopId, s.nameEn, s.nameUr, s.latitude, s.longitude")
     LiveData<List<MapStop>> observeMapStops();
 
     /** Ids of the routes that pass this stop in either direction. */
