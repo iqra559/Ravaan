@@ -111,7 +111,6 @@
     <string name="version">Version %1$s</string>
     <string name="disclaimer_title">This is a simulation</string>
     <string name="data_disclaimer">Route lines and stop locations are approximate and have not been verified. Do not use this app to plan a real journey. Map data © OpenStreetMap contributors (ODbL), map tiles by OpenFreeMap, drawn with MapLibre.</string>
-    <string name="admin_later">The admin simulator arrives in a later phase.</string>
 
     <!-- Map -->
     <string name="map_style_url" translatable="false">https://tiles.openfreemap.org/styles/positron</string>
@@ -143,4 +142,39 @@
     <string name="search_all_stops">Search all stops</string>
     <string name="distance_m">%1$d m</string>
     <string name="distance_km">%1$.1f km</string>
+
+    <!-- Admin -->
+    <string name="admin_login_title">Admin sign in</string>
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="sign_in">Sign in</string>
+    <string name="sign_out">Stop and sign out</string>
+    <string name="login_empty">Enter your email and password.</string>
+    <string name="login_failed">Sign-in failed. Check the email, password and internet connection.</string>
+    <string name="not_admin">This account cannot run the simulator. Check the admin UID and that the database rules are published.</string>
+    <string name="firebase_missing">Firebase is not set up in this build: google-services.json is missing, or it has no database URL. See the README.</string>
+    <string name="admin_title">Simulator</string>
+    <string name="state_stopped">Stopped</string>
+    <string name="state_starting">Starting…</string>
+    <string name="state_running">Running</string>
+    <string name="state_paused">Paused</string>
+    <string name="connected">Database connected</string>
+    <string name="not_connected">Connecting to the database…</string>
+    <string name="last_publish">Last published at %1$s</string>
+    <string name="never_published">Nothing published yet</string>
+    <string name="fleet_size">%1$d simulated buses</string>
+    <string name="sim_start">Start</string>
+    <string name="sim_pause">Pause</string>
+    <string name="sim_resume">Resume</string>
+    <string name="sim_stop">Stop</string>
+    <string name="stop_title">Stop the simulation?</string>
+    <string name="stop_message">All simulated buses are removed from the live data.</string>
+    <string name="leave_pauses">Leaving this screen or the app pauses the buses.</string>
+    <string name="service_running">%1$d moving · %2$d waiting</string>
+    <string name="service_paused">%1$d buses paused</string>
+    <string name="service_idle">%1$d buses not running</string>
+    <string name="problem_no_data">Route data is still loading. Try again in a moment.</string>
+    <string name="problem_network">Connection lost, so the buses are paused. Tap Resume when connected.</string>
+    <string name="problem_gap">The phone stopped the timer for a while, so the buses are paused.</string>
+    <string name="problem_write">The database did not accept the update: %1$s</string>
 </resources>

@@ -6,7 +6,6 @@ import android.os.SystemClock;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -16,7 +15,7 @@ import androidx.navigation.Navigation;
 import com.example.mdaproject.R;
 import com.example.mdaproject.databinding.FragmentAboutBinding;
 
-/** App name, version and the simulation disclaimer. Hides the future admin entry. */
+/** App name, version and the simulation disclaimer. Hides the admin entry: tap the version 5 times. */
 public class AboutFragment extends Fragment {
 
     private static final int ADMIN_TAPS = 5;
@@ -49,8 +48,7 @@ public class AboutFragment extends Fragment {
         lastTap = now;
         if (taps == ADMIN_TAPS) {
             taps = 0;
-            // Phase 5 opens the administrator login here.
-            Toast.makeText(requireContext(), R.string.admin_later, Toast.LENGTH_SHORT).show();
+            Navigation.findNavController(binding.getRoot()).navigate(R.id.adminLoginFragment);
         }
     }
 

@@ -1,2 +1,2 @@
-/** Firebase data sources and DTOs. Added in later phases. */
+/** Firebase data sources. */
 package com.example.mdaproject.data.remote;

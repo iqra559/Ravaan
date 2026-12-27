@@ -1,5 +1,5 @@
 # Dependency register: every version is pinned (no "+" or ranges).
-# Firebase is added in the phase that uses it.
+# Firebase library versions come from the Firebase BoM.
 # MapLibre: the OpenGL ES artifact, because the default Vulkan one is risky on emulators.
 [versions]
 agp = "9.5.3"
@@ -18,6 +18,8 @@ gson = "2.13.2"
 room = "2.8.5"
 maplibre = "13.8.1"
 playServicesLocation = "21.4.0"
+firebaseBom = "35.3.0"
+googleServices = "4.6.0"
 
 [libraries]
 junit = { group = "junit", name = "junit", version.ref = "junit" }
@@ -40,5 +42,10 @@ room-compiler = { group = "androidx.room", name = "room-compiler", version.ref =
 maplibre = { group = "org.maplibre.gl", name = "android-sdk-opengl", version.ref = "maplibre" }
 play-services-location = { group = "com.google.android.gms", name = "play-services-location", version.ref = "playServicesLocation" }
 
+firebase-bom = { group = "com.google.firebase", name = "firebase-bom", version.ref = "firebaseBom" }
+firebase-auth = { group = "com.google.firebase", name = "firebase-auth" }
+firebase-database = { group = "com.google.firebase", name = "firebase-database" }
+
 [plugins]
+google-services = { id = "com.google.gms.google-services", version.ref = "googleServices" }
 android-application = { id = "com.android.application", version.ref = "agp" }

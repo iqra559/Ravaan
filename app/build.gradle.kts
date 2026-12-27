@@ -2,6 +2,11 @@ plugins {
     alias(libs.plugins.android.application)
 }
 
+// google-services.json is not in Git. Without it the app still builds, with no live features.
+if (file("google-services.json").exists()) {
+    apply(plugin = libs.plugins.google.services.get().pluginId)
+}
+
 android {
     namespace = "com.example.mdaproject"
     compileSdk {
@@ -57,6 +62,9 @@ dependencies {
     implementation(libs.gson)
     implementation(libs.maplibre)
     implementation(libs.play.services.location)
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.auth)
+    implementation(libs.firebase.database)
 
     // Room 2.x with the Java annotation processor (not KSP, not room3).
     implementation(libs.room.runtime)

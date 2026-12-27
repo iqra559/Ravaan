@@ -27,6 +27,7 @@ The app is under development. This is where each feature stands.
 - Nearby stops within 2 km on Home, using optional foreground location. The location stays on the device.
 - Route data: routes, stops and both directions packaged with the app and imported into a local Room database on first launch.
 - 32 simulated bus configurations (4 per service on each route).
+- Admin simulator (5 taps on the version in About): Start, Pause, Resume and Stop, publishing bus positions to Firebase every 5 seconds.
 - Home screen with service cards and a featured route.
 - Routes list with Red / Pink / EV filter and bookmarks.
 - Route details (Live Ribbon) with ordered stops and an Up / Down direction toggle.
@@ -39,8 +40,7 @@ The app is under development. This is where each feature stands.
 
 - Urdu interface.
 - Moving buses on the map.
-- Live bus positions shared through Firebase, with ETA per stop and stale / paused / offline states.
-- Admin-only simulator controls (Start, Pause, Resume, Stop).
+- Passenger screens that show the live bus positions, with ETA per stop and stale / paused / offline states.
 
 ## Tech stack
 
@@ -49,7 +49,7 @@ The app is under development. This is where each feature stands.
 | Language | Java |
 | UI | XML layouts with ViewBinding, Material components |
 | Local database | Room |
-| Live data (planned) | Firebase Realtime Database and Firebase Authentication |
+| Live data | Firebase Realtime Database and Firebase Authentication |
 | Maps | MapLibre with OpenFreeMap |
 
 ## Routes covered
@@ -75,11 +75,13 @@ The app is under development. This is where each feature stands.
 
 ### Firebase (`google-services.json`)
 
-The current version builds and runs without Firebase (the map needs an internet connection). The live tracking features will need your own Firebase project:
+The app builds and runs without Firebase (the map needs an internet connection). The simulator needs your own Firebase project:
 
 1. Create a project in the [Firebase console](https://console.firebase.google.com/).
 2. Add an Android app with the package name `com.ravaan.app`.
-3. Download `google-services.json` and place it in the `app/` folder.
+3. Enable **Authentication > Email/Password** and add one admin user.
+4. Create a **Realtime Database**. Then download `google-services.json` (after creating the database, so that it contains the database URL) and place it in the `app/` folder.
+5. In `database.rules.json` replace the UID with your admin user's UID, then paste the file into **Realtime Database > Rules** and click **Publish**.
 
 This file is listed in `.gitignore` and is not committed. Do not add it to the repository.
 

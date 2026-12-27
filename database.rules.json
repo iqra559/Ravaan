@@ -1,0 +1,67 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "KarachiBusTracker": {
+      "adminCheck": {
+        ".read": "auth != null && auth.uid === 'BziYLdvAg8N3UGYqjslxs3cNkOn2'"
+      },
+      "liveLocations": {
+        "$routeId": {
+          ".read": "$routeId.matches(/^(R1|R9|R2|R12|EV-1|EV-2)$/)",
+          ".write": "auth != null && auth.uid === 'BziYLdvAg8N3UGYqjslxs3cNkOn2' && $routeId.matches(/^(R1|R9|R2|R12|EV-1|EV-2)$/)",
+          "$busId": {
+            ".validate": "newData.hasChildren(['busId','routeId','serviceType','directionId','latitude','longitude','speedKmh','cruiseSpeedKmh','status','source','sessionId','routeDataVersion','frameSequence','generatedAt','updatedAt']) && $busId.beginsWith('SIM-' + $routeId + '-')",
+            "busId": { ".validate": "newData.val() === $busId" },
+            "routeId": { ".validate": "newData.val() === $routeId" },
+            "serviceType": { ".validate": "newData.val() === 'RED' || newData.val() === 'PINK' || newData.val() === 'EV'" },
+            "directionId": { ".validate": "newData.val() === $routeId + '_A' || newData.val() === $routeId + '_B'" },
+            "latitude": { ".validate": "newData.isNumber() && newData.val() >= 24.74 && newData.val() <= 25.20" },
+            "longitude": { ".validate": "newData.isNumber() && newData.val() >= 66.85 && newData.val() <= 67.55" },
+            "speedKmh": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 60" },
+            "cruiseSpeedKmh": { ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() <= 60" },
+            "bearingDegrees": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() < 360" },
+            "distanceAlongMeters": { ".validate": "newData.isNumber() && newData.val() >= 0" },
+            "status": { ".validate": "newData.val() === 'MOVING' || newData.val() === 'STOPPED_AT_STOP' || newData.val() === 'TERMINAL_DWELL'" },
+            "source": { ".validate": "newData.val() === 'SIMULATED'" },
+            "currentStopId": { ".validate": "newData.isString()" },
+            "currentStopSequenceNo": { ".validate": "newData.isNumber()" },
+            "nextStopId": { ".validate": "newData.isString()" },
+            "nextStopSequenceNo": { ".validate": "newData.isNumber()" },
+            "dwellRemainingMs": { ".validate": "newData.isNumber() && newData.val() >= 0" },
+            "terminalRemainingMs": { ".validate": "newData.isNumber() && newData.val() >= 0" },
+            "paused": { ".validate": "newData.isBoolean()" },
+            "sessionId": { ".validate": "newData.isString()" },
+            "routeDataVersion": { ".validate": "newData.isString()" },
+            "tripSequence": { ".validate": "newData.isNumber() && newData.val() >= 0" },
+            "frameSequence": { ".validate": "newData.isNumber() && newData.val() >= 0" },
+            "generatedAt": { ".validate": "newData.isNumber()" },
+            "updatedAt": { ".validate": "newData.val() === now" },
+            "$other": { ".validate": false }
+          }
+        }
+      },
+      "simulatorStatus": {
+        "fleet": {
+          ".read": true,
+          ".write": "auth != null && auth.uid === 'BziYLdvAg8N3UGYqjslxs3cNkOn2' && newData.exists()",
+          ".validate": "newData.hasChildren(['state','source','sessionId','routeDataVersion','frameSequence','configuredBusCount','runningBusCount','movingBusCount','updatedAt'])",
+          "state": { ".validate": "newData.val() === 'RUNNING' || newData.val() === 'PAUSED' || newData.val() === 'STOPPED'" },
+          "source": { ".validate": "newData.val() === 'SIMULATED'" },
+          "sessionId": { ".validate": "newData.isString()" },
+          "routeDataVersion": { ".validate": "newData.isString()" },
+          "frameSequence": { ".validate": "newData.isNumber()" },
+          "configuredBusCount": { ".validate": "newData.isNumber() && newData.val() >= 0" },
+          "runningBusCount": { ".validate": "newData.isNumber() && newData.val() >= 0" },
+          "movingBusCount": { ".validate": "newData.isNumber() && newData.val() >= 0" },
+          "publishIntervalMs": { ".validate": "newData.isNumber()" },
+          "staleAfterMs": { ".validate": "newData.isNumber()" },
+          "generatedAt": { ".validate": "newData.isNumber()" },
+          "updatedAt": { ".validate": "newData.val() === now" },
+          "pauseReason": { ".validate": "newData.isString()" },
+          "$other": { ".validate": false }
+        }
+      }
+    }
+  }
+}
