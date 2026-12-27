@@ -373,20 +373,33 @@
             android:paddingVertical="12dp">
 
             <TextView
+                android:id="@+id/nearby_title"
                 style="@style/Text.Ravaan.SemiBold"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/location_off"
                 android:textSize="14sp" />
 
             <TextView
+                android:id="@+id/nearby_hint"
                 style="@style/Text.Ravaan"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
-                android:text="@string/location_off_hint"
                 android:textColor="@color/ravaan_text_secondary"
                 android:textSize="12sp" />
+
+            <LinearLayout
+                android:id="@+id/nearby_list"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/nearby_action"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp" />
         </LinearLayout>
 
         <TextView

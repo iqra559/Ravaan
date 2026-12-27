@@ -4,6 +4,7 @@ import androidx.lifecycle.LiveData;
 import androidx.room.Dao;
 import androidx.room.Query;
 
+import com.example.mdaproject.data.local.entity.LinePoint;
 import com.example.mdaproject.data.local.entity.RibbonStop;
 import com.example.mdaproject.data.local.entity.Route;
 import com.example.mdaproject.data.local.entity.RouteDirection;
@@ -48,6 +49,12 @@ public interface RouteDao {
             + "JOIN stop s1 ON s1.stopId = d.startStopId "
             + "JOIN stop s2 ON s2.stopId = d.endStopId")
     LiveData<List<RouteRow>> observeRouteRows();
+
+    /** The points of every direction line, in drawing order. */
+    @Query("SELECT d.routeId, p.directionId, p.latitude, p.longitude FROM route_point p "
+            + "JOIN route_direction d ON d.directionId = p.directionId "
+            + "ORDER BY p.directionId, p.pointSequence")
+    LiveData<List<LinePoint>> observeLinePoints();
 
     @Query("SELECT s.stopId, s.nameEn FROM route_stop st JOIN stop s ON s.stopId = st.stopId "
             + "WHERE st.directionId = :directionId ORDER BY st.sequenceNo")

@@ -2,6 +2,12 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- Map tiles come from the internet. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Nearby stops: asked only when the passenger taps the button. No background location. -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+
     <application
         android:name=".RavaanApp"
         android:allowBackup="true"

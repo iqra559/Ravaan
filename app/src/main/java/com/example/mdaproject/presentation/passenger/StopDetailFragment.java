@@ -53,8 +53,11 @@ public class StopDetailFragment extends Fragment {
 
         binding.back.setOnClickListener(v -> Navigation.findNavController(v).popBackStack());
         binding.save.setOnClickListener(v -> viewModel.toggleSaved());
-        binding.seeOnMap.setOnClickListener(v ->
-                ((MainActivity) requireActivity()).openTab(R.id.mapFragment));
+        binding.seeOnMap.setOnClickListener(v -> {
+            new ViewModelProvider(requireActivity()).get(MapViewModel.class)
+                    .showStop(requireArguments().getString(ARG_STOP_ID));
+            ((MainActivity) requireActivity()).openTab(R.id.mapFragment);
+        });
 
         viewModel.getStop().observe(getViewLifecycleOwner(), stop -> {
             if (stop == null) {

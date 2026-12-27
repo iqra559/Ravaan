@@ -45,4 +45,11 @@
         <item name="android:windowBackground">@color/ravaan_splash_bg</item>
         <item name="android:colorBackground">@color/ravaan_splash_bg</item>
     </style>
+
+    <style name="Widget.Ravaan.MapChip" parent="Widget.Material3.Chip.Filter">
+        <item name="chipBackgroundColor">@color/map_chip_background</item>
+        <item name="android:textColor">@color/map_chip_text</item>
+        <item name="chipStrokeWidth">0dp</item>
+        <item name="checkedIconVisible">false</item>
+    </style>
 </resources>

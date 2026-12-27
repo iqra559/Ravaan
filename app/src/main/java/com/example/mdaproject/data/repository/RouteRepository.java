@@ -6,6 +6,8 @@ import androidx.lifecycle.Transformations;
 import com.example.mdaproject.data.local.AppDatabase;
 import com.example.mdaproject.data.local.entity.FavouriteRoute;
 import com.example.mdaproject.data.local.entity.FavouriteStop;
+import com.example.mdaproject.data.local.entity.LinePoint;
+import com.example.mdaproject.data.local.entity.MapStop;
 import com.example.mdaproject.data.local.entity.StopRow;
 import com.example.mdaproject.data.local.entity.RibbonStop;
 import com.example.mdaproject.data.local.entity.RouteRow;
@@ -45,6 +47,14 @@ public class RouteRepository {
 
     public LiveData<List<String>> observeRouteIdsAt(String stopId) {
         return database.stopDao().observeRouteIds(stopId);
+    }
+
+    public LiveData<List<LinePoint>> observeLinePoints() {
+        return database.routeDao().observeLinePoints();
+    }
+
+    public LiveData<List<MapStop>> observeMapStops() {
+        return database.stopDao().observeMapStops();
     }
 
     public void toggleSaved(StopRow row) {

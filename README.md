@@ -23,7 +23,8 @@ The app is under development. This is where each feature stands.
 **Done**
 
 - App foundation: splash screen, five tabs, light/dark theme and the design fonts (bundled).
-- The Map tab is still a placeholder.
+- Map tab (MapLibre with OpenFreeMap) with route lines, stops, a Red / Pink / EV filter and attribution.
+- Nearby stops within 2 km on Home, using optional foreground location. The location stays on the device.
 - Route data: routes, stops and both directions packaged with the app and imported into a local Room database on first launch.
 - 32 simulated bus configurations (4 per service on each route).
 - Home screen with service cards and a featured route.
@@ -37,10 +38,9 @@ The app is under development. This is where each feature stands.
 **Planned**
 
 - Urdu interface.
-- Map with route lines, stops and moving buses.
+- Moving buses on the map.
 - Live bus positions shared through Firebase, with ETA per stop and stale / paused / offline states.
 - Admin-only simulator controls (Start, Pause, Resume, Stop).
-- Nearby stops using optional foreground location. The location stays on the device.
 
 ## Tech stack
 
@@ -50,7 +50,7 @@ The app is under development. This is where each feature stands.
 | UI | XML layouts with ViewBinding, Material components |
 | Local database | Room |
 | Live data (planned) | Firebase Realtime Database and Firebase Authentication |
-| Maps (planned) | MapLibre with OpenFreeMap |
+| Maps | MapLibre with OpenFreeMap |
 
 ## Routes covered
 
@@ -75,7 +75,7 @@ The app is under development. This is where each feature stands.
 
 ### Firebase (`google-services.json`)
 
-The current version builds and runs without Firebase. The live tracking features will need your own Firebase project:
+The current version builds and runs without Firebase (the map needs an internet connection). The live tracking features will need your own Firebase project:
 
 1. Create a project in the [Firebase console](https://console.firebase.google.com/).
 2. Add an Android app with the package name `com.example.mdaproject`.

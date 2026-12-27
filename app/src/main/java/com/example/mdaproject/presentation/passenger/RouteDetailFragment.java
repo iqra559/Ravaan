@@ -60,8 +60,13 @@ public class RouteDetailFragment extends Fragment {
         binding.save.setOnClickListener(v -> viewModel.toggleSaved());
         binding.up.setOnClickListener(v -> viewModel.setUp(true));
         binding.down.setOnClickListener(v -> viewModel.setUp(false));
-        binding.openMap.setOnClickListener(v ->
-                ((MainActivity) requireActivity()).openTab(R.id.mapFragment));
+        binding.openMap.setOnClickListener(v -> {
+            Bundle args = requireArguments();
+            new ViewModelProvider(requireActivity()).get(MapViewModel.class).showRoute(
+                    args.getString(ARG_ROUTE_ID),
+                    ServiceType.valueOf(args.getString(ARG_SERVICE_TYPE)));
+            ((MainActivity) requireActivity()).openTab(R.id.mapFragment);
+        });
 
         viewModel.isUp().observe(getViewLifecycleOwner(), up -> {
             binding.up.setSelected(up);

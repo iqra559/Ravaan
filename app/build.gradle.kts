@@ -55,6 +55,8 @@ dependencies {
     implementation(libs.lifecycle.livedata)
     implementation(libs.recyclerview)
     implementation(libs.gson)
+    implementation(libs.maplibre)
+    implementation(libs.play.services.location)
 
     // Room 2.x with the Java annotation processor (not KSP, not room3).
     implementation(libs.room.runtime)

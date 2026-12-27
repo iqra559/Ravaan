@@ -39,4 +39,11 @@
     <color name="ravaan_badge_text">#FF3E4541</color>
     <color name="card_dark_track">#FF3B403D</color>
     <color name="on_card_dark_body">#FFD5D9D5</color>
+
+    <!-- Map screen (dark in both themes) -->
+    <color name="map_land">#FF1A1E1C</color>
+    <color name="map_control">#FF2A2F2C</color>
+    <color name="map_label">#FFC9CEC9</color>
+    <color name="map_label_background">#CC121513</color>
+    <color name="map_me">#FF3B82F6</color>
 </resources>
