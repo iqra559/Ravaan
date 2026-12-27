@@ -104,6 +104,8 @@ public class FleetListener {
         bus.latitude = decimal(data.child("latitude"));
         bus.longitude = decimal(data.child("longitude"));
         bus.distanceAlongMeters = decimal(data.child("distanceAlongMeters"));
+        double bearing = decimal(data.child("bearingDegrees"));
+        bus.bearingDegrees = Double.isNaN(bearing) ? 0 : bearing;
         bus.cruiseSpeedKmh = decimal(data.child("cruiseSpeedKmh"));
         if (data.child("currentStopSequenceNo").exists()) {
             bus.currentStopSequenceNo = (int) number(data.child("currentStopSequenceNo"));

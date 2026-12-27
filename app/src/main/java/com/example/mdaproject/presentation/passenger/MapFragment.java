@@ -1,5 +1,6 @@
 package com.example.mdaproject.presentation.passenger;
 
+import android.content.res.ColorStateList;
 import android.graphics.PointF;
 import android.graphics.RectF;
 import android.os.Bundle;
@@ -46,7 +47,9 @@ import org.maplibre.geojson.FeatureCollection;
 import org.maplibre.geojson.Point;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 /**
  * Map tab: route lines, stops and the simulated buses on an OpenFreeMap map, light or dark like the
@@ -58,14 +61,12 @@ public class MapFragment extends Fragment {
     private static final String STOPS = "ravaan-stops";
     private static final String ME = "ravaan-me";
     private static final String SELECTED = "ravaan-selected";
-    private static final String BUSES = "ravaan-buses";
-    private static final String BUS_LAYER = "ravaan-bus-dots";
-    private static final String BUS_NAMES = "ravaan-bus-names";
     private static final String STOP_LAYER = "ravaan-stop-circles";
     /** OpenFreeMap serves this font; the MapLibre default is not available there. */
     private static final String[] FONT = {"Noto Sans Regular"};
     private static final LatLng KARACHI = new LatLng(24.8800, 67.1000);
     private static final double STOP_ZOOM = 14.5;
+    private static final int ARRIVALS_SHOWN = 6;
 
     private final LocationAccess locationAccess = new LocationAccess(this);
 
@@ -83,6 +84,7 @@ public class MapFragment extends Fragment {
             closeSheet();
         }
     };
+    private BusMarkers markers;
     /** The newest live data, or null before the first. */
     private LiveSnapshot live;
 
@@ -102,6 +104,7 @@ public class MapFragment extends Fragment {
         viewModel = new ViewModelProvider(requireActivity()).get(MapViewModel.class);
         location = new ViewModelProvider(requireActivity()).get(LocationViewModel.class);
 
+        markers = new BusMarkers(requireContext());
         binding.map.onCreate(savedInstanceState);
         binding.map.addOnDidFailLoadingMapListener(message -> {
             if (binding != null && style == null) {
@@ -176,26 +179,18 @@ public class MapFragment extends Fragment {
                 getString(LiveText.title(live.state))));
         MapViewModel.Selection selection = viewModel.getSelection().getValue();
         if (style != null && style.isFullyLoaded() && selection != null) {
-            List<Feature> features = new ArrayList<>();
+            List<LiveBus> visible = new ArrayList<>();
             for (LiveBus bus : live.buses) {
                 if ((selection.routeId != null && !selection.routeId.equals(bus.routeId))
                         || (selection.service != null
                         && !selection.service.name().equals(bus.serviceType))) {
                     continue;
                 }
-                Feature feature = Feature.fromGeometry(
-                        Point.fromLngLat(bus.longitude, bus.latitude));
-                feature.addStringProperty("busId", bus.busId);
-                feature.addStringProperty("label", bus.label());
-                // Grey means this is only the last known position.
-                int color = ContextCompat.getColor(requireContext(), live.isRunning()
-                        ? ServiceStyle.color(ServiceType.valueOf(bus.serviceType))
-                        : R.color.ravaan_text_muted);
-                feature.addStringProperty("color", String.format("#%06X", color & 0xFFFFFF));
-                features.add(feature);
+                visible.add(bus);
             }
-            setData(BUSES, FeatureCollection.fromFeatures(features));
+            markers.show(visible, live.isRunning());
         }
+        showArrivals();
         showBusSheet();
     }
 
@@ -258,9 +253,43 @@ public class MapFragment extends Fragment {
         }
         binding.watch.setText(viewModel.following
                 ? R.string.stop_watching : R.string.watch_bus);
-        if (viewModel.following && map != null) {
-            map.animateCamera(CameraUpdateFactory.newLatLng(
-                    new LatLng(bus.latitude, bus.longitude)));
+        LatLng drawn = markers.position(bus.busId);
+        if (viewModel.following && map != null && drawn != null) {
+            map.animateCamera(CameraUpdateFactory.newLatLng(drawn));
+        }
+    }
+
+    /** The soonest bus of each route and direction at the stop whose sheet is open. */
+    private void showArrivals() {
+        if (binding == null || viewModel.sheetStopId == null) {
+            return;
+        }
+        binding.sheetArrivals.removeAllViews();
+        List<LiveSnapshot.Arrival> arrivals = live == null
+                ? new ArrayList<>() : live.arrivalsAt(viewModel.sheetStopId);
+        Set<String> shown = new HashSet<>();
+        for (LiveSnapshot.Arrival arrival : arrivals) {
+            // Arrivals come soonest first, so the first of each kind is the one to show.
+            if (shown.size() == ARRIVALS_SHOWN || !shown.add(
+                    arrival.bus.serviceType + arrival.bus.directionId)) {
+                continue;
+            }
+            ServiceType type = ServiceType.valueOf(arrival.bus.serviceType);
+            ItemUpcomingStopBinding row = ItemUpcomingStopBinding.inflate(
+                    getLayoutInflater(), binding.sheetArrivals, true);
+            row.name.setMaxLines(2);
+            row.name.setText(getString(R.string.arrival_title, arrival.bus.routeId,
+                    getString(ServiceStyle.chipName(type)),
+                    live.destination(arrival.bus.directionId)));
+            row.time.setText(LiveText.eta(requireContext(), arrival.eta));
+            row.dot.setBackgroundTintList(ColorStateList.valueOf(
+                    ContextCompat.getColor(requireContext(), ServiceStyle.color(type))));
+        }
+        binding.sheetNoArrivals.setVisibility(shown.isEmpty() ? View.VISIBLE : View.GONE);
+        if (shown.isEmpty()) {
+            binding.sheetNoArrivals.setText(live == null ? getString(R.string.live_loading)
+                    : live.isRunning() ? getString(R.string.no_bus_approaching)
+                    : LiveText.describe(requireContext(), live));
         }
     }
 
@@ -285,6 +314,7 @@ public class MapFragment extends Fragment {
         MapStop stop = viewModel.findStop(viewModel.sheetStopId);
         binding.stopSheet.setVisibility(stop == null ? View.GONE : View.VISIBLE);
         showSheetFrame();
+        showArrivals();
         if (style != null && style.isFullyLoaded()) {
             setData(SELECTED, stop == null
                     ? FeatureCollection.fromFeatures(new Feature[0])
@@ -346,7 +376,6 @@ public class MapFragment extends Fragment {
         loaded.addSource(new GeoJsonSource(STOPS));
         loaded.addSource(new GeoJsonSource(ME));
         loaded.addSource(new GeoJsonSource(SELECTED));
-        loaded.addSource(new GeoJsonSource(BUSES));
         Expression color = Expression.toColor(Expression.get("color"));
         int background = ContextCompat.getColor(requireContext(), R.color.map_land);
         int label = ContextCompat.getColor(requireContext(), R.color.map_label);
@@ -393,25 +422,6 @@ public class MapFragment extends Fragment {
                 PropertyFactory.textHaloWidth(1.5f));
         stopNames.setMinZoom(12f);
         loaded.addLayer(stopNames);
-        loaded.addLayer(new CircleLayer(BUS_LAYER, BUSES).withProperties(
-                PropertyFactory.circleColor(
-                        ContextCompat.getColor(requireContext(), R.color.on_service)),
-                PropertyFactory.circleRadius(7f),
-                PropertyFactory.circleStrokeColor(color),
-                PropertyFactory.circleStrokeWidth(4f)));
-        // The wide halo in the service colour makes the label look like a pill.
-        loaded.addLayer(new SymbolLayer(BUS_NAMES, BUSES).withProperties(
-                PropertyFactory.textField(Expression.get("label")),
-                PropertyFactory.textFont(FONT),
-                PropertyFactory.textSize(12f),
-                PropertyFactory.textAnchor(Property.TEXT_ANCHOR_BOTTOM),
-                PropertyFactory.textOffset(new Float[]{0f, -1.1f}),
-                PropertyFactory.textAllowOverlap(true),
-                PropertyFactory.textIgnorePlacement(true),
-                PropertyFactory.textColor(
-                        ContextCompat.getColor(requireContext(), R.color.on_service)),
-                PropertyFactory.textHaloColor(color),
-                PropertyFactory.textHaloWidth(3f)));
         loaded.addLayer(new CircleLayer("ravaan-me-dot", ME).withProperties(
                 PropertyFactory.circleColor(
                         ContextCompat.getColor(requireContext(), R.color.map_me)),
@@ -419,6 +429,7 @@ public class MapFragment extends Fragment {
                 PropertyFactory.circleStrokeColor(
                         ContextCompat.getColor(requireContext(), R.color.on_service)),
                 PropertyFactory.circleStrokeWidth(3f)));
+        markers.addTo(loaded);
     }
 
     /** Draws the current selection and moves the camera if the selection is new. */
@@ -494,7 +505,8 @@ public class MapFragment extends Fragment {
         float reach = dp(20);
         RectF area = new RectF(at.x - reach, at.y - reach, at.x + reach, at.y + reach);
         // A bus is drawn above the stops, so it wins.
-        List<Feature> buses = map.queryRenderedFeatures(area, BUS_LAYER, BUS_NAMES);
+        List<Feature> buses = map.queryRenderedFeatures(
+                area, BusMarkers.PILL_LAYER, BusMarkers.ARROW_LAYER);
         List<Feature> stops = map.queryRenderedFeatures(area, STOP_LAYER);
         viewModel.clearSheet();
         if (!buses.isEmpty()) {
@@ -525,12 +537,15 @@ public class MapFragment extends Fragment {
         super.onResume();
         if (binding != null) {
             binding.map.onResume();
+            // Restart the gliding from the newest positions.
+            showLive();
         }
     }
 
     @Override
     public void onPause() {
         if (binding != null) {
+            markers.pause();
             binding.map.onPause();
         }
         super.onPause();
@@ -565,6 +580,7 @@ public class MapFragment extends Fragment {
         if (map != null && style != null) {
             viewModel.camera = map.getCameraPosition();
         }
+        markers.clear();
         binding.map.onDestroy();
         binding = null;
         map = null;

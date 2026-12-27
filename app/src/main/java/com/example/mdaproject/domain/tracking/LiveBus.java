@@ -10,6 +10,8 @@ public final class LiveBus {
     public double latitude;
     public double longitude;
     public double distanceAlongMeters;
+    /** Compass direction of travel, 0 is north. */
+    public double bearingDegrees;
     public double cruiseSpeedKmh;
     /** MOVING, STOPPED_AT_STOP or TERMINAL_DWELL. */
     public String status;
