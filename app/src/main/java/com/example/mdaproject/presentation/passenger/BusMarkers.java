@@ -10,6 +10,7 @@ import android.graphics.drawable.Drawable;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
+import android.util.Log;
 
 import androidx.annotation.Nullable;
 import androidx.appcompat.content.res.AppCompatResources;
@@ -24,6 +25,7 @@ import com.example.mdaproject.domain.tracking.LiveBus;
 import org.maplibre.android.geometry.LatLng;
 import org.maplibre.android.maps.Style;
 import org.maplibre.android.style.expressions.Expression;
+import org.maplibre.android.style.layers.CircleLayer;
 import org.maplibre.android.style.layers.Property;
 import org.maplibre.android.style.layers.PropertyFactory;
 import org.maplibre.android.style.layers.SymbolLayer;
@@ -34,8 +36,10 @@ import org.maplibre.geojson.Point;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * The buses on the map: a pill with a bus icon and label, above an arrow that points the way the bus
@@ -46,6 +50,7 @@ class BusMarkers {
     /** For tapping. */
     static final String PILL_LAYER = "ravaan-bus-pills";
     static final String ARROW_LAYER = "ravaan-bus-arrows";
+    static final String DOT_LAYER = "ravaan-bus-dots";
     private static final String SOURCE = "ravaan-buses";
 
     /** Five small steps a second look smooth and are easy on a slow computer. */
@@ -65,6 +70,7 @@ class BusMarkers {
         double bearing;
         String pill;
         String arrow;
+        String color;
 
         double part(long now) {
             return Math.min(1, (now - start) / (double) GLIDE_MS);
@@ -83,7 +89,10 @@ class BusMarkers {
     private final Handler main = new Handler(Looper.getMainLooper());
     private final Runnable frame = this::draw;
     private final Map<String, Marker> markers = new HashMap<>();
+    /** Pictures already registered with the current style. */
+    private final Set<String> images = new HashSet<>();
     private Style style;
+    private int loggedCount = -1;
 
     BusMarkers(Context context) {
         this.context = context;
@@ -92,15 +101,30 @@ class BusMarkers {
     /** Call after the other layers, so the buses are drawn on top of them. */
     void addTo(Style loaded) {
         style = loaded;
+        images.clear();
         loaded.addSource(new GeoJsonSource(SOURCE));
-        loaded.addLayer(new SymbolLayer(ARROW_LAYER, SOURCE).withProperties(
-                PropertyFactory.iconImage(Expression.get("arrow")),
+        // A plain filled circle needs no picture, so a bus is always visible.
+        loaded.addLayer(new CircleLayer(DOT_LAYER, SOURCE).withProperties(
+                PropertyFactory.circleColor(Expression.toColor(Expression.get("color"))),
+                PropertyFactory.circleRadius(9f),
+                PropertyFactory.circleStrokeColor(
+                        ContextCompat.getColor(context, R.color.on_service)),
+                PropertyFactory.circleStrokeWidth(2f)));
+    }
+
+    /** Added on top of everything once the first pictures are registered with the style. */
+    private void addPictureLayers() {
+        if (style.getLayer(PILL_LAYER) != null) {
+            return;
+        }
+        style.addLayer(new SymbolLayer(ARROW_LAYER, SOURCE).withProperties(
+                PropertyFactory.iconImage("{arrow}"),
                 PropertyFactory.iconRotate(Expression.get("bearing")),
                 PropertyFactory.iconRotationAlignment(Property.ICON_ROTATION_ALIGNMENT_MAP),
                 PropertyFactory.iconAllowOverlap(true),
                 PropertyFactory.iconIgnorePlacement(true)));
-        loaded.addLayer(new SymbolLayer(PILL_LAYER, SOURCE).withProperties(
-                PropertyFactory.iconImage(Expression.get("pill")),
+        style.addLayer(new SymbolLayer(PILL_LAYER, SOURCE).withProperties(
+                PropertyFactory.iconImage("{pill}"),
                 PropertyFactory.iconAnchor(Property.ICON_ANCHOR_BOTTOM),
                 PropertyFactory.iconOffset(new Float[]{0f, -14f}),
                 PropertyFactory.iconAllowOverlap(true),
@@ -135,10 +159,19 @@ class BusMarkers {
                     : R.color.ravaan_text_muted);
             marker.pill = pillImage(bus.label(), color);
             marker.arrow = arrowImage(color);
+            marker.color = String.format("#%06X", color & 0xFFFFFF);
             next.put(bus.busId, marker);
         }
         markers.clear();
         markers.putAll(next);
+        if (!markers.isEmpty()) {
+            addPictureLayers();
+        }
+        if (markers.size() != loggedCount) {
+            // For finding problems in Logcat.
+            loggedCount = markers.size();
+            Log.i("RavaanMap", "Buses on map: " + loggedCount + ", pictures: " + images.size());
+        }
         draw();
     }
 
@@ -180,6 +213,7 @@ class BusMarkers {
             feature.addStringProperty("busId", entry.getKey());
             feature.addStringProperty("pill", marker.pill);
             feature.addStringProperty("arrow", marker.arrow);
+            feature.addStringProperty("color", marker.color);
             feature.addNumberProperty("bearing", marker.bearing);
             features.add(feature);
         }
@@ -199,7 +233,7 @@ class BusMarkers {
     /** A rounded pill with a bus icon and the label, made once per label and colour. */
     private String pillImage(String label, int color) {
         String name = "pill-" + label + "-" + color;
-        if (style.getImage(name) != null) {
+        if (!images.add(name)) {
             return name;
         }
         Paint text = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -241,7 +275,7 @@ class BusMarkers {
     /** A white disc with an arrow pointing north; the layer turns it to the bearing. */
     private String arrowImage(int color) {
         String name = "arrow-" + color;
-        if (style.getImage(name) != null) {
+        if (!images.add(name)) {
             return name;
         }
         float size = dp(24);

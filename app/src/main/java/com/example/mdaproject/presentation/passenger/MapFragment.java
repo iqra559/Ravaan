@@ -506,7 +506,8 @@ public class MapFragment extends Fragment {
         RectF area = new RectF(at.x - reach, at.y - reach, at.x + reach, at.y + reach);
         // A bus is drawn above the stops, so it wins.
         List<Feature> buses = map.queryRenderedFeatures(
-                area, BusMarkers.PILL_LAYER, BusMarkers.ARROW_LAYER);
+                area, BusMarkers.PILL_LAYER, BusMarkers.ARROW_LAYER,
+                BusMarkers.DOT_LAYER);
         List<Feature> stops = map.queryRenderedFeatures(area, STOP_LAYER);
         viewModel.clearSheet();
         if (!buses.isEmpty()) {
