@@ -1,13 +1,10 @@
 package com.example.mdaproject.presentation.passenger;
 
 import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
+import android.util.Log;
 
 import androidx.annotation.ColorRes;
 import androidx.annotation.Nullable;
@@ -22,9 +19,8 @@ import com.example.mdaproject.domain.tracking.LiveState;
 import org.maplibre.android.geometry.LatLng;
 import org.maplibre.android.maps.Style;
 import org.maplibre.android.style.expressions.Expression;
-import org.maplibre.android.style.layers.Property;
+import org.maplibre.android.style.layers.CircleLayer;
 import org.maplibre.android.style.layers.PropertyFactory;
-import org.maplibre.android.style.layers.SymbolLayer;
 import org.maplibre.android.style.sources.GeoJsonSource;
 import org.maplibre.geojson.Feature;
 import org.maplibre.geojson.FeatureCollection;
@@ -36,20 +32,17 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * The buses on the map: an arrow that points the way the bus is going, with its label above, both in
- * the colour of its service (grey when the position is not live). One source and one layer are made
- * when the style loads; after that only the source data changes, at most once a second, so the map
- * does not blink. The layer picks the colour from the properties of each bus. Positions arrive every five
- * seconds, so the markers move towards the new one in one-second steps.
+ * The buses on the map: a filled circle in the colour of its service, grey when the position is not
+ * live. One source and one circle layer are made when the style loads, above the route and stop
+ * layers; after that only the source data changes, at most once a second. A circle layer needs no
+ * fonts or pictures and does not cross-fade, so the buses always draw and do not blink.
  */
 class BusMarkers {
 
     /** For tapping. */
     static final String LAYER = "ravaan-bus-layer";
     private static final String SOURCE = "ravaan-buses";
-    /** Names of the arrow pictures; a service adds its own name to the first. */
-    private static final String ARROW = "bus-arrow-";
-    private static final String GREY_ARROW = "bus-arrow-grey";
+    private static final String TAG = "RavaanMap";
     private static final String RUNNING = LiveState.RUNNING.name();
 
     /** The shortest time between two changes of the map data. */
@@ -66,8 +59,6 @@ class BusMarkers {
         double toLatitude;
         double toLongitude;
         long start;
-        double bearing;
-        String label;
         String serviceType;
         /** Where the marker was last put on the map. */
         LatLng drawn;
@@ -104,52 +95,26 @@ class BusMarkers {
     void addTo(Style loaded) {
         style = loaded;
         shown = "";
-        // All four pictures are made now, so updates never add any.
-        for (ServiceType type : ServiceType.values()) {
-            loaded.addImage(ARROW + type.name(), arrow(color(ServiceStyle.color(type))));
-        }
-        loaded.addImage(GREY_ARROW, arrow(color(R.color.ravaan_text_muted)));
-
         loaded.addSource(new GeoJsonSource(SOURCE));
-        Expression textColor = whenLive(byService(
-                Expression.color(color(ServiceStyle.color(ServiceType.RED))),
-                Expression.color(color(ServiceStyle.color(ServiceType.PINK))),
-                Expression.color(color(ServiceStyle.color(ServiceType.EV)))),
+        // The last value of the match is the default, for a service it does not know.
+        Expression byService = Expression.match(Expression.get("serviceType"),
+                Expression.color(color(R.color.ravaan_text_muted)),
+                Expression.stop(ServiceType.RED.name(),
+                        Expression.color(color(ServiceStyle.color(ServiceType.RED)))),
+                Expression.stop(ServiceType.PINK.name(),
+                        Expression.color(color(ServiceStyle.color(ServiceType.PINK)))),
+                Expression.stop(ServiceType.EV.name(),
+                        Expression.color(color(ServiceStyle.color(ServiceType.EV)))));
+        // Grey while the position is stale, paused or offline.
+        Expression fill = Expression.switchCase(
+                Expression.eq(Expression.get("state"), Expression.literal(RUNNING)), byService,
                 Expression.color(color(R.color.ravaan_text_muted)));
-        Expression picture = whenLive(byService(
-                Expression.literal(ARROW + ServiceType.RED.name()),
-                Expression.literal(ARROW + ServiceType.PINK.name()),
-                Expression.literal(ARROW + ServiceType.EV.name())),
-                Expression.literal(GREY_ARROW));
-        loaded.addLayer(new SymbolLayer(LAYER, SOURCE).withProperties(
-                PropertyFactory.iconImage(picture),
-                PropertyFactory.iconRotate(Expression.get("bearing")),
-                PropertyFactory.iconRotationAlignment(Property.ICON_ROTATION_ALIGNMENT_MAP),
-                PropertyFactory.iconAllowOverlap(true),
-                PropertyFactory.iconIgnorePlacement(true),
-                PropertyFactory.textField(Expression.get("label")),
-                // The same font as the stop names: the map server provides it.
-                PropertyFactory.textFont(new String[]{"Noto Sans Regular"}),
-                PropertyFactory.textSize(13f),
-                PropertyFactory.textAnchor(Property.TEXT_ANCHOR_BOTTOM),
-                PropertyFactory.textOffset(new Float[]{0f, -1.2f}),
-                PropertyFactory.textColor(textColor),
-                PropertyFactory.textHaloColor(color(R.color.on_service)),
-                PropertyFactory.textHaloWidth(2.5f),
-                PropertyFactory.textAllowOverlap(true),
-                PropertyFactory.textIgnorePlacement(true)));
-    }
-
-    /** {@code live} while the bus position is live, else {@code other} (stale, paused, offline). */
-    private static Expression whenLive(Expression live, Expression other) {
-        return Expression.switchCase(
-                Expression.eq(Expression.get("state"), Expression.literal(RUNNING)), live, other);
-    }
-
-    private static Expression byService(Expression red, Expression pink, Expression ev) {
-        return Expression.match(Expression.get("serviceType"), red,
-                Expression.stop(ServiceType.PINK.name(), pink),
-                Expression.stop(ServiceType.EV.name(), ev));
+        // Bigger than a stop, filled, with a white ring.
+        loaded.addLayer(new CircleLayer(LAYER, SOURCE).withProperties(
+                PropertyFactory.circleColor(fill),
+                PropertyFactory.circleRadius(10f),
+                PropertyFactory.circleStrokeColor(color(R.color.on_service)),
+                PropertyFactory.circleStrokeWidth(3f)));
     }
 
     private int color(@ColorRes int id) {
@@ -166,6 +131,10 @@ class BusMarkers {
         long now = SystemClock.elapsedRealtime();
         Map<String, Marker> next = new HashMap<>();
         for (LiveBus bus : buses) {
+            if (!validPosition(bus.latitude, bus.longitude)) {
+                Log.w(TAG, "Bus " + bus.busId + " has no valid position");
+                continue;
+            }
             Marker marker = markers.get(bus.busId);
             if (marker == null || !live || GeoMath.distanceMeters(marker.toLatitude,
                     marker.toLongitude, bus.latitude, bus.longitude) > MAX_GLIDE_METERS) {
@@ -180,14 +149,18 @@ class BusMarkers {
                 marker.toLongitude = bus.longitude;
                 marker.start = now;
             }
-            marker.bearing = bus.bearingDegrees;
-            marker.label = bus.label();
             marker.serviceType = bus.serviceType;
             next.put(bus.busId, marker);
         }
         markers.clear();
         markers.putAll(next);
         draw();
+    }
+
+    /** A real place on Earth; 0,0 is what a missing value reads as. */
+    private static boolean validPosition(double latitude, double longitude) {
+        return Math.abs(latitude) <= 90 && Math.abs(longitude) <= 180
+                && (latitude != 0 || longitude != 0);
     }
 
     /** Where the marker is on the map now, or null. */
@@ -230,10 +203,8 @@ class BusMarkers {
             Feature feature = Feature.fromGeometry(Point.fromLngLat(
                     marker.drawn.getLongitude(), marker.drawn.getLatitude()));
             feature.addStringProperty("busId", entry.getKey());
-            feature.addStringProperty("label", marker.label);
             feature.addStringProperty("serviceType", marker.serviceType);
             feature.addStringProperty("state", state);
-            feature.addNumberProperty("bearing", marker.bearing);
             features.add(feature);
         }
         FeatureCollection data = FeatureCollection.fromFeatures(features);
@@ -243,35 +214,10 @@ class BusMarkers {
             source.setGeoJson(data);
             shown = json;
             lastDraw = now;
+            Log.d(TAG, "Bus features set: " + features.size() + " (" + state + ")");
         }
         if (moving) {
             main.postDelayed(frame, FRAME_MS);
         }
-    }
-
-    private float dp(float value) {
-        return value * context.getResources().getDisplayMetrics().density;
-    }
-
-    /** A white disc with an arrow pointing north; the layer turns it to the bearing. */
-    private Bitmap arrow(int color) {
-        float size = dp(26);
-        Bitmap bitmap = Bitmap.createBitmap(
-                Math.round(size), Math.round(size), Bitmap.Config.ARGB_8888);
-        Canvas canvas = new Canvas(bitmap);
-        Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        paint.setColor(color);
-        canvas.drawCircle(size / 2, size / 2, size / 2, paint);
-        paint.setColor(ContextCompat.getColor(context, R.color.on_service));
-        canvas.drawCircle(size / 2, size / 2, size / 2 - dp(3), paint);
-        paint.setColor(color);
-        Path arrow = new Path();
-        arrow.moveTo(size / 2, dp(5));
-        arrow.lineTo(size - dp(7), size - dp(7));
-        arrow.lineTo(size / 2, size - dp(10));
-        arrow.lineTo(dp(7), size - dp(7));
-        arrow.close();
-        canvas.drawPath(arrow, paint);
-        return bitmap;
     }
 }
