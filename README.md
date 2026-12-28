@@ -39,9 +39,6 @@ The app is under development. This is where each feature stands.
 - Urdu interface with right-to-left layout, Urdu stop names and the Noto Nastaliq Urdu font.
 - "Watch this bus": a local notification when a bus is 2 stops or about 3 minutes from your stop (only while the app is open).
 
-**Planned**
-
-
 ## Tech stack
 
 | Area | Choice |
