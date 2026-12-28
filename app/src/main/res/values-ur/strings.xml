@@ -17,10 +17,8 @@
     <string name="route_lines_approximate">روٹ کی لکیریں اندازاً ہیں۔</string>
 
     <string name="tagline_short">شہر، ہمیشہ متحرک</string>
-    <string name="notifications">اطلاعات</string>
     <string name="search_hint">کہاں جانا ہے؟ اسٹاپ یا روٹ</string>
     <string name="search_filters">تلاش کے فلٹر</string>
-    <string name="coming_soon">آنے والے ورژن میں</string>
     <string name="next_bus_label">آپ کے اسٹاپ پر اگلی بس</string>
     <string name="simulator_not_running">سمولیٹر بند ہے</string>
     <string name="bus_services">بس سروسز</string>
@@ -212,4 +210,9 @@
     <string name="choose_stop">اپنا اسٹاپ چنیں</string>
     <string name="choose_stop_hint">اگلی بس دیکھنے کے لیے کوئی اسٹاپ محفوظ کریں یا قریبی اسٹاپ ڈھونڈیں۔</string>
     <string name="next_bus_detail">%1$s %2$s · %3$s کی طرف · %4$s</string>
+
+    <string name="watched_title">زیرِ نظر بسیں</string>
+    <string name="watched_stop">آپ کا اسٹاپ: %1$s</string>
+    <string name="watched_empty_title">کوئی بس زیرِ نظر نہیں</string>
+    <string name="watched_empty_hint">نقشے پر کسی بس کو دبائیں، پھر ”اس بس پر نظر رکھیں“۔</string>
 </resources>

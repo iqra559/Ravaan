@@ -40,6 +40,10 @@
         android:name="com.example.mdaproject.presentation.passenger.SearchFragment"
         tools:layout="@layout/fragment_search" />
     <fragment
+        android:id="@+id/watchedFragment"
+        android:name="com.example.mdaproject.presentation.passenger.WatchedFragment"
+        tools:layout="@layout/fragment_watched" />
+    <fragment
         android:id="@+id/aboutFragment"
         android:name="com.example.mdaproject.presentation.passenger.AboutFragment"
         tools:layout="@layout/fragment_about" />

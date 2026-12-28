@@ -23,10 +23,8 @@
 
     <!-- Home -->
     <string name="tagline_short">The City, Always Moving</string>
-    <string name="notifications">Notifications</string>
     <string name="search_hint">Where to go? Stop or route</string>
     <string name="search_filters">Search filters</string>
-    <string name="coming_soon">Coming in a later phase</string>
     <string name="next_bus_label">Next bus at your stop</string>
     <string name="simulator_not_running">Simulator not running</string>
     <string name="bus_services">Bus services</string>
@@ -232,4 +230,10 @@
     <string name="choose_stop">Choose your stop</string>
     <string name="choose_stop_hint">Save a stop or find nearby stops to see its next bus.</string>
     <string name="next_bus_detail">%1$s %2$s · to %3$s · %4$s</string>
+
+    <!-- Watched buses -->
+    <string name="watched_title">Watched buses</string>
+    <string name="watched_stop">Your stop: %1$s</string>
+    <string name="watched_empty_title">No buses watched</string>
+    <string name="watched_empty_hint">Tap a bus on the map, then “Watch this bus”.</string>
 </resources>

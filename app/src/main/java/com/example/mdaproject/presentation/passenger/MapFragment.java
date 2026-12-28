@@ -212,7 +212,7 @@ public class MapFragment extends Fragment {
             return;
         }
         if (watcher.isWatching(viewModel.sheetBusId)) {
-            watcher.stop();
+            watcher.stop(viewModel.sheetBusId);
             showLive();
         } else if (Build.VERSION.SDK_INT >= 33 && ContextCompat.checkSelfPermission(
                 requireContext(), Manifest.permission.POST_NOTIFICATIONS)
@@ -246,12 +246,10 @@ public class MapFragment extends Fragment {
         for (int i = 0; i < names.length; i++) {
             names[i] = LiveText.stopName(requireContext(), live, line.stopId(next + i));
         }
-        String busId = bus.busId;
-        String directionId = bus.directionId;
         new MaterialAlertDialogBuilder(requireContext())
                 .setTitle(R.string.watch_choose_stop)
                 .setItems(names, (dialog, choice) -> {
-                    watcher.watch(busId, directionId, line.stopId(next + choice));
+                    watcher.watch(bus, line.stopId(next + choice));
                     showLive();
                 })
                 .show();
@@ -320,7 +318,7 @@ public class MapFragment extends Fragment {
         binding.watchInfo.setVisibility(watching ? View.VISIBLE : View.GONE);
         if (watching) {
             binding.watchInfo.setText(getString(R.string.watching_stop,
-                    LiveText.stopName(requireContext(), live, watcher.stopId())));
+                    LiveText.stopName(requireContext(), live, watcher.stopId(bus.busId))));
         }
         // The camera follows a watched bus.
         LatLng drawn = markers.position(bus.busId);

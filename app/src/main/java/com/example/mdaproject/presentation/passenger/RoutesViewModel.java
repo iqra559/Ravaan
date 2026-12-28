@@ -9,6 +9,7 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
 import com.example.mdaproject.RavaanApp;
+import com.example.mdaproject.data.local.entity.MapStop;
 import com.example.mdaproject.data.local.entity.RouteRow;
 import com.example.mdaproject.data.local.entity.StopRow;
 import com.example.mdaproject.data.repository.RouteRepository;
@@ -25,6 +26,8 @@ public class RoutesViewModel extends AndroidViewModel {
     private final RouteRepository repository;
     private final LiveData<List<RouteRow>> rows;
     private final LiveData<List<StopRow>> stops;
+    /** Which routes pass each stop. */
+    private final LiveData<List<MapStop>> mapStops;
     /** null means "All". */
     private final MutableLiveData<ServiceType> filter = new MutableLiveData<>(null);
 
@@ -33,6 +36,7 @@ public class RoutesViewModel extends AndroidViewModel {
         repository = ((RavaanApp) application).getContainer().getRouteRepository();
         rows = repository.observeRouteRows();
         stops = repository.observeStopRows();
+        mapStops = repository.observeMapStops();
     }
 
     LiveData<List<RouteRow>> getRows() {
@@ -53,6 +57,10 @@ public class RoutesViewModel extends AndroidViewModel {
 
     LiveData<List<StopRow>> getStops() {
         return stops;
+    }
+
+    LiveData<List<MapStop>> getMapStops() {
+        return mapStops;
     }
 
     void toggleSaved(StopRow row) {
