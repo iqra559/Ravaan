@@ -97,14 +97,48 @@ java tools/CsvToSeed.java
 ./gradlew testDebugUnitTest
 ```
 
+## How to run the demo
+
+The demo needs Firebase set up (see [Setup](#setup)) and an internet connection.
+
+1. Sign in as admin once: open **More > About Ravaan**, tap the version 5 times and sign in. A **Simulator** entry then appears in More.
+2. Open **More > Simulator** (admin only) and tap **Start**.
+3. Open the **Map** or **Routes** tab to watch the buses and their arrival times. On Routes, tap a route to see its Live Ribbon.
+
+Keep the app open: leaving it pauses the buses.
+
+## Project report
+
+[Project Report](docs/Ravaan%20Project%20Report.docx)
+
 ## Screenshots
 
-Coming soon.
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/splash.png" width="220" alt="Splash"><br>Splash</td>
+    <td align="center"><img src="docs/screenshots/home.png" width="220" alt="Home"><br>Home</td>
+    <td align="center"><img src="docs/screenshots/routes.png" width="220" alt="Routes"><br>Routes</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/live-ribbon.png" width="220" alt="Live Ribbon"><br>Live Ribbon</td>
+    <td align="center"><img src="docs/screenshots/stop.png" width="220" alt="Stop details"><br>Stop details</td>
+    <td align="center"><img src="docs/screenshots/map.png" width="220" alt="Live map"><br>Live map</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/bus-sheet.png" width="220" alt="Bus details"><br>Bus details</td>
+    <td align="center"><img src="docs/screenshots/simulator.png" width="220" alt="Admin simulator"><br>Admin simulator</td>
+    <td align="center"><img src="docs/screenshots/home-urdu.png" width="220" alt="Home in Urdu"><br>Home in Urdu</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/home-dark.png" width="220" alt="Home, dark mode"><br>Home, dark mode</td>
+    <td align="center"><img src="docs/screenshots/more-dark.png" width="220" alt="More, dark mode"><br>More, dark mode</td>
+  </tr>
+</table>
 
 ## Group members
 
 | Name | ID |
 |---|---|
 | Iqra | IU05-0323-0229 |
-| Ameen Dahani | 0124-0198 |
-| Bahzad Shah | 0124-0233 |
+| Ameen Dahani | IU05-0124-0198 |
+| Bahzad Shah | IU05-0124-0233 |
