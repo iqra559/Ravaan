@@ -5,27 +5,23 @@ import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
-import android.util.Log;
 
+import androidx.annotation.ColorRes;
 import androidx.annotation.Nullable;
-import androidx.appcompat.content.res.AppCompatResources;
 import androidx.core.content.ContextCompat;
-import androidx.core.content.res.ResourcesCompat;
 
 import com.example.mdaproject.R;
 import com.example.mdaproject.domain.ServiceType;
 import com.example.mdaproject.domain.seed.GeoMath;
 import com.example.mdaproject.domain.tracking.LiveBus;
+import com.example.mdaproject.domain.tracking.LiveState;
 
 import org.maplibre.android.geometry.LatLng;
 import org.maplibre.android.maps.Style;
 import org.maplibre.android.style.expressions.Expression;
-import org.maplibre.android.style.layers.CircleLayer;
 import org.maplibre.android.style.layers.Property;
 import org.maplibre.android.style.layers.PropertyFactory;
 import org.maplibre.android.style.layers.SymbolLayer;
@@ -36,24 +32,25 @@ import org.maplibre.geojson.Point;
 
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 
 /**
- * The buses on the map: a pill with a bus icon and label, above an arrow that points the way the bus
- * is going. The source and layers are made once, when the style loads; after that only the source
- * data changes, at most once a second, so the map does not blink. Positions arrive every five
+ * The buses on the map: an arrow that points the way the bus is going, with its label above, both in
+ * the colour of its service (grey when the position is not live). One source and one layer are made
+ * when the style loads; after that only the source data changes, at most once a second, so the map
+ * does not blink. The layer picks the colour from the properties of each bus. Positions arrive every five
  * seconds, so the markers move towards the new one in one-second steps.
  */
 class BusMarkers {
 
     /** For tapping. */
-    static final String PILL_LAYER = "ravaan-bus-pills";
-    static final String ARROW_LAYER = "ravaan-bus-arrows";
-    static final String DOT_LAYER = "ravaan-bus-dots";
+    static final String LAYER = "ravaan-bus-layer";
     private static final String SOURCE = "ravaan-buses";
+    /** Names of the arrow pictures; a service adds its own name to the first. */
+    private static final String ARROW = "bus-arrow-";
+    private static final String GREY_ARROW = "bus-arrow-grey";
+    private static final String RUNNING = LiveState.RUNNING.name();
 
     /** The shortest time between two changes of the map data. */
     private static final long FRAME_MS = 1_000;
@@ -70,9 +67,8 @@ class BusMarkers {
         double toLongitude;
         long start;
         double bearing;
-        String pill;
-        String arrow;
-        String color;
+        String label;
+        String serviceType;
         /** Where the marker was last put on the map. */
         LatLng drawn;
 
@@ -93,13 +89,12 @@ class BusMarkers {
     private final Handler main = new Handler(Looper.getMainLooper());
     private final Runnable frame = this::draw;
     private final Map<String, Marker> markers = new HashMap<>();
-    /** Pictures already registered with the current style. */
-    private final Set<String> images = new HashSet<>();
     private Style style;
-    private int loggedCount = -1;
     private long lastDraw;
     /** The data now on the map, to skip updates that change nothing. */
     private String shown = "";
+    /** The LiveState of the positions, sent with every bus. */
+    private String state = "";
 
     BusMarkers(Context context) {
         this.context = context;
@@ -108,41 +103,66 @@ class BusMarkers {
     /** Call once per style, after the other layers, so the buses are drawn on top of them. */
     void addTo(Style loaded) {
         style = loaded;
-        images.clear();
         shown = "";
-        // The arrows come in four colours, so they can all be made now.
+        // All four pictures are made now, so updates never add any.
         for (ServiceType type : ServiceType.values()) {
-            arrowImage(ContextCompat.getColor(context, ServiceStyle.color(type)));
+            loaded.addImage(ARROW + type.name(), arrow(color(ServiceStyle.color(type))));
         }
-        arrowImage(ContextCompat.getColor(context, R.color.ravaan_text_muted));
+        loaded.addImage(GREY_ARROW, arrow(color(R.color.ravaan_text_muted)));
 
         loaded.addSource(new GeoJsonSource(SOURCE));
-        // A plain filled circle needs no picture, so a bus is always visible.
-        loaded.addLayer(new CircleLayer(DOT_LAYER, SOURCE).withProperties(
-                PropertyFactory.circleColor(Expression.toColor(Expression.get("color"))),
-                PropertyFactory.circleRadius(9f),
-                PropertyFactory.circleStrokeColor(
-                        ContextCompat.getColor(context, R.color.on_service)),
-                PropertyFactory.circleStrokeWidth(2f)));
-        loaded.addLayer(new SymbolLayer(ARROW_LAYER, SOURCE).withProperties(
-                PropertyFactory.iconImage("{arrow}"),
+        Expression textColor = whenLive(byService(
+                Expression.color(color(ServiceStyle.color(ServiceType.RED))),
+                Expression.color(color(ServiceStyle.color(ServiceType.PINK))),
+                Expression.color(color(ServiceStyle.color(ServiceType.EV)))),
+                Expression.color(color(R.color.ravaan_text_muted)));
+        Expression picture = whenLive(byService(
+                Expression.literal(ARROW + ServiceType.RED.name()),
+                Expression.literal(ARROW + ServiceType.PINK.name()),
+                Expression.literal(ARROW + ServiceType.EV.name())),
+                Expression.literal(GREY_ARROW));
+        loaded.addLayer(new SymbolLayer(LAYER, SOURCE).withProperties(
+                PropertyFactory.iconImage(picture),
                 PropertyFactory.iconRotate(Expression.get("bearing")),
                 PropertyFactory.iconRotationAlignment(Property.ICON_ROTATION_ALIGNMENT_MAP),
                 PropertyFactory.iconAllowOverlap(true),
-                PropertyFactory.iconIgnorePlacement(true)));
-        loaded.addLayer(new SymbolLayer(PILL_LAYER, SOURCE).withProperties(
-                PropertyFactory.iconImage("{pill}"),
-                PropertyFactory.iconAnchor(Property.ICON_ANCHOR_BOTTOM),
-                PropertyFactory.iconOffset(new Float[]{0f, -14f}),
-                PropertyFactory.iconAllowOverlap(true),
-                PropertyFactory.iconIgnorePlacement(true)));
+                PropertyFactory.iconIgnorePlacement(true),
+                PropertyFactory.textField(Expression.get("label")),
+                // The same font as the stop names: the map server provides it.
+                PropertyFactory.textFont(new String[]{"Noto Sans Regular"}),
+                PropertyFactory.textSize(13f),
+                PropertyFactory.textAnchor(Property.TEXT_ANCHOR_BOTTOM),
+                PropertyFactory.textOffset(new Float[]{0f, -1.2f}),
+                PropertyFactory.textColor(textColor),
+                PropertyFactory.textHaloColor(color(R.color.on_service)),
+                PropertyFactory.textHaloWidth(2.5f),
+                PropertyFactory.textAllowOverlap(true),
+                PropertyFactory.textIgnorePlacement(true)));
     }
 
-    /** @param live false draws the buses grey and still, as last known positions */
-    void show(List<LiveBus> buses, boolean live) {
+    /** {@code live} while the bus position is live, else {@code other} (stale, paused, offline). */
+    private static Expression whenLive(Expression live, Expression other) {
+        return Expression.switchCase(
+                Expression.eq(Expression.get("state"), Expression.literal(RUNNING)), live, other);
+    }
+
+    private static Expression byService(Expression red, Expression pink, Expression ev) {
+        return Expression.match(Expression.get("serviceType"), red,
+                Expression.stop(ServiceType.PINK.name(), pink),
+                Expression.stop(ServiceType.EV.name(), ev));
+    }
+
+    private int color(@ColorRes int id) {
+        return ContextCompat.getColor(context, id);
+    }
+
+    /** @param state anything but RUNNING draws the buses grey and still, as last known positions */
+    void show(List<LiveBus> buses, LiveState state) {
         if (style == null || !style.isFullyLoaded()) {
             return;
         }
+        boolean live = state == LiveState.RUNNING;
+        this.state = state.name();
         long now = SystemClock.elapsedRealtime();
         Map<String, Marker> next = new HashMap<>();
         for (LiveBus bus : buses) {
@@ -161,27 +181,12 @@ class BusMarkers {
                 marker.start = now;
             }
             marker.bearing = bus.bearingDegrees;
-            int color = ContextCompat.getColor(context, live
-                    ? ServiceStyle.color(ServiceType.valueOf(bus.serviceType))
-                    : R.color.ravaan_text_muted);
-            // Both pictures of a bus are made the first time it appears, so losing or regaining
-            // the live data adds none.
-            String own = pillImage(bus.label(), ContextCompat.getColor(context,
-                    ServiceStyle.color(ServiceType.valueOf(bus.serviceType))));
-            String grey = pillImage(bus.label(),
-                    ContextCompat.getColor(context, R.color.ravaan_text_muted));
-            marker.pill = live ? own : grey;
-            marker.arrow = arrowImage(color);
-            marker.color = String.format("#%06X", color & 0xFFFFFF);
+            marker.label = bus.label();
+            marker.serviceType = bus.serviceType;
             next.put(bus.busId, marker);
         }
         markers.clear();
         markers.putAll(next);
-        if (markers.size() != loggedCount) {
-            // For finding problems in Logcat.
-            loggedCount = markers.size();
-            Log.i("RavaanMap", "Buses on map: " + loggedCount + ", pictures: " + images.size());
-        }
         draw();
     }
 
@@ -225,9 +230,9 @@ class BusMarkers {
             Feature feature = Feature.fromGeometry(Point.fromLngLat(
                     marker.drawn.getLongitude(), marker.drawn.getLatitude()));
             feature.addStringProperty("busId", entry.getKey());
-            feature.addStringProperty("pill", marker.pill);
-            feature.addStringProperty("arrow", marker.arrow);
-            feature.addStringProperty("color", marker.color);
+            feature.addStringProperty("label", marker.label);
+            feature.addStringProperty("serviceType", marker.serviceType);
+            feature.addStringProperty("state", state);
             feature.addNumberProperty("bearing", marker.bearing);
             features.add(feature);
         }
@@ -248,55 +253,9 @@ class BusMarkers {
         return value * context.getResources().getDisplayMetrics().density;
     }
 
-    /** A rounded pill with a bus icon and the label, made once per label and colour. */
-    private String pillImage(String label, int color) {
-        String name = "pill-" + label + "-" + color;
-        if (!images.add(name)) {
-            return name;
-        }
-        Paint text = new Paint(Paint.ANTI_ALIAS_FLAG);
-        text.setColor(ContextCompat.getColor(context, R.color.on_service));
-        text.setTextSize(dp(12));
-        text.setTypeface(ResourcesCompat.getFont(context, R.font.inter_bold));
-
-        int height = Math.round(dp(24));
-        int icon = Math.round(dp(14));
-        int left = Math.round(dp(8));
-        int gap = Math.round(dp(4));
-        int width = Math.round(left + icon + gap + text.measureText(label) + dp(9));
-        Bitmap bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
-        Canvas canvas = new Canvas(bitmap);
-
-        // A white edge keeps the pill clear of a route line of the same colour.
-        Paint fill = new Paint(Paint.ANTI_ALIAS_FLAG);
-        fill.setColor(ContextCompat.getColor(context, R.color.on_service));
-        canvas.drawRoundRect(new RectF(0, 0, width, height), height / 2f, height / 2f, fill);
-        float edge = dp(1.5f);
-        fill.setColor(color);
-        canvas.drawRoundRect(new RectF(edge, edge, width - edge, height - edge),
-                height / 2f, height / 2f, fill);
-
-        Drawable bus = AppCompatResources.getDrawable(context, R.drawable.ic_bus);
-        if (bus != null) {
-            bus = bus.mutate();
-            bus.setTint(ContextCompat.getColor(context, R.color.on_service));
-            int top = (height - icon) / 2;
-            bus.setBounds(left, top, left + icon, top + icon);
-            bus.draw(canvas);
-        }
-        canvas.drawText(label, left + icon + gap,
-                height / 2f - (text.ascent() + text.descent()) / 2, text);
-        style.addImage(name, bitmap);
-        return name;
-    }
-
     /** A white disc with an arrow pointing north; the layer turns it to the bearing. */
-    private String arrowImage(int color) {
-        String name = "arrow-" + color;
-        if (!images.add(name)) {
-            return name;
-        }
-        float size = dp(24);
+    private Bitmap arrow(int color) {
+        float size = dp(26);
         Bitmap bitmap = Bitmap.createBitmap(
                 Math.round(size), Math.round(size), Bitmap.Config.ARGB_8888);
         Canvas canvas = new Canvas(bitmap);
@@ -313,7 +272,6 @@ class BusMarkers {
         arrow.lineTo(dp(7), size - dp(7));
         arrow.close();
         canvas.drawPath(arrow, paint);
-        style.addImage(name, bitmap);
-        return name;
+        return bitmap;
     }
 }
