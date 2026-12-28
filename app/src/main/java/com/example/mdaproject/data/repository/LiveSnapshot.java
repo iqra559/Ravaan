@@ -35,8 +35,12 @@ public final class LiveSnapshot {
     private final Map<String, RouteLine> lines;
     private final Map<String, String> stopNames;
 
+    private final Map<String, String> urduNames;
+
     LiveSnapshot(LiveState state, long ageSeconds, List<LiveBus> buses,
-                 Map<String, RouteLine> lines, Map<String, String> stopNames) {
+                 Map<String, RouteLine> lines, Map<String, String> stopNames,
+                 Map<String, String> urduNames) {
+        this.urduNames = urduNames;
         this.state = state;
         this.ageSeconds = ageSeconds;
         this.buses = buses;
@@ -53,14 +57,16 @@ public final class LiveSnapshot {
         return lines.get(directionId);
     }
 
-    public String stopName(String stopId) {
-        return stopNames.getOrDefault(stopId, "");
+    /** The Urdu name if asked for and known, else the English one. */
+    public String stopName(String stopId, boolean urdu) {
+        String name = urdu ? urduNames.get(stopId) : null;
+        return name != null ? name : stopNames.getOrDefault(stopId, "");
     }
 
     /** The name of the last stop of a direction. */
-    public String destination(String directionId) {
+    public String destination(String directionId, boolean urdu) {
         RouteLine line = lines.get(directionId);
-        return line == null ? "" : stopName(line.stopId(line.stopCount() - 1));
+        return line == null ? "" : stopName(line.stopId(line.stopCount() - 1), urdu);
     }
 
     public LiveBus bus(String busId) {

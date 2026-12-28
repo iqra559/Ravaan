@@ -5,7 +5,6 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -19,6 +18,7 @@ import androidx.navigation.Navigation;
 
 import com.example.mdaproject.MainActivity;
 import com.example.mdaproject.R;
+import com.example.mdaproject.platform.LanguagePreference;
 import com.example.mdaproject.data.local.entity.RouteRow;
 import com.example.mdaproject.data.local.entity.StopRow;
 import com.example.mdaproject.data.repository.LiveSnapshot;
@@ -69,13 +69,16 @@ public class HomeFragment extends Fragment {
         binding.cardPink.setOnClickListener(v -> openRoutes(ServiceType.PINK));
         binding.cardEv.setOnClickListener(v -> openRoutes(ServiceType.EV));
 
+        location = new ViewModelProvider(requireActivity()).get(LocationViewModel.class);
         viewModel.getRows().observe(getViewLifecycleOwner(), this::show);
 
-        location = new ViewModelProvider(requireActivity()).get(LocationViewModel.class);
         location.getState().observe(getViewLifecycleOwner(), state -> showNearby());
         location.getNearby().observe(getViewLifecycleOwner(), stops -> showNearby());
 
-        viewModel.getStops().observe(getViewLifecycleOwner(), stops -> showLive());
+        viewModel.getStops().observe(getViewLifecycleOwner(), stops -> {
+            showNearby();
+            showLive();
+        });
         LiveText.tracking(this).observe(getViewLifecycleOwner(), live -> showLive());
     }
 
@@ -102,7 +105,7 @@ public class HomeFragment extends Fragment {
         binding.popularStripe.getBackground().mutate().setTint(color);
         binding.popularCode.getBackground().mutate().setTint(color);
         binding.popularCode.setText(route.routeCode);
-        RouteNames.show(binding.popularEnds, route.fromName, route.toName);
+        RouteNames.show(binding.popularEnds, route);
         binding.popularMeta.setText(getString(R.string.from_to_meta,
                 getString(ServiceStyle.shortName(ServiceType.valueOf(route.serviceType))),
                 getResources().getQuantityString(R.plurals.stop_count, route.stopCount, route.stopCount),
@@ -165,12 +168,25 @@ public class HomeFragment extends Fragment {
     private void addNearbyRow(NearbyStops.Result stop) {
         ItemNearbyStopBinding row = ItemNearbyStopBinding.inflate(
                 getLayoutInflater(), binding.nearbyList, true);
-        row.name.setText(stop.name);
+        row.name.setText(stopName(stop.stopId, stop.name));
         row.distance.setText(stop.meters < 1000
                 ? getString(R.string.distance_m, (int) Math.round(stop.meters / 10) * 10)
                 : getString(R.string.distance_km, stop.meters / 1000));
         row.getRoot().setOnClickListener(v -> StopDetailFragment.open(v, stop.stopId));
         nearbyRows.put(stop.stopId, row);
+    }
+
+    /** The stop name in the chosen language. */
+    private String stopName(String stopId, String fallback) {
+        List<StopRow> all = viewModel.getStops().getValue();
+        if (all != null) {
+            for (StopRow stop : all) {
+                if (stop.stopId.equals(stopId)) {
+                    return LanguagePreference.name(requireContext(), stop.nameEn, stop.nameUr);
+                }
+            }
+        }
+        return fallback;
     }
 
     private void showLive() {
@@ -185,7 +201,7 @@ public class HomeFragment extends Fragment {
     }
 
     /** Up to three chips such as "R1 · 4 min" under a nearby stop. */
-    private void showArrivalChips(LinearLayout chips, List<LiveSnapshot.Arrival> arrivals) {
+    private void showArrivalChips(ViewGroup chips, List<LiveSnapshot.Arrival> arrivals) {
         chips.removeAllViews();
         for (LiveSnapshot.Arrival arrival : arrivals.subList(0, Math.min(3, arrivals.size()))) {
             ServiceType type = ServiceType.valueOf(arrival.bus.serviceType);
@@ -197,17 +213,14 @@ public class HomeFragment extends Fragment {
             chip.setText(getString(R.string.meta_two, route,
                     LiveText.eta(requireContext(), arrival.eta)));
             chip.setTextSize(12);
-            chip.setTypeface(ResourcesCompat.getFont(requireContext(), R.font.inter_bold));
+            chip.setTypeface(ResourcesCompat.getFont(requireContext(), R.font.ui_bold));
             chip.setTextColor(ContextCompat.getColor(requireContext(), R.color.on_service));
             chip.setBackgroundResource(R.drawable.bg_bus_pill);
             chip.setBackgroundTintList(ColorStateList.valueOf(
                     ContextCompat.getColor(requireContext(), ServiceStyle.color(type))));
             int side = Math.round(8 * getResources().getDisplayMetrics().density);
             chip.setPadding(side, side / 2, side, side / 2);
-            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            params.setMarginEnd(side);
-            chips.addView(chip, params);
+            chips.addView(chip);
         }
     }
 
@@ -235,7 +248,8 @@ public class HomeFragment extends Fragment {
 
         String chosen = stopId;
         binding.nextStop.setText(chosen == null
-                ? getString(R.string.choose_stop) : live.stopName(chosen));
+                ? getString(R.string.choose_stop)
+                : stopName(chosen, LiveText.stopName(requireContext(), live, chosen)));
         binding.nextCard.setOnClickListener(v -> {
             if (chosen == null) {
                 Navigation.findNavController(v).navigate(R.id.searchFragment);
@@ -258,7 +272,7 @@ public class HomeFragment extends Fragment {
                 (int) Math.max(30, 600 - arrival.eta.seconds), false);
         binding.nextDetail.setText(getString(R.string.next_bus_detail, arrival.bus.label(),
                 getString(ServiceStyle.chipName(type)),
-                live.destination(arrival.bus.directionId),
+                LiveText.destination(requireContext(), live, arrival.bus.directionId),
                 arrival.eta.stopsAway == 0 ? getString(R.string.at_stop)
                         : getResources().getQuantityString(R.plurals.stops_away,
                         arrival.eta.stopsAway, arrival.eta.stopsAway)));

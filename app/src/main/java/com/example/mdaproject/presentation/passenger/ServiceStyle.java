@@ -24,6 +24,19 @@ final class ServiceStyle {
         }
     }
 
+    /** For text on the page background (the plain colour is for filled shapes). */
+    @ColorRes
+    static int textColor(ServiceType type) {
+        switch (type) {
+            case PINK:
+                return R.color.service_pink_text;
+            case EV:
+                return R.color.service_ev_text;
+            default:
+                return R.color.service_red_text;
+        }
+    }
+
     @StringRes
     static int shortName(ServiceType type) {
         switch (type) {

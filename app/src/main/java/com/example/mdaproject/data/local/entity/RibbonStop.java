@@ -4,4 +4,5 @@ package com.example.mdaproject.data.local.entity;
 public class RibbonStop {
     public String stopId;
     public String nameEn;
+    public String nameUr;
 }

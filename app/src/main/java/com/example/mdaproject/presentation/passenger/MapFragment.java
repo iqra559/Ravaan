@@ -1,8 +1,11 @@
 package com.example.mdaproject.presentation.passenger;
 
+import android.Manifest;
+import android.content.pm.PackageManager;
 import android.content.res.ColorStateList;
 import android.graphics.PointF;
 import android.graphics.RectF;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -10,14 +13,21 @@ import android.view.ViewGroup;
 import android.widget.Toast;
 
 import androidx.activity.OnBackPressedCallback;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.app.NotificationManagerCompat;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.example.mdaproject.MainActivity;
 import com.example.mdaproject.R;
+import com.example.mdaproject.RavaanApp;
+import com.example.mdaproject.platform.BusWatcher;
+import com.example.mdaproject.platform.LanguagePreference;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.example.mdaproject.data.local.entity.MapStop;
 import com.example.mdaproject.data.local.entity.RouteRow;
 import com.example.mdaproject.data.repository.LiveSnapshot;
@@ -69,6 +79,10 @@ public class MapFragment extends Fragment {
     private static final int ARRIVALS_SHOWN = 6;
 
     private final LocationAccess locationAccess = new LocationAccess(this);
+    private final ActivityResultLauncher<String> notificationPermission =
+            registerForActivityResult(new ActivityResultContracts.RequestPermission(),
+                    granted -> chooseWatchStop());
+    private BusWatcher watcher;
 
     private FragmentMapBinding binding;
     private MapViewModel viewModel;
@@ -103,6 +117,8 @@ public class MapFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
         viewModel = new ViewModelProvider(requireActivity()).get(MapViewModel.class);
         location = new ViewModelProvider(requireActivity()).get(LocationViewModel.class);
+        viewModel.setUrdu(LanguagePreference.isUrdu(requireContext()));
+        watcher = ((RavaanApp) requireActivity().getApplication()).getContainer().getBusWatcher();
 
         markers = new BusMarkers(requireContext());
         binding.map.onCreate(savedInstanceState);
@@ -128,10 +144,7 @@ public class MapFragment extends Fragment {
 
         binding.sheetClose.setOnClickListener(v -> closeSheet());
         binding.busClose.setOnClickListener(v -> closeSheet());
-        binding.watch.setOnClickListener(v -> {
-            viewModel.following = !viewModel.following;
-            showLive();
-        });
+        binding.watch.setOnClickListener(v -> toggleWatch());
         binding.openRibbon.setOnClickListener(v -> {
             LiveBus bus = live == null ? null : live.bus(viewModel.sheetBusId);
             if (bus != null) {
@@ -194,6 +207,56 @@ public class MapFragment extends Fragment {
         showBusSheet();
     }
 
+    private void toggleWatch() {
+        if (viewModel.sheetBusId == null) {
+            return;
+        }
+        if (watcher.isWatching(viewModel.sheetBusId)) {
+            watcher.stop();
+            showLive();
+        } else if (Build.VERSION.SDK_INT >= 33 && ContextCompat.checkSelfPermission(
+                requireContext(), Manifest.permission.POST_NOTIFICATIONS)
+                != PackageManager.PERMISSION_GRANTED) {
+            notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS);
+        } else {
+            chooseWatchStop();
+        }
+    }
+
+    /** Asks which of the coming stops the passenger is waiting at. */
+    private void chooseWatchStop() {
+        if (binding == null) {
+            return;
+        }
+        if (!NotificationManagerCompat.from(requireContext()).areNotificationsEnabled()) {
+            Toast.makeText(requireContext(), R.string.watch_denied, Toast.LENGTH_LONG).show();
+            return;
+        }
+        LiveBus bus = live == null ? null : live.bus(viewModel.sheetBusId);
+        RouteLine line = bus == null ? null : live.line(bus.directionId);
+        if (line == null) {
+            return;
+        }
+        int next = Eta.indexOfSequence(line, bus.nextStopSequenceNo);
+        if (next < 0) {
+            Toast.makeText(requireContext(), R.string.watch_no_stop, Toast.LENGTH_LONG).show();
+            return;
+        }
+        String[] names = new String[line.stopCount() - next];
+        for (int i = 0; i < names.length; i++) {
+            names[i] = LiveText.stopName(requireContext(), live, line.stopId(next + i));
+        }
+        String busId = bus.busId;
+        String directionId = bus.directionId;
+        new MaterialAlertDialogBuilder(requireContext())
+                .setTitle(R.string.watch_choose_stop)
+                .setItems(names, (dialog, choice) -> {
+                    watcher.watch(busId, directionId, line.stopId(next + choice));
+                    showLive();
+                })
+                .show();
+    }
+
     private void showBusSheet() {
         LiveBus bus = live == null ? null : live.bus(viewModel.sheetBusId);
         RouteLine line = bus == null ? null : live.line(bus.directionId);
@@ -213,14 +276,15 @@ public class MapFragment extends Fragment {
                 .setTint(ContextCompat.getColor(requireContext(), ServiceStyle.color(type)));
         binding.busName.setText(getString(R.string.bus_title, bus.label()));
         binding.busRoute.setText(getString(R.string.bus_subtitle,
-                getString(ServiceStyle.chipName(type)), live.destination(bus.directionId)));
+                getString(ServiceStyle.chipName(type)), LiveText.destination(requireContext(), live, bus.directionId)));
         binding.busState.setText(getString(R.string.meta_two, getString(R.string.simulated),
                 getString(LiveText.title(live.state))));
 
         Eta toNext = running && next >= 0 ? Eta.to(bus, line, next) : null;
         binding.busEta.setText(toNext == null ? "—" : LiveText.eta(requireContext(), toNext));
         if (next >= 0) {
-            binding.busNext.setText(live.stopName(line.stopId(next)));
+            binding.busNext.setText(
+                    LiveText.stopName(requireContext(), live, line.stopId(next)));
             float km = (float) Math.max(0,
                     line.stopMeters(next) - bus.distanceAlongMeters) / 1000;
             binding.busMeta.setText(getString(R.string.bus_meta, km,
@@ -236,25 +300,31 @@ public class MapFragment extends Fragment {
         int last = line.stopCount() - 1;
         int passed = waiting ? current - 1 : next - 1;
         if (passed >= 0) {
-            addStopRow(live.stopName(line.stopId(passed)), getString(R.string.passed), 0.5f);
+            addStopRow(LiveText.stopName(requireContext(), live, line.stopId(passed)), getString(R.string.passed), 0.5f);
         }
         if (waiting && current >= 0) {
-            addStopRow(live.stopName(line.stopId(current)), getString(R.string.at_stop), 1f);
+            addStopRow(LiveText.stopName(requireContext(), live, line.stopId(current)), getString(R.string.at_stop), 1f);
         }
         if (next >= 0) {
             // The next three stops, then the end of the line.
             for (int i = next; i <= last; i++) {
                 if (i < next + 3 || i == last) {
                     Eta eta = running ? Eta.to(bus, line, i) : null;
-                    addStopRow(live.stopName(line.stopId(i)),
+                    addStopRow(LiveText.stopName(requireContext(), live, line.stopId(i)),
                             eta == null ? "—" : LiveText.eta(requireContext(), eta), 1f);
                 }
             }
         }
-        binding.watch.setText(viewModel.following
-                ? R.string.stop_watching : R.string.watch_bus);
+        boolean watching = watcher.isWatching(bus.busId);
+        binding.watch.setText(watching ? R.string.stop_watching : R.string.watch_bus);
+        binding.watchInfo.setVisibility(watching ? View.VISIBLE : View.GONE);
+        if (watching) {
+            binding.watchInfo.setText(getString(R.string.watching_stop,
+                    LiveText.stopName(requireContext(), live, watcher.stopId())));
+        }
+        // The camera follows a watched bus.
         LatLng drawn = markers.position(bus.busId);
-        if (viewModel.following && map != null && drawn != null) {
+        if (watching && map != null && drawn != null) {
             map.animateCamera(CameraUpdateFactory.newLatLng(drawn));
         }
     }
@@ -280,7 +350,7 @@ public class MapFragment extends Fragment {
             row.name.setMaxLines(2);
             row.name.setText(getString(R.string.arrival_title, arrival.bus.routeId,
                     getString(ServiceStyle.chipName(type)),
-                    live.destination(arrival.bus.directionId)));
+                    LiveText.destination(requireContext(), live, arrival.bus.directionId)));
             row.time.setText(LiveText.eta(requireContext(), arrival.eta));
             row.dot.setBackgroundTintList(ColorStateList.valueOf(
                     ContextCompat.getColor(requireContext(), ServiceStyle.color(type))));
@@ -324,8 +394,11 @@ public class MapFragment extends Fragment {
         if (stop == null) {
             return;
         }
-        binding.sheetName.setText(stop.nameEn);
+        binding.sheetName.setText(
+                LanguagePreference.name(requireContext(), stop.nameEn, stop.nameUr));
         binding.sheetNameUr.setText(stop.nameUr);
+        binding.sheetNameUr.setVisibility(
+                LanguagePreference.isUrdu(requireContext()) ? View.GONE : View.VISIBLE);
         binding.sheetRoutes.removeAllViews();
         for (RouteRow route : viewModel.routesAt(stop)) {
             binding.sheetRoutes.addView(

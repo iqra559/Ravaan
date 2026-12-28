@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:accessibilityHeading="true"
-    android:letterSpacing="0.067"
+    android:letterSpacing="@dimen/track_header"
     android:paddingTop="12dp"
     android:paddingBottom="8dp"
     android:textSize="12sp" />

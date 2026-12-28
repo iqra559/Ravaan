@@ -56,7 +56,7 @@ public interface RouteDao {
             + "ORDER BY p.directionId, p.pointSequence")
     LiveData<List<LinePoint>> observeLinePoints();
 
-    @Query("SELECT s.stopId, s.nameEn FROM route_stop st JOIN stop s ON s.stopId = st.stopId "
+    @Query("SELECT s.stopId, s.nameEn, s.nameUr FROM route_stop st JOIN stop s ON s.stopId = st.stopId "
             + "WHERE st.directionId = :directionId ORDER BY st.sequenceNo")
     LiveData<List<RibbonStop>> observeRibbon(String directionId);
 }

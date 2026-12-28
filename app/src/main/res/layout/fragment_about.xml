@@ -43,6 +43,7 @@
             android:layout_gravity="center_horizontal"
             android:layout_marginTop="14dp"
             android:letterSpacing="0.075"
+            android:fontFamily="@font/bricolage_extrabold" app:fontFamily="@font/bricolage_extrabold"
             android:text="@string/app_name_caps"
             android:textSize="28sp" />
 
@@ -61,7 +62,8 @@
             android:id="@+id/version"
             style="@style/Text.Ravaan.Medium"
             android:layout_width="wrap_content"
-            android:layout_height="48dp"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
             android:layout_gravity="center_horizontal"
             android:gravity="center"
             android:paddingHorizontal="24dp"

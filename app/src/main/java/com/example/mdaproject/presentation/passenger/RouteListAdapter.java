@@ -1,6 +1,7 @@
 package com.example.mdaproject.presentation.passenger;
 
 import android.content.Context;
+import android.view.View;
 
 import android.view.LayoutInflater;
 import android.view.ViewGroup;
@@ -11,6 +12,7 @@ import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.mdaproject.R;
+import com.example.mdaproject.platform.LanguagePreference;
 import com.example.mdaproject.data.local.entity.RouteRow;
 import com.example.mdaproject.data.local.entity.StopRow;
 import com.example.mdaproject.databinding.ItemStopBinding;
@@ -25,11 +27,11 @@ import java.util.List;
 class RouteListAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
     interface Listener {
-        void onOpen(android.view.View view, RouteRow row);
+        void onOpen(View view, RouteRow row);
 
         void onToggleSaved(RouteRow row);
 
-        default void onOpen(android.view.View view, StopRow row) {
+        default void onOpen(View view, StopRow row) {
         }
 
         default void onToggleSaved(StopRow row) {
@@ -109,7 +111,7 @@ class RouteListAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                 ServiceType type = (ServiceType) item;
                 header.binding.title.setText(ServiceStyle.groupTitle(type));
                 header.binding.title.setTextColor(
-                        ContextCompat.getColor(context, ServiceStyle.color(type)));
+                        ContextCompat.getColor(context, ServiceStyle.textColor(type)));
             } else {
                 header.binding.title.setText((String) item);
                 header.binding.title.setTextColor(
@@ -129,8 +131,9 @@ class RouteListAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
         binding.stripe.getBackground().mutate().setTint(color);
         binding.code.setText(row.routeCode);
-        binding.code.setTextColor(color);
-        RouteNames.show(binding.ends, row.fromName, row.toName);
+        binding.code.setTextColor(
+                ContextCompat.getColor(context, ServiceStyle.textColor(type)));
+        RouteNames.show(binding.ends, row);
         String stops = context.getResources()
                 .getQuantityString(R.plurals.stop_count, row.stopCount, row.stopCount);
         if (nameService) {
@@ -145,16 +148,21 @@ class RouteListAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
         Bookmarks.show(binding.save, row.saved,
                 row.routeCode + " " + context.getString(ServiceStyle.chipName(type)),
-                ServiceStyle.color(type), R.color.ravaan_text_muted);
+                ServiceStyle.textColor(type), R.color.ravaan_text_muted);
         binding.save.setOnClickListener(v -> listener.onToggleSaved(row));
         binding.getRoot().setOnClickListener(v -> listener.onOpen(v, row));
     }
 
     private void bindStop(StopHolder holder, StopRow row) {
         ItemStopBinding binding = holder.binding;
-        binding.name.setText(row.nameEn);
+        Context context = binding.getRoot().getContext();
+        String name = LanguagePreference.name(context, row.nameEn, row.nameUr);
+        binding.name.setText(name);
+        // In English the Urdu name is shown underneath; in Urdu one name is enough.
         binding.nameUr.setText(row.nameUr);
-        Bookmarks.show(binding.save, row.saved, row.nameEn,
+        binding.nameUr.setVisibility(
+                LanguagePreference.isUrdu(context) ? View.GONE : View.VISIBLE);
+        Bookmarks.show(binding.save, row.saved, name,
                 R.color.ravaan_text_primary, R.color.ravaan_text_muted);
         binding.save.setOnClickListener(v -> listener.onToggleSaved(row));
         binding.getRoot().setOnClickListener(v -> listener.onOpen(v, row));

@@ -17,6 +17,7 @@ import androidx.navigation.Navigation;
 
 import com.example.mdaproject.MainActivity;
 import com.example.mdaproject.R;
+import com.example.mdaproject.platform.LanguagePreference;
 import com.example.mdaproject.data.local.entity.RouteRow;
 import com.example.mdaproject.data.repository.LiveSnapshot;
 import com.example.mdaproject.databinding.FragmentStopDetailBinding;
@@ -68,9 +69,12 @@ public class StopDetailFragment extends Fragment {
             if (stop == null) {
                 return;
             }
-            binding.name.setText(stop.nameEn);
+            String name = LanguagePreference.name(requireContext(), stop.nameEn, stop.nameUr);
+            binding.name.setText(name);
             binding.nameUr.setText(stop.nameUr);
-            Bookmarks.show(binding.save, stop.saved, stop.nameEn,
+            binding.nameUr.setVisibility(LanguagePreference.isUrdu(requireContext())
+                    ? View.GONE : View.VISIBLE);
+            Bookmarks.show(binding.save, stop.saved, name,
                     R.color.ravaan_text_primary, R.color.ravaan_text_primary);
         });
         viewModel.getRoutes().observe(getViewLifecycleOwner(), this::showRoutes);
@@ -102,10 +106,10 @@ public class StopDetailFragment extends Fragment {
         card.number.setText(minutes == 0 ? getString(R.string.now) : String.valueOf(minutes));
         card.unit.setText(minutes == 0 ? R.string.arriving : R.string.min);
         card.number.setTextColor(
-                ContextCompat.getColor(requireContext(), ServiceStyle.color(type)));
+                ContextCompat.getColor(requireContext(), ServiceStyle.textColor(type)));
         card.title.setText(getString(R.string.arrival_title, arrival.bus.routeId,
                 getString(ServiceStyle.chipName(type)),
-                live.destination(arrival.bus.directionId)));
+                LiveText.destination(requireContext(), live, arrival.bus.directionId)));
         card.detail.setText(getString(R.string.meta_two, arrival.bus.label(),
                 arrival.eta.stopsAway == 0 ? getString(R.string.at_stop)
                         : getResources().getQuantityString(R.plurals.stops_away,
@@ -128,11 +132,12 @@ public class StopDetailFragment extends Fragment {
         Chip chip = new Chip(context);
         chip.setText(context.getString(R.string.route_chip, route.routeCode,
                 context.getString(ServiceStyle.chipName(type))));
-        chip.setTypeface(ResourcesCompat.getFont(context, R.font.inter_bold));
+        chip.setTypeface(ResourcesCompat.getFont(context, R.font.ui_bold));
         chip.setTextColor(ContextCompat.getColor(context, R.color.on_service));
         chip.setChipBackgroundColor(ColorStateList.valueOf(
                 ContextCompat.getColor(context, ServiceStyle.color(type))));
         chip.setChipStrokeWidth(0);
+        chip.setChipMinHeight(context.getResources().getDimension(R.dimen.chip_height));
         chip.setOnClickListener(v -> RouteDetailFragment.open(v, route));
         return chip;
     }

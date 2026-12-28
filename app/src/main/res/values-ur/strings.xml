@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">رواں</string>
+
+    <string name="tagline">شہر، ہمیشہ متحرک</string>
+    <string name="logo_description">رواں کا نشان</string>
+    <string name="splash_footer">کراچی ٹرانزٹ · نقلی ڈیمو</string>
+
+    <string name="nav_home">ہوم</string>
+    <string name="nav_routes">روٹس</string>
+    <string name="nav_map">نقشہ</string>
+    <string name="nav_saved">محفوظ</string>
+    <string name="nav_more">مزید</string>
+
+    <string name="simulated">نقلی</string>
+    <string name="simulation_disclosure">رواں میں ہر بس کی جگہ، رفتار اور پہنچنے کا وقت یونیورسٹی کے ایک ڈیمو کے لیے نقلی ہے۔ یہ کراچی کی اصلی بسیں نہیں دکھاتا۔</string>
+    <string name="route_lines_approximate">روٹ کی لکیریں اندازاً ہیں۔</string>
+
+    <string name="tagline_short">شہر، ہمیشہ متحرک</string>
+    <string name="notifications">اطلاعات</string>
+    <string name="search_hint">کہاں جانا ہے؟ اسٹاپ یا روٹ</string>
+    <string name="search_filters">تلاش کے فلٹر</string>
+    <string name="coming_soon">آنے والے ورژن میں</string>
+    <string name="next_bus_label">آپ کے اسٹاپ پر اگلی بس</string>
+    <string name="simulator_not_running">سمولیٹر بند ہے</string>
+    <string name="bus_services">بس سروسز</string>
+    <string name="red_bus">ریڈ بس</string>
+    <string name="pink_bus">پنک بس</string>
+    <string name="electric_bus">الیکٹرک بس</string>
+    <string name="women_only_suffix">%1$s · صرف خواتین</string>
+    <string name="nearby_stops">قریبی اسٹاپ</string>
+    <string name="within_2km">2 کلومیٹر کے اندر</string>
+    <string name="location_off">لوکیشن بند ہے</string>
+    <string name="location_off_hint">2 کلومیٹر کے اندر اسٹاپ دیکھیں۔ آپ کی لوکیشن اسی فون پر رہتی ہے۔</string>
+    <string name="popular_route">مقبول روٹ</string>
+    <string name="from_to_meta">%1$s · %2$s · %3$s</string>
+
+    <string name="routes_title">روٹس</string>
+    <string name="routes_summary">پیپلز بس سروس · %1$d روٹ · %2$d سروسز</string>
+    <string name="search_routes">روٹ تلاش کریں</string>
+    <string name="filter_all">سب (%1$d)</string>
+    <string name="filter_red">ریڈ (%1$d)</string>
+    <string name="filter_pink">پنک (%1$d)</string>
+    <string name="filter_ev">ای وی (%1$d)</string>
+    <string name="group_red">ریڈ بس سروس</string>
+    <string name="group_pink">پنک بس سروس · صرف خواتین</string>
+    <string name="group_ev">الیکٹرک بس سروس</string>
+    <string name="route_name_spoken">%1$s سے %2$s</string>
+    <plurals name="stop_count">
+        <item quantity="one">%1$d اسٹاپ</item>
+        <item quantity="other">%1$d اسٹاپ</item>
+    </plurals>
+    <plurals name="bus_count">
+        <item quantity="one">%1$d بس</item>
+        <item quantity="other">%1$d بسیں</item>
+    </plurals>
+    <string name="women_only_meta">صرف خواتین · %1$s</string>
+
+    <string name="back">واپس</string>
+    <string name="service_red">ریڈ</string>
+    <string name="service_pink">پنک · صرف خواتین</string>
+    <string name="service_ev">الیکٹرک</string>
+    <string name="from_to">%1$s ← %2$s</string>
+    <string name="direction_up">جانا · %1$s</string>
+    <string name="direction_down">واپسی · %1$s</string>
+    <string name="ribbon_disclosure">بسوں کی جگہ اور وقت اس ڈیمو کے لیے نقلی ہیں۔ روٹ کی لکیر اندازاً ہے۔</string>
+    <string name="open_map">نقشہ ←</string>
+
+    <string name="stop_label">اسٹاپ</string>
+    <string name="arriving_next">آنے والی بسیں</string>
+    <string name="see_on_map">نقشے پر دیکھیں</string>
+    <string name="route_chip">%1$s %2$s</string>
+    <string name="chip_pink">پنک</string>
+    <string name="chip_ev">الیکٹرک</string>
+
+    <string name="save_item">%1$s محفوظ کریں</string>
+    <string name="remove_saved_item">%1$s کو محفوظ فہرست سے ہٹائیں</string>
+    <string name="meta_two">%1$s · %2$s</string>
+
+    <string name="search_title">روٹ یا اسٹاپ تلاش کریں</string>
+    <string name="search_start">روٹ نمبر یا اسٹاپ کا نام انگریزی یا اردو میں لکھیں۔</string>
+    <string name="search_none_title">کچھ نہیں ملا</string>
+    <string name="search_none">”%1$s“ سے کوئی روٹ یا اسٹاپ نہیں ملتا۔ ہجے دیکھیں یا چھوٹا نام آزمائیں۔</string>
+    <string name="search_routes_heading">روٹس</string>
+    <string name="search_stops_heading">اسٹاپ</string>
+    <string name="saved_empty_title">ابھی کچھ محفوظ نہیں</string>
+    <string name="saved_empty_hint">کسی روٹ یا اسٹاپ کو یہاں رکھنے کے لیے اس کے بک مارک کو دبائیں۔</string>
+    <string name="browse_routes">روٹس دیکھیں</string>
+
+    <string name="theme_title">تھیم</string>
+    <string-array name="theme_choices">
+        <item>سسٹم</item>
+        <item>لائٹ</item>
+        <item>ڈارک</item>
+    </string-array>
+    <string name="language_title">زبان</string>
+    <string name="language_system">سسٹم</string>
+    <string name="about_title">رواں کے بارے میں</string>
+    <string name="version">ورژن %1$s</string>
+    <string name="disclaimer_title">یہ ایک نقلی ڈیمو ہے</string>
+    <string name="data_disclaimer">روٹ کی لکیریں اور اسٹاپ کی جگہیں اندازاً ہیں اور ان کی تصدیق نہیں ہوئی۔ اصلی سفر کی منصوبہ بندی کے لیے یہ ایپ استعمال نہ کریں۔ نقشے کا ڈیٹا © OpenStreetMap کے معاونین (ODbL)، ٹائلز OpenFreeMap، نقشہ MapLibre سے۔</string>
+
+    <string name="open_stop">اسٹاپ کھولیں</string>
+    <string name="close">بند کریں</string>
+    <string name="map_all">سب</string>
+    <string name="map_only_route">%1$s %2$s  ✕</string>
+    <string name="map_attribution">© OpenStreetMap · OpenFreeMap</string>
+    <string name="map_failed">نقشہ نہیں کھل سکا۔ اپنا انٹرنیٹ کنکشن دیکھیں۔</string>
+    <string name="retry">دوبارہ کوشش</string>
+    <string name="show_my_location">میری لوکیشن دکھائیں</string>
+
+    <string name="nearby_intro">اپنے قریب کے اسٹاپ دیکھیں</string>
+    <string name="find_nearby">قریبی اسٹاپ ڈھونڈیں</string>
+    <string name="try_again">دوبارہ کوشش کریں</string>
+    <string name="refresh">تازہ کریں</string>
+    <string name="locating">آپ کی لوکیشن معلوم کی جا رہی ہے…</string>
+    <string name="location_private">آپ کی لوکیشن اسی فون پر رہتی ہے۔</string>
+    <string name="location_denied">لوکیشن کی اجازت بند ہے۔ آپ فون کی سیٹنگز میں اجازت دے سکتے ہیں۔ تلاش پھر بھی کام کرتی ہے۔</string>
+    <string name="no_location">ابھی لوکیشن نہیں ملی</string>
+    <string name="location_unavailable">آپ کی لوکیشن معلوم نہیں ہو سکی۔ دیکھیں کہ لوکیشن آن ہے۔</string>
+    <string name="near_you">آپ کے قریب اسٹاپ</string>
+    <string name="approximate_area">اندازاً علاقہ</string>
+    <string name="straight_line">سیدھی لکیر کا فاصلہ، پیدل فاصلہ نہیں۔</string>
+    <string name="no_stops_nearby">2 کلومیٹر کے اندر کوئی اسٹاپ نہیں</string>
+    <string name="no_stops_nearby_hint">آپ پھر بھی ہر اسٹاپ تلاش کر سکتے ہیں۔</string>
+    <string name="search_all_stops">تمام اسٹاپ تلاش کریں</string>
+    <string name="distance_m">%1$d میٹر</string>
+    <string name="distance_km">%1$.1f کلومیٹر</string>
+
+    <string name="admin_login_title">ایڈمن سائن اِن</string>
+    <string name="email">ای میل</string>
+    <string name="password">پاس ورڈ</string>
+    <string name="sign_in">سائن اِن</string>
+    <string name="sign_out">سائن آؤٹ</string>
+    <string name="login_empty">اپنا ای میل اور پاس ورڈ لکھیں۔</string>
+    <string name="login_failed">سائن اِن نہیں ہوا۔ ای میل، پاس ورڈ اور انٹرنیٹ دیکھیں۔</string>
+    <string name="not_admin">یہ اکاؤنٹ سمولیٹر نہیں چلا سکتا۔ ایڈمن UID اور شائع شدہ ڈیٹابیس رولز دیکھیں۔</string>
+    <string name="firebase_missing">اس بِلڈ میں Firebase سیٹ اپ نہیں: google-services.json موجود نہیں یا اس میں ڈیٹابیس URL نہیں۔ README دیکھیں۔</string>
+    <string name="admin_title">سمولیٹر</string>
+    <string name="state_stopped">بند</string>
+    <string name="state_starting">شروع ہو رہا ہے…</string>
+    <string name="state_running">چل رہا ہے</string>
+    <string name="state_paused">رُکا ہوا</string>
+    <string name="connected">ڈیٹابیس سے جڑا ہوا</string>
+    <string name="not_connected">ڈیٹابیس سے جڑ رہا ہے…</string>
+    <string name="last_publish">آخری اپ ڈیٹ %1$s پر</string>
+    <string name="never_published">ابھی کچھ شائع نہیں ہوا</string>
+    <string name="fleet_size">%1$d نقلی بسیں</string>
+    <string name="sim_start">شروع</string>
+    <string name="sim_pause">روکیں</string>
+    <string name="sim_resume">جاری رکھیں</string>
+    <string name="sim_stop">بند کریں</string>
+    <string name="stop_title">سمولیشن بند کریں؟</string>
+    <string name="stop_message">تمام نقلی بسیں لائیو ڈیٹا سے ہٹا دی جائیں گی۔</string>
+    <string name="leave_pauses">ایپ استعمال کرتے ہوئے بسیں چلتی رہتی ہیں۔ ایپ سے نکلنے پر رُک جاتی ہیں۔</string>
+    <string name="service_running">%1$d چل رہی · %2$d انتظار میں</string>
+    <string name="service_paused">%1$d بسیں رُکی ہوئی</string>
+    <string name="service_idle">%1$d بسیں بند</string>
+    <string name="problem_no_data">روٹ کا ڈیٹا ابھی لوڈ ہو رہا ہے۔ ذرا بعد کوشش کریں۔</string>
+    <string name="problem_network">کنکشن ٹوٹ گیا، اس لیے بسیں رُک گئیں۔ جڑنے پر ”جاری رکھیں“ دبائیں۔</string>
+    <string name="problem_gap">فون نے کچھ دیر ٹائمر روک دیا، اس لیے بسیں رُک گئیں۔</string>
+    <string name="problem_write">ڈیٹابیس نے اپ ڈیٹ قبول نہیں کی: %1$s</string>
+
+    <string name="live_not_configured">لائیو ڈیٹا سیٹ اپ نہیں</string>
+    <string name="live_loading">لائیو بسیں دیکھی جا رہی ہیں…</string>
+    <string name="live_offline">آف لائن · لائیو وقت دستیاب نہیں</string>
+    <string name="live_mismatch">روٹ کا ڈیٹا مختلف ہے: دونوں فون پر ایپ اپ ڈیٹ کریں</string>
+    <string name="live_paused">سمولیشن رُکی ہوئی</string>
+    <string name="live_stale">پرانا ڈیٹا · حالیہ اپ ڈیٹ نہیں</string>
+    <string name="live_stale_age">پرانا ڈیٹا · آخری اپ ڈیٹ %1$s پہلے</string>
+    <string name="live_running">لائیو</string>
+    <string name="age_seconds">%1$d سیکنڈ</string>
+    <string name="age_minutes">%1$d منٹ</string>
+    <string name="updated_ago">%1$s پہلے اپ ڈیٹ</string>
+    <string name="arriving">پہنچ رہی ہے</string>
+    <string name="now">ابھی</string>
+    <string name="min">منٹ</string>
+    <string name="eta_minutes">%1$d منٹ</string>
+    <string name="at_stop">اسٹاپ پر</string>
+    <string name="to_stop">%1$s کی طرف</string>
+    <string name="turning_around">واپس مڑ رہی ہے</string>
+    <string name="no_bus_approaching">اس اسٹاپ کی طرف کوئی نقلی بس نہیں آ رہی۔</string>
+    <string name="arrival_title">%1$s %2$s · %3$s کی طرف</string>
+    <plurals name="buses_running">
+        <item quantity="one">%1$d بس چل رہی ہے</item>
+        <item quantity="other">%1$d بسیں چل رہی ہیں</item>
+    </plurals>
+    <plurals name="stops_away">
+        <item quantity="one">%1$d اسٹاپ دور</item>
+        <item quantity="other">%1$d اسٹاپ دور</item>
+    </plurals>
+
+    <string name="map_disclosure_live">نقلی · %1$s · روٹ کی لکیریں اندازاً ہیں</string>
+    <string name="bus_title">بس %1$s</string>
+    <string name="bus_subtitle">%1$s بس · %2$s کی طرف</string>
+    <string name="estimated_arrival">پہنچنے کا اندازہ</string>
+    <string name="next_stop">اگلا اسٹاپ</string>
+    <string name="bus_meta">%1$.1f کلومیٹر · %2$d کلومیٹر فی گھنٹہ · %3$s پہلے اپ ڈیٹ</string>
+    <string name="upcoming_stops">آنے والے اسٹاپ</string>
+    <string name="passed">گزر چکا</string>
+    <string name="watch_bus">اس بس پر نظر رکھیں</string>
+    <string name="stop_watching">نظر ہٹائیں</string>
+    <string name="watch_choose_stop">کس اسٹاپ کے قریب آنے پر بتائیں؟</string>
+    <string name="watching_stop">نظر ہے: %1$s کے قریب آنے پر بتایا جائے گا</string>
+    <string name="watch_no_stop">اس چکر میں بس کا کوئی اور اسٹاپ نہیں۔</string>
+    <string name="watch_denied">اطلاعات بند ہیں۔ بس پر نظر رکھنے کے لیے فون کی سیٹنگز میں اجازت دیں۔</string>
+    <string name="watch_channel">بس پہنچنے کی اطلاعات</string>
+    <string name="watch_near_title">بس %1$s، %2$s کے قریب ہے</string>
+    <string name="watch_near_text">نقلی · %1$s · %2$s</string>
+    <string name="live_ribbon">لائیو ربن</string>
+    <string name="not_real_gps">نقلی حرکت · اصلی بس GPS نہیں</string>
+    <string name="choose_stop">اپنا اسٹاپ چنیں</string>
+    <string name="choose_stop_hint">اگلی بس دیکھنے کے لیے کوئی اسٹاپ محفوظ کریں یا قریبی اسٹاپ ڈھونڈیں۔</string>
+    <string name="next_bus_detail">%1$s %2$s · %3$s کی طرف · %4$s</string>
+</resources>

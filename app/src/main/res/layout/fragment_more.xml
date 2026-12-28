@@ -13,7 +13,7 @@
         android:layout_marginTop="22dp"
         android:layout_marginBottom="6dp"
         android:accessibilityHeading="true"
-        android:letterSpacing="-0.02"
+        android:letterSpacing="@dimen/track_title"
         android:text="@string/nav_more"
         android:textSize="30sp" />
 

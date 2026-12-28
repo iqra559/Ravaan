@@ -41,6 +41,7 @@ public class LiveTracking extends LiveData<LiveSnapshot> {
 
     private final Map<String, RouteLine> lines = new HashMap<>();
     private final Map<String, String> stopNames = new HashMap<>();
+    private final Map<String, String> urduNames = new HashMap<>();
     private String localVersion;
     private List<String> routeIds;
     private FleetListener listener;
@@ -90,14 +91,19 @@ public class LiveTracking extends LiveData<LiveSnapshot> {
                 return;
             }
             Map<String, String> names = new HashMap<>();
+            Map<String, String> urdu = new HashMap<>();
             for (Stop stop : database.stopDao().getStops()) {
                 names.put(stop.stopId, stop.nameEn);
+                if (stop.nameUr != null && !stop.nameUr.isEmpty()) {
+                    urdu.put(stop.stopId, stop.nameUr);
+                }
             }
             main.post(() -> {
                 for (RouteLine line : fleet.lines) {
                     lines.put(line.directionId, line);
                 }
                 stopNames.putAll(names);
+                urduNames.putAll(urdu);
                 localVersion = fleet.routeDataVersion;
                 routeIds = fleet.routeIds;
                 if (hasActiveObservers()) {
@@ -148,6 +154,6 @@ public class LiveTracking extends LiveData<LiveSnapshot> {
     }
 
     private LiveSnapshot snapshot(LiveState state, long age, List<LiveBus> buses) {
-        return new LiveSnapshot(state, age, buses, lines, stopNames);
+        return new LiveSnapshot(state, age, buses, lines, stopNames, urduNames);
     }
 }

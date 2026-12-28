@@ -11,6 +11,7 @@ import androidx.lifecycle.MediatorLiveData;
 import androidx.lifecycle.MutableLiveData;
 
 import com.example.mdaproject.RavaanApp;
+import com.example.mdaproject.platform.LanguagePreference;
 import com.example.mdaproject.data.local.entity.LinePoint;
 import com.example.mdaproject.data.local.entity.MapStop;
 import com.example.mdaproject.data.local.entity.RouteRow;
@@ -76,12 +77,13 @@ public class MapViewModel extends AndroidViewModel {
     String sheetStopId;
     /** The bus shown in the bottom sheet, or null. */
     String sheetBusId;
-    /** True while the camera follows that bus. */
-    boolean following;
     /** The selection the camera has already moved to. */
     Selection fitted;
     /** Where the camera was when the map was last closed. */
     CameraPosition camera;
+
+    /** Set by the map screen, because the language can change while this object lives on. */
+    private boolean urdu;
 
     public MapViewModel(@NonNull Application application) {
         super(application);
@@ -97,6 +99,13 @@ public class MapViewModel extends AndroidViewModel {
         layers.addSource(stops, value -> rebuild());
     }
 
+    void setUrdu(boolean value) {
+        if (urdu != value) {
+            urdu = value;
+            rebuild();
+        }
+    }
+
     LiveData<Selection> getSelection() {
         return selection;
     }
@@ -109,7 +118,6 @@ public class MapViewModel extends AndroidViewModel {
     void clearSheet() {
         sheetStopId = null;
         sheetBusId = null;
-        following = false;
     }
 
     @Nullable
@@ -234,7 +242,8 @@ public class MapViewModel extends AndroidViewModel {
             Feature feature =
                     Feature.fromGeometry(Point.fromLngLat(stop.longitude, stop.latitude));
             feature.addStringProperty("stopId", stop.stopId);
-            feature.addStringProperty("name", stop.nameEn);
+            feature.addStringProperty("name",
+                    urdu && stop.nameUr != null ? stop.nameUr : stop.nameEn);
             feature.addStringProperty("color", colorOf(onRoute, current.service));
             stopFeatures.add(feature);
             if (stop.stopId.equals(current.stopId)) {
@@ -258,7 +267,8 @@ public class MapViewModel extends AndroidViewModel {
     private String label(String routeId, List<ServiceType> onRoute) {
         StringJoiner names = new StringJoiner(" + ");
         for (ServiceType type : onRoute) {
-            names.add(getApplication().getString(ServiceStyle.chipName(type)));
+            names.add(LanguagePreference.localized(getApplication())
+                    .getString(ServiceStyle.chipName(type)));
         }
         return routeId + " · " + names;
     }

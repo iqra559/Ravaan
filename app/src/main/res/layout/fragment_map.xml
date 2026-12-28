@@ -201,7 +201,8 @@
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/open_stop"
                 android:layout_width="match_parent"
-                android:layout_height="52dp"
+                android:layout_height="wrap_content"
+                android:minHeight="52dp"
                 android:layout_marginTop="6dp"
                 android:text="@string/open_stop"
                 app:cornerRadius="14dp" />
@@ -224,6 +225,7 @@
 
                     <TextView
                         android:id="@+id/bus_code"
+                        android:fontFamily="@font/bricolage_extrabold" app:fontFamily="@font/bricolage_extrabold"
                         style="@style/Text.Ravaan.Display"
                         android:layout_width="wrap_content"
                         android:layout_height="34dp"
@@ -363,19 +365,31 @@
                         android:id="@+id/watch"
                         style="@style/Widget.Material3.Button.OutlinedButton"
                         android:layout_width="0dp"
-                        android:layout_height="52dp"
+                        android:layout_height="wrap_content"
+                        android:minHeight="52dp"
                         android:layout_weight="1"
                         app:cornerRadius="14dp" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/open_ribbon"
                         android:layout_width="0dp"
-                        android:layout_height="52dp"
+                        android:layout_height="wrap_content"
+                        android:minHeight="52dp"
                         android:layout_marginStart="10dp"
                         android:layout_weight="1"
                         android:text="@string/live_ribbon"
                         app:cornerRadius="14dp" />
                 </LinearLayout>
+
+                <TextView
+                    android:id="@+id/watch_info"
+                    style="@style/Text.Ravaan.SemiBold"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="4dp"
+                    android:textColor="@color/ravaan_text_secondary"
+                    android:textSize="12sp"
+                    android:visibility="gone" />
 
                 <TextView
                     style="@style/Text.Ravaan"

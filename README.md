@@ -35,11 +35,12 @@ The app is under development. This is where each feature stands.
 - Stop details with the routes that serve the stop.
 - Search for routes and stops in English or Urdu.
 - Saved tab for bookmarked routes and stops.
-- More tab with System / Light / Dark theme and an About screen.
+- More tab with System / Light / Dark theme, System / English / Urdu language and an About screen.
+- Urdu interface with right-to-left layout, Urdu stop names and the Noto Nastaliq Urdu font.
+- "Watch this bus": a local notification when a bus is 2 stops or about 3 minutes from your stop (only while the app is open).
 
 **Planned**
 
-- Urdu interface.
 
 ## Tech stack
 

@@ -101,9 +101,11 @@ public class SearchFragment extends Fragment {
         adapter.submitMixed(items);
 
         binding.empty.setVisibility(items.isEmpty() ? View.VISIBLE : View.GONE);
-        binding.empty.setText(SearchMatcher.normalize(query).isEmpty()
-                ? getString(R.string.search_start)
-                : getString(R.string.search_none, query.trim()));
+        boolean typed = !SearchMatcher.normalize(query).isEmpty();
+        binding.emptyTitle.setText(typed ? R.string.search_none_title : R.string.search_title);
+        binding.emptyHint.setText(typed
+                ? getString(R.string.search_none, query.trim())
+                : getString(R.string.search_start));
     }
 
     private androidx.core.view.WindowInsetsControllerCompat keyboard() {

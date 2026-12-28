@@ -44,6 +44,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:letterSpacing="0.075"
+                    android:fontFamily="@font/bricolage_extrabold" app:fontFamily="@font/bricolage_extrabold"
                     android:text="@string/app_name_caps"
                     android:textSize="20sp" />
 
@@ -446,6 +447,7 @@
 
             <TextView
                 android:id="@+id/popular_code"
+                android:fontFamily="@font/bricolage_extrabold" app:fontFamily="@font/bricolage_extrabold"
                 style="@style/Text.Ravaan.Display"
                 android:layout_width="wrap_content"
                 android:layout_height="30dp"

@@ -42,6 +42,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="18dp"
             android:letterSpacing="0.06"
+            android:fontFamily="@font/bricolage_extrabold" app:fontFamily="@font/bricolage_extrabold"
             android:text="@string/app_name_caps"
             android:textColor="@color/ravaan_cream"
             android:textSize="50sp" />
@@ -50,9 +51,9 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="18dp"
-            android:text="@string/tagline"
-            android:fontFamily="@font/inter_regular"
-            app:fontFamily="@font/inter_regular"
+            android:text="@string/tagline_en"
+            android:fontFamily="@font/ui_regular"
+            app:fontFamily="@font/ui_regular"
             android:textColor="#D5D9D5"
             android:textSize="17sp" />
 
@@ -95,7 +96,7 @@
         android:textColor="#8C928E"
         android:textSize="11sp"
         android:textStyle="bold"
-        android:letterSpacing="0.227"
+        android:letterSpacing="@dimen/track_footer"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />

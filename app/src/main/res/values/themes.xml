@@ -20,6 +20,8 @@
         <!-- Fonts come from these text appearances. Do not set a theme-wide fontFamily: it
              overrides fonts that a view gets through textAppearance. -->
         <item name="colorSurfaceContainerHigh">@color/ravaan_surface</item>
+        <item name="colorSecondaryContainer">@color/ravaan_badge_bg</item>
+        <item name="colorOnSecondaryContainer">@color/ravaan_text_primary</item>
 
         <item name="textAppearanceDisplayLarge">@style/TextAppearance.Ravaan.Theme.DisplayLarge</item>
         <item name="textAppearanceDisplayMedium">@style/TextAppearance.Ravaan.Theme.DisplayMedium</item>
@@ -51,5 +53,6 @@
         <item name="android:textColor">@color/map_chip_text</item>
         <item name="chipStrokeWidth">0dp</item>
         <item name="checkedIconVisible">false</item>
+        <item name="chipMinHeight">@dimen/chip_height</item>
     </style>
 </resources>

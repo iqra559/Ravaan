@@ -5,6 +5,7 @@ import android.content.Context;
 import com.example.mdaproject.data.local.AppDatabase;
 import com.example.mdaproject.data.repository.LiveTracking;
 import com.example.mdaproject.data.repository.RouteRepository;
+import com.example.mdaproject.platform.BusWatcher;
 import com.example.mdaproject.platform.FleetSimulator;
 
 import java.util.concurrent.ExecutorService;
@@ -22,6 +23,7 @@ public class AppContainer {
     private volatile AppDatabase database;
     private LiveTracking liveTracking;
     private FleetSimulator simulator;
+    private BusWatcher busWatcher;
 
     AppContainer(Context appContext) {
         this.appContext = appContext.getApplicationContext();
@@ -44,6 +46,14 @@ public class AppContainer {
             simulator = new FleetSimulator(getDatabase());
         }
         return simulator;
+    }
+
+    /** Main thread only. */
+    public BusWatcher getBusWatcher() {
+        if (busWatcher == null) {
+            busWatcher = new BusWatcher(appContext, getLiveTracking());
+        }
+        return busWatcher;
     }
 
     public ExecutorService getIoExecutor() {

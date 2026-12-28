@@ -5,6 +5,7 @@
     <string name="app_name_caps" translatable="false">RAVAAN</string>
     <string name="tagline">The City, Always Moving.</string>
     <string name="tagline_ur" translatable="false">شہر، ہمیشہ متحرک</string>
+    <string name="tagline_en" translatable="false">The City, Always Moving.</string>
     <string name="logo_description">Ravaan logo</string>
     <string name="splash_footer">KARACHI TRANSIT · SIMULATED DEMO</string>
 
@@ -87,7 +88,9 @@
     <string name="meta_two">%1$s · %2$s</string>
 
     <!-- Search and Saved -->
+    <string name="search_title">Find a route or stop</string>
     <string name="search_start">Type a route number or a stop name, in English or Urdu.</string>
+    <string name="search_none_title">Nothing found</string>
     <string name="search_none">No routes or stops match “%1$s”. Check the spelling or try a shorter name.</string>
     <string name="search_routes_heading">ROUTES</string>
     <string name="search_stops_heading">STOPS</string>
@@ -103,8 +106,9 @@
         <item>Dark</item>
     </string-array>
     <string name="language_title">Language</string>
-    <string name="language_english">English</string>
-    <string name="language_soon">Urdu is planned for a later version.</string>
+    <string name="language_english" translatable="false">English</string>
+    <string name="language_urdu" translatable="false">اردو</string>
+    <string name="language_system">System</string>
     <string name="about_title">About Ravaan</string>
     <string name="version">Version %1$s</string>
     <string name="disclaimer_title">This is a simulation</string>
@@ -216,6 +220,13 @@
     <string name="passed">Passed</string>
     <string name="watch_bus">Watch this bus</string>
     <string name="stop_watching">Stop watching</string>
+    <string name="watch_choose_stop">Tell me when it is near…</string>
+    <string name="watching_stop">Watching: you will be told when it is near %1$s</string>
+    <string name="watch_no_stop">This bus has no more stops on this trip.</string>
+    <string name="watch_denied">Notifications are off. Allow them in the phone settings to watch a bus.</string>
+    <string name="watch_channel">Bus arrival alerts</string>
+    <string name="watch_near_title">Bus %1$s is near %2$s</string>
+    <string name="watch_near_text">Simulated · %1$s · %2$s</string>
     <string name="live_ribbon">Live ribbon</string>
     <string name="not_real_gps">Simulated movement · not real bus GPS</string>
     <string name="choose_stop">Choose your stop</string>

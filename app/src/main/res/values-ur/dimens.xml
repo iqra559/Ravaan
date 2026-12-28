@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Nastaliq is much taller than Latin text, and its joined letters must not be spaced out. -->
+    <dimen name="nav_height">84dp</dimen>
+    <dimen name="chip_height">46dp</dimen>
+    <bool name="font_padding">true</bool>
+    <item name="track_title" type="dimen" format="float">0</item>
+    <item name="track_stop" type="dimen" format="float">0</item>
+    <item name="track_summary" type="dimen" format="float">0</item>
+    <item name="track_header" type="dimen" format="float">0</item>
+    <item name="track_footer" type="dimen" format="float">0</item>
+</resources>

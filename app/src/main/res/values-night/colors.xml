@@ -18,4 +18,7 @@
     <color name="map_on_control">#FFF4F1EA</color>
     <color name="map_label">#FFC9CEC9</color>
     <color name="map_label_background">#CC121513</color>
+    <color name="service_red_text">#FFFF747C</color>
+    <color name="service_pink_text">#FFF27AAB</color>
+    <color name="service_ev_text">#FF4CC39A</color>
 </resources>

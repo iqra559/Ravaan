@@ -13,6 +13,7 @@ import androidx.core.content.res.ResourcesCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.mdaproject.R;
+import com.example.mdaproject.platform.LanguagePreference;
 import com.example.mdaproject.data.local.entity.RibbonStop;
 import com.example.mdaproject.databinding.ItemRibbonBusBinding;
 import com.example.mdaproject.databinding.ItemRibbonStopBinding;
@@ -110,10 +111,10 @@ class RibbonAdapter extends RecyclerView.Adapter<RibbonAdapter.StopHolder> {
         boolean last = position == stops.size() - 1;
 
         RibbonStop stop = stops.get(position);
-        binding.name.setText(stop.nameEn);
+        binding.name.setText(LanguagePreference.name(context, stop.nameEn, stop.nameUr));
         binding.getRoot().setOnClickListener(v -> listener.onStop(v, stop));
         binding.name.setTypeface(ResourcesCompat.getFont(context,
-                first || last ? R.font.inter_bold : R.font.inter_medium));
+                first || last ? R.font.ui_bold : R.font.ui_medium));
 
         // Line: rounded only at the two ends of the route.
         float round = dp(context, 3);

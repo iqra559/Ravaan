@@ -14,6 +14,7 @@ import androidx.navigation.Navigation;
 
 import com.example.mdaproject.MainActivity;
 import com.example.mdaproject.R;
+import com.example.mdaproject.platform.LanguagePreference;
 import com.example.mdaproject.data.local.entity.RibbonStop;
 import com.example.mdaproject.data.local.entity.RouteRow;
 import com.example.mdaproject.data.repository.LiveSnapshot;
@@ -105,9 +106,12 @@ public class RouteDetailFragment extends Fragment {
         ServiceType type = ServiceType.valueOf(route.serviceType);
         int color = ContextCompat.getColor(requireContext(), ServiceStyle.color(type));
         binding.code.setText(route.routeCode);
-        binding.code.setTextColor(color);
-        binding.up.setText(getString(R.string.direction_up, route.toName));
-        binding.down.setText(getString(R.string.direction_down, route.fromName));
+        binding.code.setTextColor(
+                ContextCompat.getColor(requireContext(), ServiceStyle.textColor(type)));
+        binding.up.setText(getString(R.string.direction_up,
+                LanguagePreference.name(requireContext(), route.toName, route.toNameUr)));
+        binding.down.setText(getString(R.string.direction_down,
+                LanguagePreference.name(requireContext(), route.fromName, route.fromNameUr)));
         Bookmarks.show(binding.save, route.saved,
                 route.routeCode + " " + getString(ServiceStyle.chipName(type)),
                 R.color.ravaan_text_primary, R.color.ravaan_text_primary);
@@ -118,9 +122,13 @@ public class RouteDetailFragment extends Fragment {
     private void showStops(List<RibbonStop> stops, RibbonAdapter adapter) {
         if (!stops.isEmpty()) {
             binding.title.setText(getString(R.string.from_to,
-                    stops.get(0).nameEn, stops.get(stops.size() - 1).nameEn));
+                    name(stops.get(0)), name(stops.get(stops.size() - 1))));
         }
         adapter.submit(stops);
+    }
+
+    private String name(RibbonStop stop) {
+        return LanguagePreference.name(requireContext(), stop.nameEn, stop.nameUr);
     }
 
     /** Puts the buses of this service and direction on the ribbon, with a time for each stop. */
@@ -154,7 +162,8 @@ public class RouteDetailFragment extends Fragment {
             String note = !live.isRunning() ? getString(LiveText.title(live.state))
                     : bus.status.equals("TERMINAL_DWELL") ? getString(R.string.turning_around)
                     : waiting ? getString(R.string.at_stop)
-                    : getString(R.string.to_stop, live.stopName(line.stopId(Math.max(0, next))));
+                    : getString(R.string.to_stop, LiveText.stopName(requireContext(), live,
+                    line.stopId(Math.max(0, next))));
             pills.add(new RibbonAdapter.Pill(
                     Math.max(0, position), bus.label(), note, live.isRunning()));
             for (int i = 0; live.isRunning() && i < stops.size(); i++) {

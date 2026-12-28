@@ -12,7 +12,7 @@
         android:layout_marginStart="20dp"
         android:layout_marginTop="22dp"
         android:accessibilityHeading="true"
-        android:letterSpacing="-0.02"
+        android:letterSpacing="@dimen/track_title"
         android:text="@string/nav_saved"
         android:textSize="30sp" />
 
@@ -55,7 +55,8 @@
             android:id="@+id/browse"
             style="@style/Text.Ravaan.Bold"
             android:layout_width="wrap_content"
-            android:layout_height="48dp"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
             android:layout_marginTop="16dp"
             android:background="@drawable/bg_button_dark"
             android:clickable="true"

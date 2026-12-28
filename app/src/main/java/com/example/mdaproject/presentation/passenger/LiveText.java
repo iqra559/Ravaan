@@ -6,6 +6,7 @@ import androidx.annotation.StringRes;
 import androidx.fragment.app.Fragment;
 
 import com.example.mdaproject.R;
+import com.example.mdaproject.platform.LanguagePreference;
 import com.example.mdaproject.RavaanApp;
 import com.example.mdaproject.data.repository.LiveSnapshot;
 import com.example.mdaproject.data.repository.LiveTracking;
@@ -22,6 +23,14 @@ final class LiveText {
     static LiveTracking tracking(Fragment fragment) {
         return ((RavaanApp) fragment.requireActivity().getApplication())
                 .getContainer().getLiveTracking();
+    }
+
+    static String stopName(Context context, LiveSnapshot live, String stopId) {
+        return live.stopName(stopId, LanguagePreference.isUrdu(context));
+    }
+
+    static String destination(Context context, LiveSnapshot live, String directionId) {
+        return live.destination(directionId, LanguagePreference.isUrdu(context));
     }
 
     @StringRes
