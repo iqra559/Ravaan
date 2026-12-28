@@ -43,7 +43,9 @@ import java.util.Set;
 
 /**
  * The buses on the map: a pill with a bus icon and label, above an arrow that points the way the bus
- * is going. Positions arrive every five seconds, so the markers glide from one to the next.
+ * is going. The source and layers are made once, when the style loads; after that only the source
+ * data changes, at most once a second, so the map does not blink. Positions arrive every five
+ * seconds, so the markers move towards the new one in one-second steps.
  */
 class BusMarkers {
 
@@ -53,8 +55,8 @@ class BusMarkers {
     static final String DOT_LAYER = "ravaan-bus-dots";
     private static final String SOURCE = "ravaan-buses";
 
-    /** Five small steps a second look smooth and are easy on a slow computer. */
-    private static final long FRAME_MS = 200;
+    /** The shortest time between two changes of the map data. */
+    private static final long FRAME_MS = 1_000;
     /** One publish interval. */
     private static final long GLIDE_MS = 5_000;
     /** A longer jump than this is a reconnect or restart, not driving. */
@@ -71,6 +73,8 @@ class BusMarkers {
         String pill;
         String arrow;
         String color;
+        /** Where the marker was last put on the map. */
+        LatLng drawn;
 
         double part(long now) {
             return Math.min(1, (now - start) / (double) GLIDE_MS);
@@ -93,15 +97,25 @@ class BusMarkers {
     private final Set<String> images = new HashSet<>();
     private Style style;
     private int loggedCount = -1;
+    private long lastDraw;
+    /** The data now on the map, to skip updates that change nothing. */
+    private String shown = "";
 
     BusMarkers(Context context) {
         this.context = context;
     }
 
-    /** Call after the other layers, so the buses are drawn on top of them. */
+    /** Call once per style, after the other layers, so the buses are drawn on top of them. */
     void addTo(Style loaded) {
         style = loaded;
         images.clear();
+        shown = "";
+        // The arrows come in four colours, so they can all be made now.
+        for (ServiceType type : ServiceType.values()) {
+            arrowImage(ContextCompat.getColor(context, ServiceStyle.color(type)));
+        }
+        arrowImage(ContextCompat.getColor(context, R.color.ravaan_text_muted));
+
         loaded.addSource(new GeoJsonSource(SOURCE));
         // A plain filled circle needs no picture, so a bus is always visible.
         loaded.addLayer(new CircleLayer(DOT_LAYER, SOURCE).withProperties(
@@ -110,20 +124,13 @@ class BusMarkers {
                 PropertyFactory.circleStrokeColor(
                         ContextCompat.getColor(context, R.color.on_service)),
                 PropertyFactory.circleStrokeWidth(2f)));
-    }
-
-    /** Added on top of everything once the first pictures are registered with the style. */
-    private void addPictureLayers() {
-        if (style.getLayer(PILL_LAYER) != null) {
-            return;
-        }
-        style.addLayer(new SymbolLayer(ARROW_LAYER, SOURCE).withProperties(
+        loaded.addLayer(new SymbolLayer(ARROW_LAYER, SOURCE).withProperties(
                 PropertyFactory.iconImage("{arrow}"),
                 PropertyFactory.iconRotate(Expression.get("bearing")),
                 PropertyFactory.iconRotationAlignment(Property.ICON_ROTATION_ALIGNMENT_MAP),
                 PropertyFactory.iconAllowOverlap(true),
                 PropertyFactory.iconIgnorePlacement(true)));
-        style.addLayer(new SymbolLayer(PILL_LAYER, SOURCE).withProperties(
+        loaded.addLayer(new SymbolLayer(PILL_LAYER, SOURCE).withProperties(
                 PropertyFactory.iconImage("{pill}"),
                 PropertyFactory.iconAnchor(Property.ICON_ANCHOR_BOTTOM),
                 PropertyFactory.iconOffset(new Float[]{0f, -14f}),
@@ -157,16 +164,19 @@ class BusMarkers {
             int color = ContextCompat.getColor(context, live
                     ? ServiceStyle.color(ServiceType.valueOf(bus.serviceType))
                     : R.color.ravaan_text_muted);
-            marker.pill = pillImage(bus.label(), color);
+            // Both pictures of a bus are made the first time it appears, so losing or regaining
+            // the live data adds none.
+            String own = pillImage(bus.label(), ContextCompat.getColor(context,
+                    ServiceStyle.color(ServiceType.valueOf(bus.serviceType))));
+            String grey = pillImage(bus.label(),
+                    ContextCompat.getColor(context, R.color.ravaan_text_muted));
+            marker.pill = live ? own : grey;
             marker.arrow = arrowImage(color);
             marker.color = String.format("#%06X", color & 0xFFFFFF);
             next.put(bus.busId, marker);
         }
         markers.clear();
         markers.putAll(next);
-        if (!markers.isEmpty()) {
-            addPictureLayers();
-        }
         if (markers.size() != loggedCount) {
             // For finding problems in Logcat.
             loggedCount = markers.size();
@@ -175,12 +185,11 @@ class BusMarkers {
         draw();
     }
 
-    /** Where the marker is drawn right now, or null. */
+    /** Where the marker is on the map now, or null. */
     @Nullable
     LatLng position(String busId) {
         Marker marker = markers.get(busId);
-        long now = SystemClock.elapsedRealtime();
-        return marker == null ? null : new LatLng(marker.latitude(now), marker.longitude(now));
+        return marker == null ? null : marker.drawn;
     }
 
     /** Stops the animation, for when the map is not visible. */
@@ -201,6 +210,10 @@ class BusMarkers {
             return;
         }
         long now = SystemClock.elapsedRealtime();
+        if (now - lastDraw < FRAME_MS) {
+            main.postDelayed(frame, FRAME_MS - (now - lastDraw));
+            return;
+        }
         boolean moving = false;
         List<Feature> features = new ArrayList<>(markers.size());
         for (Map.Entry<String, Marker> entry : markers.entrySet()) {
@@ -208,8 +221,9 @@ class BusMarkers {
             moving |= marker.part(now) < 1
                     && (marker.fromLatitude != marker.toLatitude
                     || marker.fromLongitude != marker.toLongitude);
-            Feature feature = Feature.fromGeometry(
-                    Point.fromLngLat(marker.longitude(now), marker.latitude(now)));
+            marker.drawn = new LatLng(marker.latitude(now), marker.longitude(now));
+            Feature feature = Feature.fromGeometry(Point.fromLngLat(
+                    marker.drawn.getLongitude(), marker.drawn.getLatitude()));
             feature.addStringProperty("busId", entry.getKey());
             feature.addStringProperty("pill", marker.pill);
             feature.addStringProperty("arrow", marker.arrow);
@@ -217,9 +231,13 @@ class BusMarkers {
             feature.addNumberProperty("bearing", marker.bearing);
             features.add(feature);
         }
+        FeatureCollection data = FeatureCollection.fromFeatures(features);
+        String json = data.toJson();
         GeoJsonSource source = style.getSourceAs(SOURCE);
-        if (source != null) {
-            source.setGeoJson(FeatureCollection.fromFeatures(features));
+        if (source != null && !json.equals(shown)) {
+            source.setGeoJson(data);
+            shown = json;
+            lastDraw = now;
         }
         if (moving) {
             main.postDelayed(frame, FRAME_MS);

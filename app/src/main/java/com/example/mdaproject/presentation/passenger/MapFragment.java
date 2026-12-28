@@ -51,6 +51,7 @@ import org.maplibre.android.style.layers.LineLayer;
 import org.maplibre.android.style.layers.Property;
 import org.maplibre.android.style.layers.PropertyFactory;
 import org.maplibre.android.style.layers.SymbolLayer;
+import org.maplibre.android.style.layers.TransitionOptions;
 import org.maplibre.android.style.sources.GeoJsonSource;
 import org.maplibre.geojson.Feature;
 import org.maplibre.geojson.FeatureCollection;
@@ -322,7 +323,8 @@ public class MapFragment extends Fragment {
         }
         // The camera follows a watched bus.
         LatLng drawn = markers.position(bus.busId);
-        if (watching && map != null && drawn != null) {
+        if (watching && map != null && drawn != null
+                && drawn.distanceTo(map.getCameraPosition().target) > 5) {
             map.animateCamera(CameraUpdateFactory.newLatLng(drawn));
         }
     }
@@ -433,6 +435,8 @@ public class MapFragment extends Fragment {
                 return;
             }
             style = loaded;
+            // No cross-fade when the data changes: it makes symbols blink.
+            loaded.setTransition(new TransitionOptions(0, 0, false));
             binding.error.setVisibility(View.GONE);
             addLayers(loaded);
             render();
