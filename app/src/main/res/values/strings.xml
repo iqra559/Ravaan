@@ -145,7 +145,7 @@
     <string name="email">Email</string>
     <string name="password">Password</string>
     <string name="sign_in">Sign in</string>
-    <string name="sign_out">Stop and sign out</string>
+    <string name="sign_out">Sign out</string>
     <string name="login_empty">Enter your email and password.</string>
     <string name="login_failed">Sign-in failed. Check the email, password and internet connection.</string>
     <string name="not_admin">This account cannot run the simulator. Check the admin UID and that the database rules are published.</string>

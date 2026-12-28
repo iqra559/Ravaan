@@ -28,7 +28,7 @@ The app is under development. This is where each feature stands.
 - Route data: routes, stops and both directions packaged with the app and imported into a local Room database on first launch.
 - 32 simulated bus configurations (4 per service on each route).
 - Live tracking: moving buses on the map and the live ribbon, arrival times at stops, and clear paused, stale and offline states.
-- Admin simulator (5 taps on the version in About): Start, Pause, Resume and Stop, publishing bus positions to Firebase every 5 seconds.
+- Admin simulator (5 taps on the version in About): Start, Pause, Resume and Stop, publishing bus positions to Firebase every 5 seconds. The admin stays signed in, and the More tab then shows a Simulator shortcut until Sign out (which also stops the fleet).
 - Home screen with service cards and a featured route.
 - Routes list with Red / Pink / EV filter and bookmarks.
 - Route details (Live Ribbon) with ordered stops and an Up / Down direction toggle.

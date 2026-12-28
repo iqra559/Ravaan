@@ -12,11 +12,13 @@ import androidx.fragment.app.Fragment;
 import androidx.navigation.Navigation;
 
 import com.example.mdaproject.R;
+import com.example.mdaproject.data.remote.FirebaseSupport;
 import com.example.mdaproject.databinding.FragmentMoreBinding;
 import com.example.mdaproject.platform.ThemePreference;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.firebase.auth.FirebaseAuth;
 
-/** More tab: theme, language (placeholder) and About. */
+/** More tab: theme, language (placeholder), About and, for the signed-in admin, the Simulator. */
 public class MoreFragment extends Fragment {
 
     private FragmentMoreBinding binding;
@@ -32,6 +34,14 @@ public class MoreFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+        // Only the administrator stays signed in (there are no passenger accounts, and the login
+        // screen signs out anyone else). The database rules still check every write.
+        boolean admin = FirebaseSupport.isConfigured(requireContext())
+                && FirebaseAuth.getInstance().getCurrentUser() != null;
+        binding.simulator.setVisibility(admin ? View.VISIBLE : View.GONE);
+        binding.simulator.setOnClickListener(v ->
+                Navigation.findNavController(v).navigate(R.id.adminSimulatorFragment));
+
         String[] themes = getResources().getStringArray(R.array.theme_choices);
         binding.themeValue.setText(themes[ThemePreference.get(requireContext())]);
         binding.languageValue.setText(R.string.language_english);

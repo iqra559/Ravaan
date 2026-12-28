@@ -17,6 +17,39 @@
         android:text="@string/nav_more"
         android:textSize="30sp" />
 
+    <!-- Admin shortcut: shown only while the administrator is signed in (see MoreFragment). -->
+    <LinearLayout
+        android:id="@+id/simulator"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/bg_card"
+        android:clickable="true"
+        android:focusable="true"
+        android:foreground="?attr/selectableItemBackground"
+        android:gravity="center_vertical"
+        android:minHeight="56dp"
+        android:orientation="horizontal"
+        android:paddingHorizontal="16dp"
+        android:visibility="gone">
+
+        <TextView
+            style="@style/Text.Ravaan.SemiBold"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/admin_title"
+            android:textSize="15sp" />
+
+        <ImageView
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_chevron_right"
+            app:tint="@color/ravaan_text_muted" />
+    </LinearLayout>
+
     <LinearLayout
         android:id="@+id/theme"
         android:layout_width="match_parent"
